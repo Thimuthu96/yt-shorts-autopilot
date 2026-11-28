@@ -285,6 +285,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "brief_date": "2026-11-28",
+      "published_at": "2026-11-28T23:23:43+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-submarines-use-red-light-at-night",
+      "title": "Why Submarines Use Red Light at Night",
+      "category": "science",
+      "format": "explainer",
+      "topic_id": "why-submarines-use-red-light-at-night",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 56.3,
+      "video_id": "LQ6NO4GtYSA",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

@@ -1,0 +1,1599 @@
+{
+  "slug": "why-submarines-use-red-light-at-night",
+  "title": "Why Submarines Use Red Light at Night",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    },
+    "officer": {
+      "look": {
+        "costume": "officer",
+        "hat": "captain"
+      }
+    },
+    "scientist": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://apps.dtic.mil/sti/citations/ADA015233",
+      "title": "Night Vision and Dark Adaptation - Naval Aerospace Medical Institute / Office of Naval Research archives"
+    },
+    {
+      "url": "https://www.usni.org/magazines/proceedings/historical-references-submarine-lighting",
+      "title": "Submarine Lighting: History of Red Lighting in Control Rooms - U.S. Naval Institute"
+    }
+  ],
+  "summary": "Submarines use red lighting during night operations to protect the crew's night vision. The chemical rhodopsin in the eye takes up to 30 minutes to build up for low-light adaptation, and bright white light destroys it instantly. Long-wavelength red light above 620 nanometers does not bleach rhodopsin, allowing sailors to read instrument panels and scan dark periscopes seamlessly.",
+  "hashtags": [
+    "#Submarines",
+    "#NightVision",
+    "#NavalHistory",
+    "#ScienceFacts",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If a single bright flash",
+      "say": "If a single bright flash",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lantern1",
+          "type": "lantern",
+          "pos": [
+            0.5,
+            1.2,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.5,
+            1.5,
+            -1.5
+          ],
+          "scale": 3.0
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "sailor",
+        "move": "push",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "destroys thirty minutes of hard work,",
+      "say": "destroys thirty minutes of hard work,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "0 MIN",
+          "style": "banner",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "sailor",
+        "move": "pull"
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd flip the control room lights to red.",
+      "say": "you'd flip the control room lights to red.",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            0.5,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "officer",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "officer",
+          "act": "look_at",
+          "id": "lever1"
+        },
+        {
+          "at_word": 7,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "officer",
+        "move": "push",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Step into a dark room,",
+      "level": 2,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            -2.0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "gus",
+        "move": "push"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and your retinas start producing rhodopsin.",
+      "set": {
+        "type": "cutaway",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0.5,
+            0.8,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "RHODOPSIN",
+          "style": "paper",
+          "pos": [
+            0.5,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.5,
+            1.2,
+            -1.5
+          ],
+          "scale": 0.8
+        }
+      ],
+      "cam": {
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "jar1",
+        "move": "push"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "This chemical helps you see in low light.",
+      "set": {
+        "type": "cutaway",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "gus",
+        "move": "orbitR"
+      },
+      "transition": null
+    },
+    {
+      "text": "It builds up slowly,",
+      "level": 3,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "chair1",
+          "type": "chair",
+          "pos": [
+            0.8,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "sailor",
+        "move": "push",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "taking up to thirty whole minutes",
+      "say": "taking up to thirty whole minutes",
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "30 MINUTES",
+          "style": "chalk",
+          "pos": [
+            -0.2,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "sailor",
+        "move": "pull"
+      },
+      "transition": null
+    },
+    {
+      "text": "to fully adapt to the dark.",
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "happy"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "frame": "low_hero",
+        "subject": "sailor",
+        "move": "push"
+      },
+      "transition": null
+    },
+    {
+      "text": "Look out a dark periscope,",
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "scope",
+          "type": "barrel",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "sailor",
+          "act": "look_at",
+          "id": "scope"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "sailor",
+        "move": "push",
+        "angle": 12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and you see every shadow clearly.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship1",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.5,
+            -15
+          ],
+          "scale": 0.9
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0,
+            1.5,
+            -15
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "target": [
+          0,
+          1.0,
+          -15
+        ],
+        "dist": 12,
+        "height": 1.0,
+        "angle": -10,
+        "move": "orbitL"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Turn on bright white light,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lantern1",
+          "type": "lantern",
+          "pos": [
+            0.5,
+            1.2,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.5,
+            1.5,
+            -1.5
+          ],
+          "scale": 3.0
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "sailor",
+        "move": "push",
+        "roll": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and that rhodopsin is bleached instantly!",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar2",
+          "type": "jar",
+          "pos": [
+            0.5,
+            0.8,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "shocked",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0.5,
+            1.0,
+            -1.5
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "jar2",
+        "move": "push"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "A single white flash",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "cower",
+          "expr": "pain",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0,
+            2.0,
+            -1.0
+          ],
+          "scale": 2.5
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "sailor",
+        "move": "push",
+        "roll": 6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "destroys all thirty minutes of adaptation.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "0 MIN",
+          "style": "banner",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "sailor",
+        "move": "pull"
+      },
+      "transition": null
+    },
+    {
+      "text": "The half-hour countdown starts over.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "sad"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "RESTART 30m",
+          "style": "chalk",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "sailor",
+        "move": "push"
+      },
+      "transition": null
+    },
+    {
+      "text": "Sailors looking up from instrument panels",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl1",
+          "type": "table",
+          "pos": [
+            0.6,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "sailor",
+          "act": "point_at",
+          "id": "tbl1"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "sailor",
+        "move": "push",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "would be blinded at the periscope.",
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "scope",
+          "type": "barrel",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "sailor",
+        "move": "push",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "So military researchers found a clever trick.",
+      "level": 4,
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl2",
+          "type": "table",
+          "pos": [
+            0.5,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "scientist",
+          "pose": "present"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "scientist",
+          "expr": "smug"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "scientist",
+        "move": "push",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Long-wavelength red light",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "torch1",
+          "type": "torch",
+          "pos": [
+            0.8,
+            1.2,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.8,
+            1.5,
+            -1.5
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "scientist",
+        "move": "orbitL"
+      },
+      "transition": null
+    },
+    {
+      "text": "above six hundred twenty nanometers",
+      "say": "above six hundred twenty nanometers",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "> 620 nm",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "scientist",
+        "move": "push"
+      },
+      "transition": null
+    },
+    {
+      "text": "does not bleach rhodopsin.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar3",
+          "type": "jar",
+          "pos": [
+            0.5,
+            0.8,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.5,
+            1.2,
+            -1.5
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "jar3",
+        "move": "push"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Sailors can read glowing dials,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl3",
+          "type": "table",
+          "pos": [
+            0.5,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "sailor",
+          "act": "look_at",
+          "id": "tbl3"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "sailor",
+        "move": "push",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "then glance straight out into total darkness",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "scope",
+          "type": "barrel",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "sailor",
+          "act": "look_at",
+          "id": "scope"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "sailor",
+        "move": "orbitR"
+      },
+      "transition": null
+    },
+    {
+      "text": "without losing their night adaptation.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "smug"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "frame": "low_hero",
+        "subject": "sailor",
+        "move": "push"
+      },
+      "transition": null
+    },
+    {
+      "text": "Today, modern submarines use LEDs",
+      "level": 5,
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lantern2",
+          "type": "lantern",
+          "pos": [
+            0.5,
+            1.2,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "LED SYSTEM",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "gus",
+        "move": "push",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "that dim red, white, or blue-green",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.5,
+            1.5,
+            -1.5
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.5,
+            1.5,
+            -1.5
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "gus",
+        "move": "pull"
+      },
+      "transition": null
+    },
+    {
+      "text": "for any naval operation.",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "frame": "low_hero",
+        "subject": "gus",
+        "move": "push"
+      },
+      "transition": null
+    },
+    {
+      "text": "So when sub lights turn red,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            0.5,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "officer",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "officer",
+          "act": "look_at",
+          "id": "lever1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "frame": "medium",
+        "subject": "officer",
+        "move": "push",
+        "angle": 10
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "that night vision stays completely intact.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "officer",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "officer",
+          "expr": "excited"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "frame": "close",
+        "subject": "officer",
+        "move": "push"
+      },
+      "transition": null
+    }
+  ]
+}

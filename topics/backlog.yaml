@@ -408,9 +408,9 @@
   format: explainer
   angle: If you heard eight bells on an old naval deck, it didn't mean midnight; it meant a four-hour watch was
     finally over.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-11-28'
+  reason: not enough sources
 - id: levels-of-cold-from-ice-cube-to-liquid-n
   title_idea: 'Levels of Cold: From Ice Cube to Liquid Nitrogen'
   category: levels
@@ -426,8 +426,8 @@
   format: explainer
   angle: If you flip the command room lights to red on a submerged submarine, the crew's night vision remains completely
     intact when scanning the periscope.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-11-28'
   reason: null
 - id: the-coin-toss-that-decided-the-name-of-p
   title_idea: The Coin Toss That Decided the Name of Portland
