@@ -381,27 +381,27 @@
   format: explainer
   angle: When historic sailing ships stored wine in the hold, the rolling waves constantly splashed the bottles,
     yet the corks stayed airtight because of smart wax seals.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-11-28'
+  reason: 'invalid story: beat 8 event 0: at_word 5 out of range (0-4)'
 - id: the-psychological-trap-of-the-silent-auc
   title_idea: The Psychological Trap of the Silent Auction
   category: psychology
   format: explainer
   angle: If you bid against yourself in a silent auction, you are falling for the endowment effect, where simply
     writing down a number makes you value the item more.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-11-28'
+  reason: 'invalid story: too short: 99 words (130-170); beat 1: 11 words (2-8)'
 - id: what-if-you-dropped-an-anvil-from-a-clou
   title_idea: What If You Dropped an Anvil From a Cloud
   category: what_if
   format: explainer
   angle: If you dropped a heavy iron anvil from a hot air balloon, air resistance would cap its speed long before
     it reached the ground.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-11-28'
+  reason: 'invalid story: too short: 115 words (130-170)'
 - id: why-ships-bells-count-time-in-halves
   title_idea: Why Ship's Bells Count Time in Halves
   category: laws_jobs_customs
