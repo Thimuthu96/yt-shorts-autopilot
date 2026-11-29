@@ -307,6 +307,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "brief_date": "2026-11-29",
+      "published_at": "2026-11-29T23:16:25+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-train-tracks-used-to-have-gaps",
+      "title": "Why Train Tracks Used to Have Gaps",
+      "category": "engineering",
+      "format": "explainer",
+      "topic_id": "why-train-tracks-have-gaps-between-rails",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 50.8,
+      "video_id": "1l1ruRD1g9U",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

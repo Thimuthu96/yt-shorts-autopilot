@@ -453,8 +453,8 @@
   format: explainer
   angle: If rail engineers didn't leave tiny expansion gaps between steel tracks, summer heat would cause the metal
     to expand and buckle the rails into wild zig-zag shapes.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-11-29'
   reason: null
 - id: why-boiling-water-freezes-faster-than-co
   title_idea: Why Boiling Water Freezes Faster Than Cold
