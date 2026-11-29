@@ -417,9 +417,9 @@
   format: levels
   angle: Drop your temperature from a frosty winter breeze down to absolute zero, and materials start to shatter
     like glass.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-11-29'
+  reason: not enough sources
 - id: why-submarines-use-red-light-at-night
   title_idea: Why Submarines Use Red Light at Night
   category: science
@@ -435,18 +435,18 @@
   format: explainer
   angle: If two pioneers hadn't flipped a copper coin in 1845, the major American city of Portland would have been
     named Boston instead.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-11-29'
+  reason: not enough sources
 - id: why-ships-carried-cats-on-official-payro
   title_idea: Why Ships Carried Cats on Official Payroll
   category: history
   format: explainer
   angle: If you served in the British Royal Navy, cats weren't just pets—they were official crew members paid in
     food rations to protect food crates and ropes from rats.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-11-29'
+  reason: not enough sources
 - id: why-train-tracks-have-gaps-between-rails
   title_idea: Why Train Tracks Have Gaps Between Rails
   category: engineering
