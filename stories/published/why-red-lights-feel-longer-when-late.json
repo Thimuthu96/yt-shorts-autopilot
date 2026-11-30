@@ -1,0 +1,1536 @@
+{
+  "slug": "why-red-lights-feel-longer-when-late",
+  "title": "Why Red Lights Feel Longer When You're Late",
+  "version": 2,
+  "category": "psychology",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "driver": {
+      "look": {
+        "costume": "plain",
+        "glasses": "square"
+      }
+    },
+    "scientist": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.apa.org/monitor/2011/06/time-perception",
+      "title": "American Psychological Association"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC3266219/",
+      "title": "National Institutes of Health"
+    }
+  ],
+  "summary": "When you are rushing and stressed, adrenaline speeds up your brain's internal pacemaker in the anterior insular cortex and basal ganglia. Processing more mental ticks per second causes a 60-second red light to feel like two full minutes.",
+  "hashtags": [
+    "#TimePerception",
+    "#TrafficLights",
+    "#PsychologyFacts",
+    "#BrainScience",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you're late for work,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sign_post",
+          "type": "sign_post",
+          "pos": [
+            2.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            -0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": "run_across"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "driver",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "driver",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "a red light actually feels twice as long.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "RED LIGHT",
+          "pos": [
+            1.8,
+            3.2,
+            -1.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "2X LONGER",
+          "style": "banner",
+          "pos": [
+            -1.2,
+            3.2,
+            -1.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "driver",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "It is not a city prank.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sign_post",
+          "type": "sign_post",
+          "pos": [
+            1.5,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "CITY TRAFFIC",
+          "pos": [
+            1.5,
+            3.0,
+            -2.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Signals are not programmed to hate you.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "sign_post"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "The delay is entirely inside your brain.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "BRAIN ILLUSION",
+          "pos": [
+            0.0,
+            3.2,
+            -3.0
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "scientist"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "When panic kicks in,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "driver",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "driver",
+        "roll": -8
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "your body dumps adrenaline.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "ADRENALINE",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.0,
+            1.8,
+            -1.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "driver",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "Adrenaline floods your internal pacemaker.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "cower",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "INTERNAL PACEMAKER",
+          "pos": [
+            0.0,
+            3.3,
+            -2.0
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "driver"
+      },
+      "transition": null
+    },
+    {
+      "text": "Deep in the anterior insular cortex,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table",
+          "type": "table",
+          "pos": [
+            0.8,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "INSULAR CORTEX",
+          "pos": [
+            0.8,
+            3.2,
+            -2.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "table"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "neural timekeeping speeds way up.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear",
+          "type": "gear",
+          "pos": [
+            0.8,
+            1.0,
+            -1.8
+          ],
+          "scale": 1.2,
+          "anim": "spin"
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "The basal ganglia starts firing extra ticks.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "BASAL GANGLIA",
+          "style": "plank",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.8,
+            1.5,
+            -1.8
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Your brain processes more mental ticks per second.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            -1.2,
+            0.5,
+            -1.5
+          ],
+          "anim": "spin"
+        },
+        {
+          "id": "gear2",
+          "type": "gear",
+          "pos": [
+            1.2,
+            0.5,
+            -1.5
+          ],
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "+TICKS / SEC",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "driver",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "driver"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "So time itself seems to stretch out.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "driver",
+          "motion": "shake"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "driver",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "driver",
+        "roll": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Attention also twists your clock.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "ATTENTION",
+          "pos": [
+            0.8,
+            3.2,
+            -2.0
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "If you stare directly at the red light,",
+      "set": {
+        "type": "town_street",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sign_post",
+          "type": "sign_post",
+          "pos": [
+            1.5,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            -0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "angry",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "driver",
+          "act": "look_at",
+          "id": "sign_post"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "driver",
+        "roll": -6
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "actively monitoring every single second,",
+      "set": {
+        "type": "town_street",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "TICK TICK TICK",
+          "pos": [
+            1.5,
+            3.2,
+            -2.0
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "driver"
+      },
+      "transition": null
+    },
+    {
+      "text": "the interval feels significantly longer.",
+      "set": {
+        "type": "town_street",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "driver",
+          "expr": "sad"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "driver",
+          "pose": "facepalm"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "driver",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Distracted drivers barely notice the wait.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "mug",
+          "type": "mug",
+          "pos": [
+            0.3,
+            1.0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "scientist",
+          "act": "drink"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "scientist",
+          "expr": "neutral"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scientist"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "But stressed, impatient drivers count every moment.",
+      "set": {
+        "type": "town_street",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "driver",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "driver",
+        "roll": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "So a standard sixty-second red light",
+      "set": {
+        "type": "town_street",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "60 SECONDS",
+          "pos": [
+            0.8,
+            3.2,
+            -2.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "psychologically stretches to feel like two minutes.",
+      "set": {
+        "type": "town_street",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "FEELS LIKE 2 MIN",
+          "pos": [
+            0.8,
+            3.2,
+            -2.0
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Psychological studies prove your internal clock",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            -0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "APA STUDY",
+          "pos": [
+            1.2,
+            3.2,
+            -2.0
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scientist"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "outlasts actual clock time during high stress.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "INTERNAL > CLOCK",
+          "pos": [
+            1.2,
+            3.2,
+            -2.0
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "scientist",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "scientist"
+      },
+      "transition": null
+    },
+    {
+      "text": "Your brain isn't broken.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "armsUp",
+          "expr": "happy",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "It's just counting ticks at hyper speed.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear",
+          "type": "gear",
+          "pos": [
+            1.0,
+            0.8,
+            -1.5
+          ],
+          "scale": 1.5,
+          "anim": "spin"
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "So next time you're late for work,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            -0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "driver",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "driver"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "remember the light isn't longer,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            0.5,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "shrug",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "driver",
+          "expr": "neutral"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "driver"
+      },
+      "transition": null
+    },
+    {
+      "text": "your brain is just rushing.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "wave",
+          "expr": "happy",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "driver",
+          "act": "jump"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "driver"
+      },
+      "transition": null
+    }
+  ]
+}

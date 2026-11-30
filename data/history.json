@@ -351,6 +351,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "brief_date": "2026-11-30",
+      "published_at": "2026-11-30T23:28:32+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-red-lights-feel-longer-when-late",
+      "title": "Why Red Lights Feel Longer When You're Late",
+      "category": "psychology",
+      "format": "explainer",
+      "topic_id": "why-red-lights-feel-longer-when-youre-la",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 49.8,
+      "video_id": "0w63aLHiiLY",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

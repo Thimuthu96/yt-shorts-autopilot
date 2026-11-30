@@ -471,8 +471,8 @@
   format: explainer
   angle: If you're rushing to an appointment, your brain tracks time using stress-driven neural pulses, making every
     single second at a red light feel twice as long.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-11-30'
   reason: null
 - id: the-job-of-firing-cannons-to-test-fog-ho
   title_idea: The Job of Firing Cannons to Test Fog Horns
