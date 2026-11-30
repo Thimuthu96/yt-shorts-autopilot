@@ -462,8 +462,8 @@
   format: explainer
   angle: If you put a mug of boiling water next to cold water in a freezer, the hot water can actually freeze faster
     due to rapid evaporation—a real phenomenon called the Mpemba effect.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-11-30'
   reason: null
 - id: why-red-lights-feel-longer-when-youre-la
   title_idea: Why Red Lights Feel Longer When You're Late

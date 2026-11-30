@@ -1,0 +1,1538 @@
+{
+  "slug": "why-boiling-water-freezes-faster",
+  "title": "Why Boiling Water Freezes Faster",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "mpemba": {
+      "look": {
+        "costume": "plain",
+        "shirt": "#2288DD",
+        "pants": "#333333"
+      }
+    },
+    "scholar": {
+      "look": {
+        "costume": "scientist",
+        "hat": "beret",
+        "glasses": "round"
+      }
+    }
+  },
+  "summary": "Under special conditions, hot water can freeze faster than cold water—a phenomenon known as the Mpemba effect. While early thinkers noticed it centuries ago, high school student Erasto Mpemba revived the puzzle in 1963. Even with over 22,000 explanations submitted to the Royal Society of Chemistry in 2012, physicists still debate the exact combination of evaporation, convection, and supercooling.",
+  "hashtags": [
+    "#MpembaEffect",
+    "#ScienceFacts",
+    "#Physics",
+    "#BoilingWater",
+    "#didyouknow"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Erasto_Mpemba",
+      "title": "Erasto Mpemba - Wikipedia"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mpemba_effect",
+      "title": "Mpemba effect - Wikipedia"
+    }
+  ],
+  "beats": [
+    {
+      "text": "If you put boiling water in your freezer,",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "mug1",
+          "type": "mug",
+          "pos": [
+            0.0,
+            1.0,
+            -2.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "tbl1",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0.0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0.0,
+            1.3,
+            -2.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0.0,
+            1.4,
+            -2.0
+          ],
+          "scale": 1.6
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "it can actually freeze before cold water.",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.0,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "Most people assume cold water wins every race.",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "mug2",
+          "type": "mug",
+          "pos": [
+            -0.6,
+            1.0,
+            -2.0
+          ],
+          "scale": 1.1
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 7,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "mug2"
+        }
+      ],
+      "cam": {
+        "move": "panL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 5,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "In standard freezers, it usually does.",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            -0.6,
+            1.1,
+            -2.0
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -8,
+        "roll": -3
+      },
+      "transition": null
+    },
+    {
+      "text": "Yet under strict laboratory conditions,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0.0,
+            1.0,
+            -2.0
+          ],
+          "scale": 1.1
+        },
+        {
+          "id": "tbl_lab",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scholar",
+          "pos": [
+            -1.0,
+            0.0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "scholar",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "scholar",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scholar",
+        "angle": 12,
+        "roll": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "hot water sometimes freezes first.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0.0,
+            1.4,
+            -2.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.1
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "scholar",
+        "angle": -10,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "This riddle is called the Mpemba effect.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "MPEMBA EFFECT",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "act",
+          "who": "scholar",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scholar",
+        "angle": 15,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Centuries ago, Aristotle, Francis Bacon,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate_yard",
+          "type": "crate",
+          "pos": [
+            -1.6,
+            0.0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.5,
+            0.0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "ARISTOTLE",
+          "style": "chalk",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "BACON",
+          "style": "paper",
+          "pos": [
+            1.4,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 18,
+        "roll": 0
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and René Descartes all recorded the mystery.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "DESCARTES",
+          "style": "plank",
+          "pos": [
+            0.3,
+            3.7,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -12,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Then in 1963 in Tanzania,",
+      "say": "Then in nineteen sixty-three in Tanzania,",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "palm_tree",
+          "type": "palm",
+          "pos": [
+            -3.0,
+            0.0,
+            -5.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "mpemba",
+          "pos": [
+            0.2,
+            0.0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1963",
+          "pos": [
+            0.2,
+            3.2,
+            -2.0
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "mpemba",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mpemba",
+        "angle": -12,
+        "roll": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Erasto Mpemba noticed hot ice cream mix",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar_cream",
+          "type": "jar",
+          "pos": [
+            -0.8,
+            0.8,
+            -1.8
+          ],
+          "scale": 1.0
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            -0.8,
+            1.3,
+            -1.8
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "mpemba",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "mpemba",
+          "act": "point_at",
+          "id": "jar_cream"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "mpemba",
+        "angle": 8,
+        "roll": 3
+      },
+      "transition": null
+    },
+    {
+      "text": "froze quicker than cold mix at school.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            -0.8,
+            1.0,
+            -1.8
+          ],
+          "scale": 1.1
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "mpemba",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mpemba",
+        "angle": 10,
+        "roll": -3
+      },
+      "transition": null
+    },
+    {
+      "text": "His teachers laughed at the claim,",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl_school",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scholar",
+          "pos": [
+            -0.9,
+            0.0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "mpemba",
+          "pos": [
+            1.1,
+            0.0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "cross",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "scholar",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "mpemba",
+          "expr": "sad"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "scholar",
+        "look_at": "mpemba",
+        "angle": -10,
+        "roll": 4
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "but Mpemba proved his observation was real.",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "mpemba",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "mpemba",
+          "expr": "excited"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "scholar",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "mpemba",
+        "angle": 12,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "In 2012, the Royal Society of Chemistry",
+      "say": "In twenty twelve, the Royal Society of Chemistry",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl_office",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scholar",
+          "pos": [
+            0.0,
+            0.0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "2012",
+          "pos": [
+            0.0,
+            3.4,
+            -2.2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "RSC CONTEST",
+          "style": "metal",
+          "pos": [
+            0.0,
+            2.7,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scholar",
+        "angle": -15,
+        "roll": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "held a worldwide competition for answers,",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "scholar",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "scholar",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "scholar",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "pulling in over twenty-two thousand explanations.",
+      "say": "pulling in over twenty-two thousand explanations.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "22,000",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.6,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.25
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scholar",
+        "angle": 0,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "Even today, scientists lack one single consensus.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "scholar",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "scholar",
+          "expr": "worried"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "scholar",
+        "angle": -12,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "One major clue is rapid evaporation.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "mug_hot",
+          "type": "mug",
+          "pos": [
+            0.0,
+            1.0,
+            -1.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "tbl_evap",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0.0,
+            1.4,
+            -1.8
+          ],
+          "scale": 1.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0.0,
+            1.5,
+            -1.8
+          ],
+          "scale": 1.8
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15,
+        "roll": -3
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Steam carries away mass so fast,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0.0,
+            1.6,
+            -1.8
+          ],
+          "scale": 2.2
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -8,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "there is physically less water left to freeze.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "LESS MASS",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 7,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.0,
+            1.2,
+            -1.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 7,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 12,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Physicists also suspect convection currents,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "bubbles",
+          "at": [
+            0.0,
+            1.1,
+            -1.8
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "supercooling, and shifting hydrogen bonds.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            1.2,
+            -1.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 8,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "So under just the right conditions,",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "mug_final",
+          "type": "mug",
+          "pos": [
+            0.0,
+            1.0,
+            -2.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "tbl_final",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0.0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0.0,
+            1.3,
+            -2.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "mug_final"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 12,
+        "roll": -3
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "boiling water really can freeze first.",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -10,
+        "roll": 5
+      },
+      "transition": null
+    }
+  ]
+}

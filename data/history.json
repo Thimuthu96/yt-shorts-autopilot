@@ -329,6 +329,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "brief_date": "2026-11-30",
+      "published_at": "2026-11-30T17:21:30+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "why-boiling-water-freezes-faster",
+      "title": "Why Boiling Water Freezes Faster",
+      "category": "science",
+      "format": "explainer",
+      "topic_id": "why-boiling-water-freezes-faster-than-co",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 52.2,
+      "video_id": "Mo2OeP1kTYw",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
