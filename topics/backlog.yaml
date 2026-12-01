@@ -480,27 +480,30 @@
   format: explainer
   angle: Before modern sirens existed, lighthouse keepers had to manually load and fire a real cannon every 10 minutes
     into the thick fog to warn oncoming ships.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-01'
+  reason: 'invalid story: beat 11 event 0: at_word 3 out of range (0-2); beat 13 event 0: at_word 3 out of range
+    (0-2); beat 14 event 0: at_word 5 out of range (0-4); beat 16 event 0: at_word 4 out of range (0-3); beat 16
+    event 1: at_word 4 out of range (0-3); beat 20 event 2: at_word 5 out of range (0-4)'
 - id: why-slot-machines-pay-out-in-cherries
   title_idea: Why Slot Machines Pay Out in Cherries
   category: luck_games
   format: explainer
   angle: When cash gambling was banned in 1910, slot machine makers replaced coin payouts with fruit-flavored chewing
     gum, turning standard reels into cherry and melon symbols.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-01'
+  reason: not enough sources
 - id: what-if-you-stood-next-to-a-ships-foghor
   title_idea: What If You Stood Next to a Ship's Foghorn
   category: what_if
   format: explainer
   angle: If you stood right in front of a ship's foghorn blasting at 140 decibels, the intense sound waves wouldn't
     just deafen you—they could vibrate your lungs until you nauseated.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-01'
+  reason: 'invalid story: too short: 89 words (130-170); beat 3 event 0: at_word 5 out of range (0-4); beat 3 event
+    1: at_word 5 out of range (0-4)'
 - id: levels-of-anchors-from-stone-to-supertan
   title_idea: 'Levels of Anchors: From Stone to Supertanker'
   category: levels
