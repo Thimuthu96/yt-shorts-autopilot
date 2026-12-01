@@ -1,0 +1,1360 @@
+{
+  "slug": "why-pirates-wore-eyepatches",
+  "title": "Why Pirates Wore Eyepatches",
+  "version": 2,
+  "category": "history",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "pirate": {
+      "look": {
+        "costume": "pirate",
+        "bandana": "#990000",
+        "prop": "sword"
+      }
+    },
+    "mate": {
+      "look": {
+        "costume": "pirate",
+        "hat": "tricorn"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.aao.org/eye-health/anatomy/dark-adaptation",
+      "title": "American Academy of Ophthalmology - Dark Adaptation"
+    },
+    {
+      "url": "https://mythresults.com/episode71",
+      "title": "MythBusters Episode 71: Pirates - Eyepatch"
+    },
+    {
+      "url": "https://www.rmg.co.uk/stories/maritime-history/pirates-fact-or-fiction",
+      "title": "National Maritime Museum (Greenwich) - Pirates Fact or Fiction"
+    }
+  ],
+  "summary": "Human eyes require up to 30 minutes to regenerate rhodopsin and adapt to total darkness. While historical records lack tactical documentation, tests prove swapping an eyepatch grants immediate night vision below deck.",
+  "hashtags": [
+    "#PirateHistory",
+    "#Eyepatch",
+    "#ScienceFacts",
+    "#NavalHistory",
+    "#DidYouKnow"
+  ],
+  "beats": [
+    {
+      "text": "If you charged below deck during battle,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cn1",
+          "type": "cannon",
+          "pos": [
+            2.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "pirate",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": "run_across"
+        },
+        {
+          "id": "mate",
+          "pos": [
+            -1.6,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "pirate",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "pirate",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually be blind for thirty minutes.",
+      "say": "you'd actually be blind for 30 minutes.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Wooden ships had pitch-black gun rooms",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cn2",
+          "type": "cannon",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "cr1",
+          "type": "crate",
+          "pos": [
+            -1.6,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "pirate",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": "drop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "pirate",
+        "roll": 4
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "with zero sunlight reaching inside.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "NO LIGHT",
+          "style": "plank",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "Human eyes need twenty to thirty minutes",
+      "say": "Human eyes need 20 to 30 minutes",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t1",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "j1",
+          "type": "jar",
+          "pos": [
+            0.0,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "20-30 MINS",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.3,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "to fully adapt to total darkness",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "by regenerating rhodopsin pigments.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.0,
+            1.4,
+            -2.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "In a life or death firefight,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cn3",
+          "type": "cannon",
+          "pos": [
+            1.8,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            -1.8,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "pirate",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "mate",
+          "pos": [
+            1.4,
+            0,
+            -1.6
+          ],
+          "facing": "left",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "fx",
+          "type": "gunsmoke",
+          "at": [
+            1.8,
+            1.2,
+            -1.8
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "pirate",
+        "look_at": "mate",
+        "roll": 6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "waiting thirty minutes means certain defeat.",
+      "say": "waiting 30 minutes means certain defeat.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "motion",
+          "who": "pirate",
+          "motion": "shake"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "pain"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "pirate",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "Enter the clever pirate eyepatch trick.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "pirate",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "smug"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Keep one eye covered under bright sunlight,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "PATCH ON",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.2,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "pirate",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "and its rhodopsin pigments stay prepared.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.0,
+            1.8,
+            -1.2
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "When running straight below deck,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cn4",
+          "type": "cannon",
+          "pos": [
+            1.5,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "pirate",
+          "pos": [
+            -1.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": "run_across"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "pirate",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": 12
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "you just swap the eyepatch over.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "pirate",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "pirate",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Instantly, that eye gets dark vision,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.0,
+            1.9,
+            -1.2
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "granting clear sight without waiting.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "pirate",
+          "act": "jump"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "pirate",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "MythBusters tested this exact theory in 2007",
+      "say": "MythBusters tested this exact theory in 2007",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t2",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "2007",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and proved the eyepatch trick works.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Yet naval historians checked seventeenth-century records,",
+      "say": "Yet naval historians checked 17th century records,",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t3",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "think",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and found zero pirate logs confirming it.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "0 LOGS",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Medical records from that era",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "never mention tactical eye patches.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Most patches protected healing injuries",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "b2",
+          "type": "barrel",
+          "pos": [
+            1.0,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "pirate",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "pain",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "pirate",
+          "pose": "hold"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "pirate",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "or added theatrical intimidation on deck.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "smug"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "Still, the eye science remains sound",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.0,
+            2.0,
+            -1.5
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "whenever you charge below deck in battle.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cn5",
+          "type": "cannon",
+          "pos": [
+            2.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "pirate",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": "run_across"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "pirate",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": 10
+      },
+      "transition": "whipR"
+    }
+  ]
+}

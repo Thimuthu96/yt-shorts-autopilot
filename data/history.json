@@ -373,6 +373,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "brief_date": "2026-12-01",
+      "published_at": "2026-12-01T23:41:51+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-pirates-wore-eyepatches",
+      "title": "Why Pirates Wore Eyepatches",
+      "category": "history",
+      "format": "explainer",
+      "topic_id": "why-pirates-wore-eyepatches-before-injur",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 53.9,
+      "video_id": "hrmF19ioUo4",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

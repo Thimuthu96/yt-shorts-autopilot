@@ -510,17 +510,17 @@
   format: levels
   angle: From a heavy stone tied to a rope, to wooden-fluked hooks, iron grapnels, and 100-ton supertanker claws
     built to hold against hurricane-force waves.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-01'
+  reason: not enough sources
 - id: why-pirates-wore-eyepatches-before-injur
   title_idea: Why Pirates Wore Eyepatches Before Injury
   category: history
   format: explainer
   angle: If a pirate ran from bright sunlight straight below deck into a dark hold, swapping an eyepatch to the
     other eye instantly gave them perfect dark-adapted vision.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-01'
   reason: null
 - id: why-a-green-flash-appears-at-ocean-sunse
   title_idea: Why a Green Flash Appears at Ocean Sunset
@@ -573,6 +573,141 @@
   format: explainer
   angle: If a train car moves forward at 60 mph and fires a cannonball backward at exactly 60 mph, the ball cancels
     out its forward speed and drops straight to the ground.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-ships-kept-barrels-of-urine-on-board
+  title_idea: Why Ships Kept Barrels of Urine on Board
+  category: history
+  format: explainer
+  angle: If you stepped onto an 18th-century warship, you'd find hundreds of gallons of stale urine saved intentionally
+    to degrease wool uniforms and produce gunpowder.
+  status: queued
+  used_on: null
+  reason: null
+- id: how-warships-stopped-cannons-from-flying
+  title_idea: How Warships Stopped Cannons From Flying Backwards
+  category: engineering
+  format: explainer
+  angle: If a three-ton iron cannon fired without heavy thick ropes binding it to the hull, the recoil force would
+    send it smashing straight through the opposite side of the ship.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-sea-ice-doesnt-taste-like-salt-water
+  title_idea: Why Sea Ice Doesn't Taste Like Salt Water
+  category: science
+  format: explainer
+  angle: If you melt frozen ocean ice, you can actually drink it because water molecules push out salt ions as they
+    freeze into a solid crystalline lattice.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-you-see-the-same-word-everywhere-aft
+  title_idea: Why You See the Same Word Everywhere After Learning It
+  category: psychology
+  format: explainer
+  angle: If you learn an obscure new word today, you'll swear everyone suddenly started saying it, but your brain
+    just stopped filtering out what it previously ignored.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-guarding-graves-with-pull-bel
+  title_idea: The Job of Guarding Graves With Pull Bells
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you were buried alive in the 1800s, a string tied to your finger ran up to a graveyard bell so a paid
+    watchman sitting overhead could dig you up.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-every-standard-die-adds-up-to-seven
+  title_idea: Why Every Standard Die Adds Up to Seven
+  category: luck_games
+  format: explainer
+  angle: If you roll any standard six-sided die, opposite sides will always add up to 7 to prevent dishonest carvers
+    from weighting specific face pairs.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-pulled-the-emergency-brake-o
+  title_idea: What If You Pulled the Emergency Brake on a Train
+  category: what_if
+  format: explainer
+  angle: If you yank the emergency lever on a speeding train car, you dump air pressure that releases steel shoes
+    to clamp raw metal rails at over 1,000 degrees heat.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-ship-cannons
+  title_idea: Levels of Ship Cannons
+  category: levels
+  format: levels
+  angle: Escalating through 5 levels from a tiny 1-pound swivel deck gun mounted on a rail to massive 18-inch naval
+    guns launching shells heavier than an elephant.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-tax-that-made-ships-build-skinny-dec
+  title_idea: The Tax That Made Ships Build Skinny Decks
+  category: history
+  format: explainer
+  angle: If your merchant ship entered 17th-century Denmark, tax collectors measured only the main deck's width,
+    inspiring traders to build balloon-shaped hulls with tiny top decks.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-trains-shoot-sand-at-their-own-wheel
+  title_idea: Why Trains Shoot Sand at Their Own Wheels
+  category: engineering
+  format: explainer
+  angle: If a 100-ton locomotive starts slipping on wet steel rails, a nozzle sprays raw sand directly under the
+    spinning wheels to instantly double traction.
+  status: queued
+  used_on: null
+  reason: null
+- id: how-blast-furnaces-turn-dirt-into-floati
+  title_idea: How Blast Furnaces Turn Dirt Into Floating Glass
+  category: science
+  format: explainer
+  angle: If you throw raw iron ore into a 2,000-degree furnace, iron stays trapped in rock until you add crushed
+    limestone, binding dirt into liquid glass that floats away.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-running-gunpowder-to-ship-can
+  title_idea: The Job of Running Gunpowder to Ship Cannons
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you were an 8-year-old sailor in 1805, your daily battle job was sprinting barefoot through dark narrow
+    decks carrying open cloth bags of explosive black powder.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-switching-doors-doubles-your-chance
+  title_idea: Why Switching Doors Doubles Your Chance to Win
+  category: luck_games
+  format: explainer
+  angle: If a game host shows you three doors with a prize behind one and eliminates a bad door, switching your
+    choice doubles your win rate from 33 percent to 66 percent.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-dropped-iron-into-molten-gla
+  title_idea: What If You Dropped Iron Into Molten Glass
+  category: what_if
+  format: explainer
+  angle: If you drop a solid iron cannonball into a furnace of liquid slag, the heavy iron floats on top because
+    solid metal is less dense than liquid rock.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-sea-navigation
+  title_idea: Levels of Sea Navigation
+  category: levels
+  format: levels
+  angle: Escalating through 5 levels from staring at cloud patterns and migrating birds to using astrolabes, mechanical
+    chronometers, and satellite constellation pings.
   status: queued
   used_on: null
   reason: null
