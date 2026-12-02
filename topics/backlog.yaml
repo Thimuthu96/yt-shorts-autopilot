@@ -546,27 +546,29 @@
   format: explainer
   angle: If you bolt sacrificial zinc plates to a steel ship hull, saltwater creates a natural battery effect that
     corrodes the zinc completely while leaving the ship's steel untouched.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-02'
+  reason: 'invalid story: beat 12 event 1: at_word 4 out of range (0-3); beat 20 event 0: at_word 4 out of range
+    (0-3); beat 20 event 1: at_word 4 out of range (0-3)'
 - id: why-you-hear-your-heart-in-silent-rooms
   title_idea: Why You Hear Your Heart in Silent Rooms
   category: psychology
   format: explainer
   angle: If you sit inside an anechoic soundproof chamber, your brain automatically turns up your internal audio
     gain so high that you start hearing blood rushing through your own ears.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-02'
+  reason: not enough sources
 - id: why-playing-cards-have-two-heads
   title_idea: Why Playing Cards Have Two Heads
   category: luck_games
   format: explainer
   angle: Before double-headed face cards were invented in 1850, players had to physically flip single-head cards
     right-side up, immediately tipping off opponents to good hands.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-02'
+  reason: 'invalid story: too short: 116 words (130-170); beat 7: 9 words (2-8); beat 16 event 0: at_word 4 out
+    of range (0-3)'
 - id: what-if-you-fired-a-cannon-on-a-train
   title_idea: What If You Fired a Cannon on a Train
   category: what_if
