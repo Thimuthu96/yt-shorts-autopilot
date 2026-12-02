@@ -528,17 +528,17 @@
   format: explainer
   angle: If you watch the sun sink past a flat ocean horizon, atmospheric refraction acts like a giant glass prism,
     flashing an emerald green beam for exactly one second.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-02'
+  reason: not enough sources
 - id: the-job-of-inspecting-the-kings-breath
   title_idea: The Job of Inspecting the King's Breath
   category: laws_jobs_customs
   format: explainer
   angle: In medieval royal courts, groom officers didn't just taste food for poison—they had to smell the king's
     breath and inspect his bed sheets every morning to check for slow toxins.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-02'
   reason: null
 - id: how-ships-use-zinc-blocks-to-stop-rust
   title_idea: How Ships Use Zinc Blocks to Stop Rust
