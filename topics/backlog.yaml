@@ -575,18 +575,18 @@
   format: explainer
   angle: If a train car moves forward at 60 mph and fires a cannonball backward at exactly 60 mph, the ball cancels
     out its forward speed and drops straight to the ground.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-03'
+  reason: 'invalid story: too short: 123 words (130-170); beat 11 event 0: at_word 5 out of range (0-4)'
 - id: why-ships-kept-barrels-of-urine-on-board
   title_idea: Why Ships Kept Barrels of Urine on Board
   category: history
   format: explainer
   angle: If you stepped onto an 18th-century warship, you'd find hundreds of gallons of stale urine saved intentionally
     to degrease wool uniforms and produce gunpowder.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-03'
+  reason: 'fact-check failed: fact-check returned no verdict'
 - id: how-warships-stopped-cannons-from-flying
   title_idea: How Warships Stopped Cannons From Flying Backwards
   category: engineering
