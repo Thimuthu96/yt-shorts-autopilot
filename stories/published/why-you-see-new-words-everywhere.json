@@ -1,0 +1,1505 @@
+{
+  "slug": "why-you-see-new-words-everywhere",
+  "title": "Why You See New Words Everywhere",
+  "version": 2,
+  "category": "psychology",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "reader": {
+      "look": {
+        "costume": "plain",
+        "hat": "cap"
+      }
+    },
+    "prof": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.healthline.com/health/baader-meinhof-phenomenon",
+      "title": "The Baader-Meinhof Phenomenon: Why Do You See New Words Everywhere After Learning Them? - Healthline"
+    },
+    {
+      "url": "https://languagelog.ldc.upenn.edu/nll/?p=1397",
+      "title": "Frequency Illusion - Language Log"
+    }
+  ],
+  "summary": "When a newly learned word suddenly appears everywhere, you are experiencing the Baader-Meinhof phenomenon, or frequency illusion. Your brain processes roughly 11 million bits of information per second but only consciously handles 40 to 50 bits, using selective attention and confirmation bias to filter out what it previously ignored.",
+  "hashtags": [
+    "#BaaderMeinhof",
+    "#FrequencyIllusion",
+    "#BrainHacks",
+    "#PsychologyFacts",
+    "#CognitiveBiases"
+  ],
+  "beats": [
+    {
+      "text": "If your brain stopped filtering information,",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            1.8,
+            0,
+            -2.5
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "scared"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually collapse from sensory overload.",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "fall"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Every single second,",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "your brain processes roughly",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "11 million bits of data.",
+      "say": "eleven million bits of data.",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "11,000,000 BITS",
+          "pos": [
+            -0.6,
+            3.3,
+            -2.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            1.8,
+            1.5,
+            -2.5
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "But your conscious mind",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.5,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "handles only 40 to 50.",
+      "say": "handles only forty to fifty.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "40-50 BITS",
+          "pos": [
+            -0.8,
+            3.3,
+            -2.5
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "To keep you sane,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "a massive filter drops everything",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            0.8,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "sly",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0.8,
+            0.5,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "it marks as useless.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "That explains why learning a word",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sp",
+          "type": "sign_post",
+          "pos": [
+            1.8,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "reader",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "NEW WORD",
+          "pos": [
+            -0.6,
+            3.3,
+            -2.5
+          ],
+          "style": "paper"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "reader",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "makes it pop up everywhere.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "reader",
+          "motion": "hop"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "medium",
+        "subject": "reader"
+      },
+      "transition": null
+    },
+    {
+      "text": "In 1994, a reader",
+      "say": "In nineteen ninety-four, a reader",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "chr",
+          "type": "chair",
+          "pos": [
+            -0.8,
+            0,
+            -2.1
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "reader",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1994",
+          "pos": [
+            -1.8,
+            3.2,
+            -3.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "reader",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "reader"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "of the St. Paul Pioneer Press",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "PIONEER PRESS",
+          "pos": [
+            0.5,
+            3.0,
+            -2.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "close",
+        "subject": "reader"
+      },
+      "transition": null
+    },
+    {
+      "text": "noticed a German militant group's name",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "reader",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "reader",
+          "act": "look_at",
+          "id": "tbl"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "reader",
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "twice in 24 hours.",
+      "say": "twice in twenty-four hours.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "2X IN 24 HRS",
+          "pos": [
+            0,
+            3.3,
+            -2.5
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "reader",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "reader"
+      },
+      "transition": null
+    },
+    {
+      "text": "That coined the term",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Baader-Meinhof phenomenon.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "BAADER-MEINHOF",
+          "pos": [
+            0,
+            3.3,
+            -2.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0,
+            2.2,
+            -1.2
+          ]
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "In 2006, Stanford professor",
+      "say": "In two thousand six, Stanford professor",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "chr",
+          "type": "chair",
+          "pos": [
+            -1.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "prof",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "2006",
+          "pos": [
+            -1.5,
+            3.2,
+            -2.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "prof",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "prof",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Arnold Zwicky dubbed it",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "ARNOLD ZWICKY",
+          "pos": [
+            0,
+            3.2,
+            -2.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "prof",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "prof"
+      },
+      "transition": null
+    },
+    {
+      "text": "the frequency illusion.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "FREQUENCY ILLUSION",
+          "pos": [
+            0,
+            3.3,
+            -2.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "prof",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "prof"
+      },
+      "transition": null
+    },
+    {
+      "text": "He showed it combines two biases.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "prof",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "prof"
+      },
+      "transition": null
+    },
+    {
+      "text": "Selective attention flags the word",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "SELECTIVE ATTENTION",
+          "pos": [
+            -0.5,
+            3.3,
+            -2.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0,
+            2.2,
+            -1.2
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "prof"
+      },
+      "transition": null
+    },
+    {
+      "text": "as newly important,",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "prof",
+          "expr": "excited"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "closeUp",
+        "frame": "close",
+        "subject": "prof"
+      },
+      "transition": null
+    },
+    {
+      "text": "so your filter stops ignoring it.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "prof",
+          "motion": "hop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "prof",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "prof"
+      },
+      "transition": null
+    },
+    {
+      "text": "Then confirmation bias takes over.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "chr",
+          "type": "chair",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "think",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "CONFIRMATION BIAS",
+          "pos": [
+            0,
+            3.3,
+            -2.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "You remember every single appearance,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0,
+            2.2,
+            -1.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "while forgetting millions of unsaid moments.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Speech around you never changed.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sp",
+          "type": "sign_post",
+          "pos": [
+            1.5,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "cross",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "reader",
+          "pos": [
+            1.0,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "reader"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Only your internal perception shifted.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Your brain just stopped filtering",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            1.8,
+            0,
+            -2.5
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "what was always there.",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "wave"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ]
+}

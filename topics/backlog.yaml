@@ -611,8 +611,8 @@
   format: explainer
   angle: If you learn an obscure new word today, you'll swear everyone suddenly started saying it, but your brain
     just stopped filtering out what it previously ignored.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-04'
   reason: null
 - id: the-job-of-guarding-graves-with-pull-bel
   title_idea: The Job of Guarding Graves With Pull Bells

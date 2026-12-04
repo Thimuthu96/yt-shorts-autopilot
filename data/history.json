@@ -439,6 +439,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "brief_date": "2026-12-04",
+      "published_at": "2026-12-04T23:18:29+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-you-see-new-words-everywhere",
+      "title": "Why You See New Words Everywhere",
+      "category": "psychology",
+      "format": "explainer",
+      "topic_id": "why-you-see-the-same-word-everywhere-aft",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 46.8,
+      "video_id": "xBxZrvnAIeU",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
