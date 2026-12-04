@@ -593,17 +593,17 @@
   format: explainer
   angle: If a three-ton iron cannon fired without heavy thick ropes binding it to the hull, the recoil force would
     send it smashing straight through the opposite side of the ship.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-04'
+  reason: not enough sources
 - id: why-sea-ice-doesnt-taste-like-salt-water
   title_idea: Why Sea Ice Doesn't Taste Like Salt Water
   category: science
   format: explainer
   angle: If you melt frozen ocean ice, you can actually drink it because water molecules push out salt ions as they
     freeze into a solid crystalline lattice.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-04'
   reason: null
 - id: why-you-see-the-same-word-everywhere-aft
   title_idea: Why You See the Same Word Everywhere After Learning It

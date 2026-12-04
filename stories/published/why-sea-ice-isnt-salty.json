@@ -1,0 +1,1500 @@
+{
+  "slug": "why-sea-ice-isnt-salty",
+  "title": "Why Sea Ice Doesn't Taste Like Salt Water",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "explorer": {
+      "look": {
+        "costume": "officer",
+        "coat": "#1E2A38",
+        "hat": "beanie"
+      }
+    },
+    "scientist": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round",
+        "prop": "flask"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.britannica.com/science/sea-ice%60",
+      "title": "Let's search for sea ice freezing process on NOAA / USGS / NSIDC / Britannica.$$\\text{search}\\left(\\text{site:britannica.com \"sea ice\" brine salinity}\\right)$$$$\\text{search}\\left(\\text{site:usgs.gov \"sea ice\" salt}\\right)$$ Finished structuring search queries.    *   Let's check Britannica: `"
+    },
+    {
+      "url": "https://science.nasa.gov/earth/earth-observatory/",
+      "title": "Let's check USGS or NASA Earth Observatory: `"
+    },
+    {
+      "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice",
+      "title": "All About Sea Ice: Characteristics"
+    },
+    {
+      "url": "https://science.nasa.gov/earth/earth-observatory/sea-ice/",
+      "title": "Sea Ice: Environment Canada / NASA Earth Observatory"
+    },
+    {
+      "url": "https://www.britannica.com/science/sea-ice",
+      "title": "Sea ice dynamics and salinity"
+    }
+  ],
+  "summary": "Ocean water contains 35 grams of salt per liter, but frozen sea ice can actually be melted into safe drinking water. When seawater freezes, its crystal lattice excludes salt through brine rejection. Over time, summer melt flushes out trapped brine, leaving aged multiyear sea ice almost completely fresh.",
+  "hashtags": [
+    "#SeaIce",
+    "#ScienceFacts",
+    "#Arctic",
+    "#Oceanography",
+    "#Chemistry"
+  ],
+  "beats": [
+    {
+      "text": "If you're stranded in the Arctic,",
+      "set": {
+        "type": "open_sea",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ice1",
+          "type": "pillar_rock",
+          "pos": [
+            -3,
+            -1.5,
+            -12
+          ],
+          "scale": 0.8
+        },
+        {
+          "id": "ice2",
+          "type": "pillar_rock",
+          "pos": [
+            4,
+            -1.5,
+            -15
+          ],
+          "scale": 1.0
+        }
+      ],
+      "chars": [
+        {
+          "id": "explorer",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "explorer",
+          "motion": "shake"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "explorer",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "explorer",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you could actually drink frozen sea ice.",
+      "set": {
+        "type": "open_sea",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "explorer",
+          "act": "look_at",
+          "id": "gus"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "explorer",
+        "look_at": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Seawater has thirty-five grams of salt",
+      "say": "Seawater has 35 grams of salt",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            -1.8,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "mug1",
+          "type": "mug",
+          "pos": [
+            -0.4,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.5,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "barrel1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "in every single liter,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "35 g/L Salt",
+          "style": "metal",
+          "pos": [
+            -1.4,
+            2.8,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "making raw ocean water deadly.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "explorer",
+          "pos": [
+            -1.5,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "pain",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "explorer",
+          "act": "drink"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "explorer",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "explorer",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "So why isn't sea ice salty?",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "shrug",
+          "expr": "sly",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "scientist",
+          "act": "look_at",
+          "id": "gus"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "scientist",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "When ocean water freezes,",
+      "set": {
+        "type": "open_sea",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ice_block",
+          "type": "pillar_rock",
+          "pos": [
+            0,
+            -1.8,
+            -8
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "water molecules bind together",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "scientist",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "scientist",
+        "angle": -6
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "into a strict crystal lattice.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "Crystal Lattice",
+          "style": "paper",
+          "pos": [
+            0,
+            3.1,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0,
+            1.2,
+            -1.6
+          ],
+          "scale": 0.6
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -1.8
+        ],
+        "dist": 4.0,
+        "height": 0.2,
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "That grid has no room",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "scientist",
+          "expr": "smug"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "scientist",
+          "pose": "cross"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scientist"
+      },
+      "transition": null
+    },
+    {
+      "text": "for sodium and chloride ions.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "scientist",
+          "act": "point_at",
+          "id": "jar1"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scientist",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "So the ice excludes salt,",
+      "set": {
+        "type": "open_sea",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ice_sheet",
+          "type": "pillar_rock",
+          "pos": [
+            0,
+            -2.0,
+            -10
+          ],
+          "scale": 1.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            1.2,
+            -0.5,
+            -3.0
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 15,
+        "roll": -4
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "a process called brine rejection.",
+      "set": {
+        "type": "open_sea",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "Brine Rejection",
+          "style": "banner",
+          "pos": [
+            0,
+            3.3,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "Young first-year sea ice",
+      "set": {
+        "type": "coast",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "young_ice",
+          "type": "crate",
+          "pos": [
+            -0.5,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            1.2,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "scientist",
+          "act": "point_at",
+          "id": "young_ice"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "scientist",
+        "look_at": "young_ice"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "still traps tiny brine pockets,",
+      "set": {
+        "type": "coast",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "4-10 ppt Salt",
+          "style": "chalk",
+          "pos": [
+            -0.5,
+            2.4,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "scientist",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "keeping it slightly salty.",
+      "set": {
+        "type": "coast",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "explorer",
+          "pos": [
+            -1.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "sad",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "explorer",
+          "act": "cower"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "explorer",
+        "angle": 20
+      },
+      "transition": null
+    },
+    {
+      "text": "But during summer melt,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sun_cloud",
+          "type": "cloud",
+          "pos": [
+            2,
+            4,
+            -12
+          ],
+          "scale": 1.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "armsUp",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "scale": 0.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "gravity drains liquid salt down,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "bubbles",
+          "at": [
+            0.5,
+            0.2,
+            -1.5
+          ],
+          "scale": 0.6
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "drop",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "flushing it through micro-channels.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "After surviving one full summer,",
+      "set": {
+        "type": "open_sea",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "old_ice",
+          "type": "pillar_rock",
+          "pos": [
+            0,
+            -1.5,
+            -8
+          ],
+          "scale": 1.3
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "it becomes multiyear sea ice,",
+      "set": {
+        "type": "open_sea",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "Multiyear Sea Ice",
+          "style": "plank",
+          "pos": [
+            0,
+            3.2,
+            -2.6
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "losing ninety-seven percent of salt.",
+      "say": "losing 97 percent of salt.",
+      "set": {
+        "type": "open_sea",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "97% Salt Gone",
+          "style": "banner",
+          "pos": [
+            0,
+            3.4,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "In eighteen ninety-three, explorer Fridtjof Nansen",
+      "say": "In 1893, explorer Fridtjof Nansen",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "flag1",
+          "type": "flag",
+          "pos": [
+            2,
+            0,
+            -3
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "explorer",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1893 Nansen",
+          "style": "plank",
+          "pos": [
+            -0.6,
+            3.0,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "explorer",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "safely melted old bluish sea ice",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "pot",
+          "type": "mug",
+          "pos": [
+            0.5,
+            0.8,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0.5,
+            1.0,
+            -1.5
+          ],
+          "scale": 0.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "explorer",
+          "act": "look_at",
+          "id": "pot"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "explorer",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "for fresh, sweet drinking water.",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "explorer",
+          "act": "drink"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "explorer",
+          "expr": "happy"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "explorer",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Salty ocean water freezes fresh,",
+      "set": {
+        "type": "open_sea",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship1",
+          "type": "ship",
+          "pos": [
+            -10,
+            -0.5,
+            -30
+          ],
+          "scale": 0.9
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "cross",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and multiyear ice keeps you alive.",
+      "set": {
+        "type": "open_sea",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "cheer",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "explorer",
+          "pos": [
+            1.4,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "toast",
+          "expr": "happy",
+          "talk": false,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "explorer",
+          "act": "toast"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "explorer"
+      },
+      "transition": "whipU"
+    }
+  ]
+}
