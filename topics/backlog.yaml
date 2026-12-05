@@ -620,9 +620,9 @@
   format: explainer
   angle: If you were buried alive in the 1800s, a string tied to your finger ran up to a graveyard bell so a paid
     watchman sitting overhead could dig you up.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-05'
+  reason: not enough sources
 - id: why-every-standard-die-adds-up-to-seven
   title_idea: Why Every Standard Die Adds Up to Seven
   category: luck_games
