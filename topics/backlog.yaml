@@ -629,8 +629,8 @@
   format: explainer
   angle: If you roll any standard six-sided die, opposite sides will always add up to 7 to prevent dishonest carvers
     from weighting specific face pairs.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-05'
   reason: null
 - id: what-if-you-pulled-the-emergency-brake-o
   title_idea: What If You Pulled the Emergency Brake on a Train
@@ -710,6 +710,141 @@
   format: levels
   angle: Escalating through 5 levels from staring at cloud patterns and migrating birds to using astrolabes, mechanical
     chronometers, and satellite constellation pings.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-train-wheels-are-tapered-not-flat
+  title_idea: Why Train Wheels Are Tapered Not Flat
+  category: engineering
+  format: explainer
+  angle: If train wheels were flat cylinders, sharp turns would derail the train instantly; a subtle cone shape
+    automatically centers the wheels back onto the rails.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-ships-were-coated-in-boiling-tar
+  title_idea: Why Old Ships Were Coated in Boiling Tar
+  category: history
+  format: explainer
+  angle: If sailors didn't paint wooden hulls with hot pine pitch, microscopic shipworms would bore thousands of
+    tunnels through the planks until the ship snapped under its own weight.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-wet-sand-gets-dry-under-your-footste
+  title_idea: Why Wet Sand Gets Dry Under Your Footsteps
+  category: science
+  format: explainer
+  angle: When you step on damp beach sand, the footprint turns instantly dry white because packing the sand grains
+    forces water down into the newly opened gaps between them.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-you-cant-tickle-yourself
+  title_idea: Why You Can't Tickle Yourself
+  category: psychology
+  format: explainer
+  angle: If you try to tickle your own skin, your cerebellum predicts the exact touch milliseconds before it happens
+    and completely suppresses your brain's panic response.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-listening-for-cracks-in-canno
+  title_idea: The Job of Listening for Cracks in Cannonballs
+  category: laws_jobs_customs
+  format: explainer
+  angle: Naval inspectors struck every cast-iron cannonball with a small hammer—a dull thud meant microscopic air
+    pockets that would shatter the ball inside your own gun.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-playing-card-backs-have-patterns
+  title_idea: Why Playing Card Backs Have Patterns
+  category: luck_games
+  format: explainer
+  angle: If playing cards had plain white backs, gamblers could easily read card values reflected off polished metal
+    coat buttons or mirrored pocket watches.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-stood-inside-a-ship-boiler-r
+  title_idea: What If You Stood Inside a Ship Boiler Room
+  category: what_if
+  format: explainer
+  angle: Coal trimmers worked non-stop in ambient heat over 130°F, where a single ruptured steam pipe could superheat
+    the room and cook a worker's lungs instantly.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-ship-signals-from-lantern-to-f
+  title_idea: 'Levels of Ship Signals: From Lantern to Flare'
+  category: levels
+  format: levels
+  angle: Escalating across 5 stages from swinging hand lanterns to signaling flags, heavy blank cannon blasts, and
+    chemical distress flares lit across open water.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-bridges-built-wooden-teeth-into
+  title_idea: Why Old Bridges Built Wooden Teeth Into Stone
+  category: engineering
+  format: explainer
+  angle: Builders hammered thousands of sharpened wooden stilts deep into riverbeds because oxygen-starved mud prevents
+    rot, allowing wood under stone piers to last centuries.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-oil-and-water-refuse-to-mix
+  title_idea: Why Oil and Water Refuse to Mix
+  category: science
+  format: explainer
+  angle: If you pour cooking oil into water, water molecules cling to one another so tightly that they literally
+    squeeze the non-polar oil molecules out of the liquid matrix.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-smelling-butter-on-old-ships
+  title_idea: The Job of Smelling Butter on Old Ships
+  category: laws_jobs_customs
+  format: explainer
+  angle: Harbour inspectors drove hollow iron skewers to the bottom of butter casks; if a single layer smelled rancid,
+    the entire barrel was rejected to save a crew from mass food poisoning.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-castle-stairs-always-turn-clockwise
+  title_idea: Why Castle Stairs Always Turn Clockwise
+  category: history
+  format: explainer
+  angle: Medieval spiral staircases wind clockwise ascending so right-handed defenders walking down had free sword
+    room while attackers charging up struck stone walls.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-slot-machines-fake-near-misses
+  title_idea: Why Slot Machines Fake Near Misses
+  category: luck_games
+  format: explainer
+  angle: When two jackpot symbols align and the third stops one notch away, the reel didn't almost win—it was programmed
+    to display that exact loss to trigger your brain's dopamine reward loop.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-fired-a-pistol-underwater
+  title_idea: What If You Fired a Pistol Underwater
+  category: what_if
+  format: explainer
+  angle: Because water is 800 times denser than air, a bullet fired beneath the surface stops cold after just three
+    feet while gas pressure risks blowing the pistol frame apart.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-fire-from-matchstick-to-sun
+  title_idea: 'Levels of Fire: From Matchstick to Sun'
+  category: levels
+  format: levels
+  angle: Escalating across 5 terrifying stages from a matchstick's 600°C flame to Bunsen burners, iron furnace cores,
+    and the 15-million-degree center of the sun.
   status: queued
   used_on: null
   reason: null

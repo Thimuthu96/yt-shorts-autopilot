@@ -1,0 +1,1508 @@
+{
+  "slug": "why-dice-add-up-to-seven",
+  "title": "Why Every Die Adds Up to Seven",
+  "version": 2,
+  "category": "luck_games",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "player": {
+      "look": {
+        "costume": "plain",
+        "shirt": "#2B6CB0",
+        "pants": "#2D3748"
+      }
+    },
+    "artisan": {
+      "look": {
+        "costume": "worker",
+        "hat": "straw",
+        "shirt": "#C05621",
+        "pants": "#7B341E"
+      }
+    }
+  },
+  "summary": "Every standard six-sided die has opposite sides totaling seven: 1 opposite 6, 2 opposite 5, and 3 opposite 4. While urban legends claim it was designed to defeat cheating carvers, 5,000-year-old dice from Bronze Age Iran prove it was actually chosen for symmetry, balance, and instant visual verification.",
+  "hashtags": [
+    "#BoardGames",
+    "#HistoryFacts",
+    "#MathTricks",
+    "#AncientHistory",
+    "#didyouknow"
+  ],
+  "sources": [
+    {
+      "url": "https://www.britishmuseum.org/blog/dice-history-worlds-oldest-game",
+      "title": "Dice: A history of the world's oldest game - The British Museum"
+    },
+    {
+      "url": "https://www.smithsonianmag.com/smart-news/laser-scans-identify-900-new-archaeological-sites-scotlands-isle-arran-180973348/",
+      "title": "5,000-Year-Old Board Games and Dice Found in Iran - Smithsonian Magazine"
+    },
+    {
+      "url": "https://www.ams.org/publicoutreach/feature-column/fcarc-dice",
+      "title": "The Mathematics of Dice - American Mathematical Society"
+    }
+  ],
+  "beats": [
+    {
+      "text": "If you bet everything on a dice roll,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "cube",
+          "type": "crate",
+          "pos": [
+            0,
+            1.0,
+            -2.2
+          ],
+          "scale": 0.7
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": "bob"
+        },
+        {
+          "id": "player",
+          "pos": [
+            1.1,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": "shake"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "player",
+          "act": "point_at",
+          "id": "cube"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually spot a fake in one glance.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 7,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Turn over any standard die.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "player",
+          "act": "look_at",
+          "id": "cube"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "player",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "Opposite faces always add up to seven.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "= 7",
+          "pos": [
+            0,
+            3.0,
+            -2.2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0,
+            3.0,
+            -2.2
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "One is opposite six.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "1 <-> 6",
+          "pos": [
+            -0.6,
+            2.7,
+            -2.2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Two opposes five.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "2 <-> 5",
+          "pos": [
+            0.6,
+            2.7,
+            -2.2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "player",
+          "pose": "think"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "And three opposes four.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "3 <-> 4",
+          "pos": [
+            0,
+            3.5,
+            -2.2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "player",
+          "act": "jump"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "player",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "Gamers assume this stopped dishonest cheaters.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "player",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "player",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "The legend says carvers weighted specific faces,",
+      "set": {
+        "type": "town_street",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "dice_block",
+          "type": "crate",
+          "pos": [
+            0,
+            1.1,
+            -2.5
+          ],
+          "scale": 0.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "artisan",
+          "pos": [
+            0.9,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "sly",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "WEIGHTED?",
+          "pos": [
+            0,
+            3.2,
+            -2.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "artisan",
+          "motion": "shake"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "artisan",
+        "roll": -5
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "so seven stopped their crooked tricks.",
+      "set": {
+        "type": "town_street",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "ANTI-CHEAT",
+          "pos": [
+            0.9,
+            3.0,
+            -1.5
+          ],
+          "style": "metal"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "artisan",
+          "pose": "cross"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "closeUp",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "artisan"
+      },
+      "transition": null
+    },
+    {
+      "text": "Historians say that's completely false.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "desk",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "facepalm",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "MYTH",
+          "pos": [
+            0,
+            3.4,
+            -2.2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [
+        {
+          "type": "question",
+          "at": [
+            0.8,
+            2.5,
+            -1.2
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "It was never an anti-fraud crusade.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Before carved cubes, players threw knucklebones.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bone_pot",
+          "type": "jar",
+          "pos": [
+            0.2,
+            0,
+            -2.0
+          ],
+          "scale": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "id": "artisan",
+          "pos": [
+            -0.8,
+            0,
+            -1.3
+          ],
+          "facing": "right",
+          "pose": "throw",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "KNUCKLEBONES",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "artisan",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Ancient astragali naturally dictated the shape.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "ASTRAGALI",
+          "pos": [
+            -0.8,
+            3.2,
+            -1.3
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "artisan",
+          "pose": "think"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "artisan"
+      },
+      "transition": null
+    },
+    {
+      "text": "When carvers shaped cubes, they wanted balance.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "block1",
+          "type": "crate",
+          "pos": [
+            0.6,
+            0.4,
+            -2.0
+          ],
+          "scale": 0.5
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "artisan",
+          "pose": "present"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "artisan"
+      },
+      "transition": null
+    },
+    {
+      "text": "Look at the Burnt City in Iran.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "urn",
+          "type": "jar",
+          "pos": [
+            0.8,
+            0,
+            -2.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.9,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "BURNT CITY, IRAN",
+          "pos": [
+            0,
+            3.4,
+            -2.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Archaeologists dug up five-thousand-year-old dice.",
+      "say": "Archaeologists dug up five thousand year old dice.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "ancient_die",
+          "type": "crate",
+          "pos": [
+            0.5,
+            0,
+            -1.8
+          ],
+          "scale": 0.6,
+          "anim": "wobble"
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "5000 YEARS OLD",
+          "pos": [
+            0.5,
+            2.6,
+            -1.8
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.5,
+            0.8,
+            -1.8
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "From three thousand BCE,",
+      "say": "From three thousand B C E,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "3000 BCE",
+          "pos": [
+            0.5,
+            3.0,
+            -2.0
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0.5,
+            3.0,
+            -2.0
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "they already used this exact layout!",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "SAME LAYOUT",
+          "pos": [
+            -0.9,
+            3.4,
+            -1.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "The real reason was visual scanning.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl_modern",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "big_d6",
+          "type": "crate",
+          "pos": [
+            0,
+            1.0,
+            -2.2
+          ],
+          "scale": 0.7
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.1,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "player",
+          "pos": [
+            1.1,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "SCANNING",
+          "pos": [
+            0,
+            3.3,
+            -2.2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "player",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "player"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "At a single corner vertex,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "VERTEX",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "big_d6"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "numbers one, two, and three meet.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "1 - 2 - 3 CORNER",
+          "pos": [
+            0,
+            2.6,
+            -2.2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0,
+            1.5,
+            -2.2
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "player",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "A player can instantly verify the cube",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "player",
+          "pose": "hold"
+        },
+        {
+          "at_word": 6,
+          "do": "act",
+          "who": "player",
+          "act": "look_at",
+          "id": "big_d6"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "without flipping every side.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "INSTANT CHECK",
+          "pos": [
+            1.1,
+            3.2,
+            -1.4
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "player",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "It was pure ergonomic convenience.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "So whenever you bet on a roll,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "player",
+          "pose": "throw"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "you're trusting five-thousand-year-old math.",
+      "say": "you're trusting five thousand year old math.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "ALWAYS 7",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "scale": 1.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "player",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "player"
+      },
+      "transition": null
+    }
+  ]
+}

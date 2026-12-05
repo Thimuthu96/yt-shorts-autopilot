@@ -461,6 +461,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "brief_date": "2026-12-05",
+      "published_at": "2026-12-05T23:15:26+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-dice-add-up-to-seven",
+      "title": "Why Every Die Adds Up to Seven",
+      "category": "luck_games",
+      "format": "explainer",
+      "topic_id": "why-every-standard-die-adds-up-to-seven",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 50.3,
+      "video_id": "Hn02xXufR0E",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
