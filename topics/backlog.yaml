@@ -638,27 +638,27 @@
   format: explainer
   angle: If you yank the emergency lever on a speeding train car, you dump air pressure that releases steel shoes
     to clamp raw metal rails at over 1,000 degrees heat.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-06'
+  reason: 'invalid story: 14 shots (need 15-40); too short: 98 words (130-170); beat 13: 10 words (2-8)'
 - id: levels-of-ship-cannons
   title_idea: Levels of Ship Cannons
   category: levels
   format: levels
   angle: Escalating through 5 levels from a tiny 1-pound swivel deck gun mounted on a rail to massive 18-inch naval
     guns launching shells heavier than an elephant.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-06'
+  reason: not enough sources
 - id: the-tax-that-made-ships-build-skinny-dec
   title_idea: The Tax That Made Ships Build Skinny Decks
   category: history
   format: explainer
   angle: If your merchant ship entered 17th-century Denmark, tax collectors measured only the main deck's width,
     inspiring traders to build balloon-shaped hulls with tiny top decks.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-06'
+  reason: not enough sources
 - id: why-trains-shoot-sand-at-their-own-wheel
   title_idea: Why Trains Shoot Sand at Their Own Wheels
   category: engineering
