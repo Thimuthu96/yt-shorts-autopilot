@@ -674,8 +674,8 @@
   format: explainer
   angle: If you throw raw iron ore into a 2,000-degree furnace, iron stays trapped in rock until you add crushed
     limestone, binding dirt into liquid glass that floats away.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-07'
   reason: null
 - id: the-job-of-running-gunpowder-to-ship-can
   title_idea: The Job of Running Gunpowder to Ship Cannons

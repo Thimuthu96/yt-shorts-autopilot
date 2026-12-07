@@ -483,6 +483,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "brief_date": "2026-12-07",
+      "published_at": "2026-12-07T23:25:29+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "how-blast-furnaces-make-floating-glass",
+      "title": "How Blast Furnaces Turn Dirt Into Floating Glass",
+      "category": "science",
+      "format": "explainer",
+      "topic_id": "how-blast-furnaces-turn-dirt-into-floati",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 59.2,
+      "video_id": "9vT-7cz7gP0",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

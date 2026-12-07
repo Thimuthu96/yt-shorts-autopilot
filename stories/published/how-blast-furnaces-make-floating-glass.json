@@ -1,0 +1,1381 @@
+{
+  "slug": "how-blast-furnaces-make-floating-glass",
+  "title": "How Blast Furnaces Turn Dirt Into Floating Glass",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "worker": {
+      "look": {
+        "costume": "worker",
+        "hat": "hardhat",
+        "hatColor": "#E29922",
+        "prop": "hammer"
+      }
+    },
+    "chemist": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "goggles",
+        "prop": "flask"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://worldsteel.org/",
+      "title": "Blast Furnace - World Steel Association"
+    },
+    {
+      "url": "https://www.sciencedirect.com/topics/engineering/fluxing-agent",
+      "title": "Fluxing Agents in Metallurgy - ScienceDirect Topics"
+    }
+  ],
+  "summary": "In blast furnaces, raw iron ore is trapped by silica dirt that will not melt on its own even above 2,000°C. Adding crushed limestone acts as a flux, decomposing into calcium oxide and binding silica into liquid glass slag. Because dense molten iron stays at the bottom, the liquid glass floats to the top and is drained away.",
+  "hashtags": [
+    "#BlastFurnace",
+    "#IronOre",
+    "#Metallurgy",
+    "#ScienceFacts",
+    "#HowItsMade"
+  ],
+  "beats": [
+    {
+      "text": "If you throw raw iron ore into a furnace,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "fn1",
+          "type": "furnace",
+          "pos": [
+            0.0,
+            0.0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -1.0,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "worker",
+          "act": "point_at",
+          "id": "fn1"
+        },
+        {
+          "at_word": 6,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.0,
+            1.5,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually get zero liquid iron.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "worker",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "worker",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "Inside, iron is trapped inside silica dirt.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rock1",
+          "type": "pillar_rock",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ],
+          "scale": 0.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0.0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "rock1"
+        },
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "SILICA DIRT",
+          "style": "chalk",
+          "pos": [
+            -0.8,
+            2.5,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Silica has a very high melting point.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "HIGH MELTING POINT",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.0,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "target": [
+          0.0,
+          1.5,
+          -2.0
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "So extreme heat alone just creates",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "a thick, useless, unworkable mess.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Blast furnaces reach over 1,000 degrees,",
+      "say": "Blast furnaces reach over one thousand degrees,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "fn1",
+          "type": "furnace",
+          "pos": [
+            0.0,
+            0.0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.8,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            0.0,
+            1.2,
+            -2.8
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "> 1000°C",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "worker"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and even over 2,000 degrees Celsius.",
+      "say": "and even over two thousand degrees Celsius.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "> 2000°C",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "target": [
+          0.0,
+          1.8,
+          -2.5
+        ],
+        "dist": 4.0,
+        "height": 0.0,
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "Yet without help, the iron stays locked.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "worker",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "worker",
+          "expr": "sad"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "So ironmakers throw in crushed limestone.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        },
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0.2,
+            1.0,
+            -1.7
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "chemist",
+          "pos": [
+            -0.8,
+            0.0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "happy",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0.0,
+            -1.1
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "LIMESTONE CaCO3",
+          "style": "paper",
+          "pos": [
+            0.2,
+            2.6,
+            -1.7
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "In that extreme heat, limestone decomposes.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.2,
+            1.2,
+            -1.7
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "chemist",
+          "act": "point_at",
+          "id": "jar1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "chemist"
+      },
+      "transition": null
+    },
+    {
+      "text": "It turns into calcium oxide.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "CALCIUM OXIDE",
+          "style": "chalk",
+          "pos": [
+            0.0,
+            2.8,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "target": [
+          0.0,
+          1.5,
+          -1.8
+        ],
+        "dist": 3.8,
+        "height": 0.1,
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "That chemical reacts with silica impurities,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rock1",
+          "type": "pillar_rock",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ],
+          "scale": 0.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0.0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.0,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "rock1"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "binding dirt into liquid calcium silicate.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.0,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "CALCIUM SILICATE",
+          "style": "metal",
+          "pos": [
+            0.0,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "target": [
+          0.0,
+          1.5,
+          -2.0
+        ],
+        "dist": 4.0,
+        "height": 0.0,
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "That liquid is basically glass slag.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Now physics takes over the furnace.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "fn1",
+          "type": "furnace",
+          "pos": [
+            0.0,
+            0.0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.9,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "worker"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Molten iron weighs seven grams per cc,",
+      "say": "Molten iron weighs seven grams per cubic centimeter,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "IRON ~7 g/cm³",
+          "style": "metal",
+          "pos": [
+            -1.0,
+            3.0,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "while glass slag weighs two to three.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "SLAG 2-3 g/cm³",
+          "style": "paper",
+          "pos": [
+            1.0,
+            3.0,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "So the liquid glass floats right up,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.0,
+            2.0,
+            -2.5
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "target": [
+          0.0,
+          1.8,
+          -2.5
+        ],
+        "dist": 4.5,
+        "height": 0.5,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "forming a clean layer on top.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "GLASS FLOATS",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "For every single ton of iron made,",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "chemist",
+          "pos": [
+            -0.8,
+            0.0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0.0,
+            -1.1
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "1 TON IRON",
+          "style": "metal",
+          "pos": [
+            -0.8,
+            3.0,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "chemist"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "200 to 400 kilograms floats up.",
+      "say": "two hundred to four hundred kilograms floats up.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "200-400 kg SLAG",
+          "style": "chalk",
+          "pos": [
+            0.2,
+            3.0,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Workers drain that floating glass away,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "fn1",
+          "type": "furnace",
+          "pos": [
+            0.0,
+            0.0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.8,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0.0,
+            1.8,
+            -2.5
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "worker",
+          "act": "point_at",
+          "id": "fn1"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "worker"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "leaving pure molten iron underneath.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.0,
+            0.5,
+            -2.5
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "worker",
+          "expr": "happy"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "target": [
+          0.0,
+          0.8,
+          -2.5
+        ],
+        "dist": 3.8,
+        "height": -0.3,
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "So always bring crushed limestone",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "fn1",
+          "type": "furnace",
+          "pos": [
+            0.0,
+            0.0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "fn1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "when heating up raw iron ore.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ]
+}
