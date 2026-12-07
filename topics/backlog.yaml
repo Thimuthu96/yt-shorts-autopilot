@@ -665,9 +665,9 @@
   format: explainer
   angle: If a 100-ton locomotive starts slipping on wet steel rails, a nozzle sprays raw sand directly under the
     spinning wheels to instantly double traction.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-07'
+  reason: not enough sources
 - id: how-blast-furnaces-turn-dirt-into-floati
   title_idea: How Blast Furnaces Turn Dirt Into Floating Glass
   category: science
