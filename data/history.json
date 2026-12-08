@@ -527,6 +527,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "brief_date": "2026-12-08",
+      "published_at": "2026-12-08T23:24:35+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-switching-doors-doubles-your-win-rate",
+      "title": "Why Switching Doors Doubles Your Win Rate",
+      "category": "luck_games",
+      "format": "explainer",
+      "topic_id": "why-switching-doors-doubles-your-chance",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 50.7,
+      "video_id": "HSGhYYjfrik",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

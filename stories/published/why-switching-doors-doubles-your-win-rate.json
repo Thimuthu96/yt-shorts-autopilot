@@ -1,0 +1,1578 @@
+{
+  "slug": "why-switching-doors-doubles-your-win-rate",
+  "title": "Why Switching Doors Doubles Your Win Rate",
+  "version": 2,
+  "category": "luck_games",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "host": {
+      "look": {
+        "costume": "suit",
+        "hat": "bowler"
+      }
+    },
+    "marilyn": {
+      "look": {
+        "costume": "plain",
+        "glasses": "round"
+      }
+    },
+    "paul": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round",
+        "beard": true
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.britannica.com/topic/Monty-Hall-problem",
+      "title": "Britannica: Monty Hall Problem"
+    },
+    {
+      "url": "https://www.nytimes.com/1991/07/21/us/behind-monty-hall-s-doors-puzzle-debate-and-answer.html",
+      "title": "The New York Times: Behind Monty Hall's Doors: Puzzle, Debate and Answer?"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3086893/",
+      "title": "National Center for Biotechnology Information (PMC): Are Birds Smarter Than Mathematicians? Pigeons (Columba livia) Perform Optimally on a Version of the Monty Hall Dilemma"
+    }
+  ],
+  "summary": "In the Monty Hall dilemma, switching doors after the host reveals a goat doubles your win rate from 33% to 66%. When Marilyn vos Savant published the proof in 1990, she received 10,000 letters, including nearly 1,000 from PhDs, claiming she was wrong—until computer simulations and pigeon tests proved her right.",
+  "hashtags": [
+    "#MontyHallProblem",
+    "#Probability",
+    "#MathPuzzles",
+    "#GameTheory",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you picked one of three mystery doors,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            -2.2,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door2",
+          "type": "door",
+          "pos": [
+            0.0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door3",
+          "type": "door",
+          "pos": [
+            2.2,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "door1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "switching actually doubles your chance to win.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "2X WIN RATE",
+          "style": "plank",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Behind one door sits a car,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            -2.2,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door2",
+          "type": "door",
+          "pos": [
+            0.0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door3",
+          "type": "door",
+          "pos": [
+            2.2,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.8,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false
+        },
+        {
+          "id": "host",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1 CAR",
+          "style": "banner",
+          "pos": [
+            -2.2,
+            3.1,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "host",
+          "act": "point_at",
+          "id": "door1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "wide",
+        "subject": "host"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and behind two sit goats.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "2 GOATS",
+          "style": "paper",
+          "pos": [
+            1.1,
+            3.1,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "host",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "host"
+      },
+      "transition": null
+    },
+    {
+      "text": "Your first choice has a 1-in-3 chance.",
+      "say": "Your first choice has a one-in-three chance.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "1/3 CHANCE",
+          "style": "chalk",
+          "pos": [
+            -2.2,
+            3.1,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "That leaves a 2-in-3 chance",
+      "say": "That leaves a two-in-three chance",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "2/3 CHANCE",
+          "style": "chalk",
+          "pos": [
+            1.1,
+            3.1,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "door3"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "for the other two doors.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "host"
+      },
+      "transition": null
+    },
+    {
+      "text": "In 1975, Steve Selvin showed why.",
+      "say": "In nineteen seventy-five, Steve Selvin showed why.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1975",
+          "style": "paper",
+          "pos": [
+            -1.2,
+            3.0,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "STEVE SELVIN",
+          "style": "banner",
+          "pos": [
+            1.2,
+            3.0,
+            -2.0
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "The host knows where the car is",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            -2.2,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door2",
+          "type": "door",
+          "pos": [
+            0.0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door3",
+          "type": "door",
+          "pos": [
+            2.2,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "host",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "sly",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "host",
+          "expr": "sly"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "host",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "host"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and is forced to open a goat door.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "host",
+          "act": "point_at",
+          "id": "door3"
+        },
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "GOAT",
+          "style": "plank",
+          "pos": [
+            2.2,
+            3.1,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "motion",
+          "who": "host",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "host"
+      },
+      "transition": null
+    },
+    {
+      "text": "So that entire 2-in-3 probability",
+      "say": "So that entire two-in-three probability",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "2/3 PROB",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "transfers to the single unopened door!",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "host",
+          "act": "point_at",
+          "id": "door2"
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            1.5,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "host"
+      },
+      "transition": null
+    },
+    {
+      "text": "Switching doubles your win rate",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "from 33 to 66 percent!",
+      "say": "from thirty-three to sixty-six percent!",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "33% -> 66%",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.3,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            3.3,
+            -2.0
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "When Marilyn vos Savant published this in 1990,",
+      "say": "When Marilyn vos Savant published this in nineteen ninety,",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "marilyn",
+          "pos": [
+            0,
+            0,
+            -1
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.8,
+            0,
+            -1
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "MARILYN",
+          "style": "paper",
+          "pos": [
+            -1.0,
+            3.1,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "1990",
+          "style": "banner",
+          "pos": [
+            1.0,
+            3.1,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "marilyn",
+        "look_at": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "she received ten thousand letters.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "10,000 LETTERS",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.3,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "marilyn",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "marilyn"
+      },
+      "transition": null
+    },
+    {
+      "text": "Nearly 1,000 came from PhDs",
+      "say": "Nearly one thousand came from PhDs",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1,000 PhDs",
+          "style": "chalk",
+          "pos": [
+            0.0,
+            3.1,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "marilyn",
+          "pose": "facepalm"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "marilyn"
+      },
+      "transition": null
+    },
+    {
+      "text": "insisting she was mathematically wrong!",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "marilyn",
+          "expr": "sad"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "marilyn",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "marilyn"
+      },
+      "transition": null
+    },
+    {
+      "text": "Mathematician Paul Erdős angrily refused to believe it",
+      "say": "Mathematician Paul Erdos angrily refused to believe it",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "paul",
+          "pos": [
+            0,
+            0,
+            -1
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "angry",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "PAUL ERDOS",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "paul",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "paul"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "until a computer simulation proved it.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "SIMULATION",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "paul",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "paul"
+      },
+      "transition": null
+    },
+    {
+      "text": "In 2010, psychologists tested pigeons.",
+      "say": "In twenty ten, psychologists tested pigeons.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate",
+          "type": "crate",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "2010 STUDY",
+          "style": "plank",
+          "pos": [
+            -1.2,
+            3.1,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "PIGEONS",
+          "style": "banner",
+          "pos": [
+            1.2,
+            3.1,
+            -2.0
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Pigeons learned to switch nearly 100 percent,",
+      "say": "Pigeons learned to switch nearly one hundred percent,",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "100% SWITCH",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "while humans stubbornly failed.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Unless a clueless host opens at random,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            -2.2,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door2",
+          "type": "door",
+          "pos": [
+            0.0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door3",
+          "type": "door",
+          "pos": [
+            2.2,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "host",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "worried",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "host",
+          "expr": "neutral"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "host",
+          "act": "point_at",
+          "id": "door2"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "host",
+        "look_at": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "dropping your odds to 50 percent,",
+      "say": "dropping your odds to fifty percent,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "50% ODDS",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "whenever you pick a mystery door,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            -2.2,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door2",
+          "type": "door",
+          "pos": [
+            0.0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door3",
+          "type": "door",
+          "pos": [
+            2.2,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "door1"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "switching actually doubles your chance to win!",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "ALWAYS SWITCH",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ]
+}

@@ -692,8 +692,8 @@
   format: explainer
   angle: If a game host shows you three doors with a prize behind one and eliminates a bad door, switching your
     choice doubles your win rate from 33 percent to 66 percent.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-08'
   reason: null
 - id: what-if-you-dropped-iron-into-molten-gla
   title_idea: What If You Dropped Iron Into Molten Glass
