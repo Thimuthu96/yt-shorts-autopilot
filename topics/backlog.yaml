@@ -683,8 +683,8 @@
   format: explainer
   angle: If you were an 8-year-old sailor in 1805, your daily battle job was sprinting barefoot through dark narrow
     decks carrying open cloth bags of explosive black powder.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-08'
   reason: null
 - id: why-switching-doors-doubles-your-chance
   title_idea: Why Switching Doors Doubles Your Chance to Win

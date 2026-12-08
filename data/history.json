@@ -505,6 +505,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "brief_date": "2026-12-08",
+      "published_at": "2026-12-08T17:24:06+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "running-gunpowder-ship-cannons",
+      "title": "The Job of Running Gunpowder on Warships",
+      "category": "laws_jobs_customs",
+      "format": "explainer",
+      "topic_id": "the-job-of-running-gunpowder-to-ship-can",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 50.4,
+      "video_id": "AKEGdIsKf4E",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

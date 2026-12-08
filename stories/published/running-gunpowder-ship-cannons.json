@@ -1,0 +1,1279 @@
+{
+  "slug": "running-gunpowder-ship-cannons",
+  "title": "The Job of Running Gunpowder on Warships",
+  "version": 2,
+  "category": "laws_jobs_customs",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "boy": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    },
+    "officer": {
+      "look": {
+        "costume": "officer",
+        "hat": "tricorn",
+        "prop": "spyglass"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.royalnavymuseums.org.uk/",
+      "title": "National Museum of the Royal Navy - Weapons and Ammunition"
+    },
+    {
+      "url": "https://www.hnsa.org/",
+      "title": "Historic Naval Ships Association - Gunpowder and Magazines"
+    }
+  ],
+  "summary": "During the Age of Sail in the Royal Navy, young boys called powder monkeys were stationed deep below the waterline in secure magazines. They carried lightweight fabric powder cartridges barefoot across dark, blood-slicked decks to keep ship cannons firing during battle.",
+  "hashtags": [
+    "#RoyalNavy",
+    "#AgeOfSail",
+    "#Trafalgar",
+    "#NavalHistory",
+    "#HistoricalFacts"
+  ],
+  "beats": [
+    {
+      "text": "If you joined the Navy in 1805,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "c1",
+          "type": "cannon",
+          "pos": [
+            2.0,
+            0,
+            -1.5
+          ]
+        },
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            -1.8,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "boy",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": "run_across"
+        }
+      ],
+      "signs": [
+        {
+          "text": "1805",
+          "pos": [
+            -0.5,
+            2.8,
+            -1.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "boy",
+        "angle": 10,
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually spend battles running live gunpowder.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "boy",
+          "pose": "run"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "boy",
+        "angle": 20,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "level": 1,
+      "text": "Boys as young as twelve served aboard.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "c2",
+          "type": "crate",
+          "pos": [
+            -1.2,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "boy",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "AGE 12",
+          "pos": [
+            0.0,
+            2.8,
+            -1.2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "boy",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "boy",
+        "angle": -5
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "They worked as naval powder monkeys.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "POWDER MONKEY",
+          "pos": [
+            0.0,
+            2.9,
+            -1.2
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "boy",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "boy",
+        "angle": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "Their job began deep below the waterline,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lantern1",
+          "type": "lantern",
+          "pos": [
+            0.0,
+            2.1,
+            -1.5
+          ],
+          "scale": 1.0
+        }
+      ],
+      "chars": [
+        {
+          "id": "boy",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.0,
+            2.1,
+            -1.5
+          ],
+          "scale": 0.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "boy",
+          "act": "duck"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "boy",
+        "angle": 0,
+        "roll": 4
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "in the darkest part of the ship.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "MAGAZINE",
+          "pos": [
+            0.0,
+            2.8,
+            -1.2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "boy",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "boy",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "level": 2,
+      "text": "Gunpowder was stored in lightweight silk bags.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bag1",
+          "type": "crate",
+          "pos": [
+            0.8,
+            0.4,
+            -1.2
+          ],
+          "scale": 0.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "boy",
+          "pos": [
+            -0.4,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "boy",
+          "act": "grab",
+          "prop": "bag1"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "boy",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "These fabric cartridges allowed rapid cannon loading.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "boy",
+          "pose": "carry"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "boy",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Each runner grabbed volatile black powder,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "boy",
+          "expr": "scared"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "boy",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "sprinting through narrow smoke-filled corridors.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.0,
+            1.5,
+            -1.5
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "boy",
+          "pose": "run"
+        },
+        {
+          "at_word": 0,
+          "do": "motion",
+          "who": "boy",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "boy",
+        "angle": 25
+      },
+      "transition": null
+    },
+    {
+      "level": 3,
+      "text": "Every boy had to run barefoot.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "r1",
+          "type": "rope_coil",
+          "pos": [
+            -1.2,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "boy",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "NO SHOES",
+          "pos": [
+            0.0,
+            2.8,
+            -1.2
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "boy",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.0,
+          0.5,
+          -1.2
+        ],
+        "dist": 4.0,
+        "height": 0.2,
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Bare feet prevented sparks on iron fittings,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.3,
+            0.1,
+            -1.0
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "boy",
+          "act": "duck"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "boy",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "and improved grip on blood-slicked wooden decks.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "boy",
+          "pose": "run"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "boy",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "level": 4,
+      "text": "At the Battle of Trafalgar in 1805,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "c3",
+          "type": "cannon",
+          "pos": [
+            1.8,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "officer",
+          "pos": [
+            -1.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "angry",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "TRAFALGAR 1805",
+          "pos": [
+            -1.0,
+            2.8,
+            -1.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "act",
+          "who": "officer",
+          "act": "point_at",
+          "id": "c3"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "officer",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "a single ship burned thousands of pounds.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "1000s LBS POWDER",
+          "pos": [
+            1.8,
+            2.8,
+            -1.8
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            1.8,
+            1.0,
+            -1.8
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "officer",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Children relayed enough explosive material",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "b2",
+          "type": "barrel",
+          "pos": [
+            0.0,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "boy",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "carry",
+          "expr": "scared",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "boy",
+          "act": "hold",
+          "prop": "b2"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "boy",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "to level a house instantly.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "explosion",
+          "at": [
+            0.0,
+            2.0,
+            -3.0
+          ],
+          "scale": 2.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.5
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "boy",
+        "angle": 20,
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "level": 5,
+      "text": "Enemy cannonballs crashed through the wooden hull,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ball1",
+          "type": "cannonball",
+          "pos": [
+            -3.0,
+            2.0,
+            -4.0
+          ],
+          "anim": "fly"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "cower",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splinters",
+          "at": [
+            -1.0,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.4
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": "ball1",
+        "target": [
+          0.0,
+          1.0,
+          -2.0
+        ],
+        "dist": 6.0,
+        "height": 0.5,
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "blasting deadly splinters into the dark.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "duck"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15,
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Yet the steady relay never stopped.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "c1",
+          "type": "cannon",
+          "pos": [
+            1.8,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "boy",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": true,
+          "enter": null,
+          "motion": "run_across"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "boy",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "boy",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "So if you joined the Navy in 1805,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "c1",
+          "type": "cannon",
+          "pos": [
+            2.0,
+            0,
+            -1.5
+          ]
+        },
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            -1.8,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "boy",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1805",
+          "pos": [
+            -0.5,
+            2.8,
+            -1.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 7,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "boy",
+        "angle": 10,
+        "roll": -6
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "you'd be sprinting barefoot with gunpowder.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "boy",
+          "pose": "run"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "boy",
+        "angle": -15
+      },
+      "transition": null
+    }
+  ]
+}
