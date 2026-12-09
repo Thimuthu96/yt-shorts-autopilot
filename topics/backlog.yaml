@@ -728,17 +728,17 @@
   format: explainer
   angle: If sailors didn't paint wooden hulls with hot pine pitch, microscopic shipworms would bore thousands of
     tunnels through the planks until the ship snapped under its own weight.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-09'
+  reason: not enough sources
 - id: why-wet-sand-gets-dry-under-your-footste
   title_idea: Why Wet Sand Gets Dry Under Your Footsteps
   category: science
   format: explainer
   angle: When you step on damp beach sand, the footprint turns instantly dry white because packing the sand grains
     forces water down into the newly opened gaps between them.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-09'
   reason: null
 - id: why-you-cant-tickle-yourself
   title_idea: Why You Can't Tickle Yourself

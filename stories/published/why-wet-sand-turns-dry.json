@@ -1,0 +1,1828 @@
+{
+  "slug": "why-wet-sand-turns-dry",
+  "title": "Why Wet Sand Turns Dry Under Your Feet",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "walker": {
+      "look": {
+        "costume": "plain",
+        "shirt": "#E67E22",
+        "pants": "#34495E",
+        "hat": "straw"
+      }
+    },
+    "reynolds": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round",
+        "mustache": true
+      }
+    }
+  },
+  "summary": "Stepping on wet beach sand does not squeeze water out like a sponge. Instead, shear stress forces tightly settled grains to roll over one another, expanding the void space between them in a phenomenon called Reynolds dilatancy that sucks surface water deep downward.",
+  "hashtags": [
+    "#PhysicsFacts",
+    "#BeachScience",
+    "#GranularMaterials",
+    "#Dilatancy",
+    "#didyouknow"
+  ],
+  "sources": [
+    {
+      "url": "https://pubs.aip.org/aapt/ajp/article-abstract/76/8/742/1041920/The-physics-of-wet-sand",
+      "title": "American Journal of Physics - The Physics of Wet Sand"
+    },
+    {
+      "url": "https://www.sciencedirect.com/topics/engineering/reynolds-dilatancy",
+      "title": "ScienceDirect - Reynolds Dilatancy"
+    }
+  ],
+  "beats": [
+    {
+      "text": "If you stomp soaking beach sand,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "palm1",
+          "type": "palm",
+          "pos": [
+            -5,
+            0,
+            -12
+          ]
+        },
+        {
+          "id": "rock1",
+          "type": "pillar_rock",
+          "pos": [
+            6,
+            0,
+            -15
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "walker",
+          "act": "jump"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker",
+        "angle": 10,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually suck it bone dry!",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.2,
+            0.1,
+            -1.2
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "walker",
+          "pose": "scared"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "walker",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "You'd expect a massive splash,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "splash",
+          "at": [
+            0.2,
+            0,
+            -1.2
+          ],
+          "scale": 1.3
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "walker",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker",
+        "angle": -10,
+        "roll": 3
+      },
+      "transition": null
+    },
+    {
+      "text": "but the footprint turns instantly dry.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.2,
+            0.1,
+            -1.2
+          ],
+          "scale": 0.9
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "walker",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "walker",
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "It feels like a sponge,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.4,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "walker"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "SPONGE?",
+          "style": "plank",
+          "pos": [
+            -1.4,
+            2.9,
+            -1.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "walker"
+      },
+      "transition": null
+    },
+    {
+      "text": "yet sand does the reverse.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Undisturbed grains sit tightly packed,",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0,
+            1.0,
+            -2.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "tbl1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "jar1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.2,
+          -2.0
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "filling sixty-four percent of the volume.",
+      "say": "filling sixty-four percent of the volume.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "64% SOLID",
+          "style": "metal",
+          "pos": [
+            0,
+            2.6,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "Water fills every microscopic gap,",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "bubbles",
+          "at": [
+            0,
+            1.2,
+            -1.8
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "hold"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.2,
+          -2.0
+        ],
+        "dist": 3.5,
+        "height": -0.2,
+        "angle": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "right up to the surface.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "palm2",
+          "type": "palm",
+          "pos": [
+            -4,
+            0,
+            -10
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            0,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0,
+            0.1,
+            -1.0
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "angle": -12,
+        "roll": 4
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "You'd think your heavy foot",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "walker",
+          "pose": "think"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "walker",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "squeezes those grains together.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "walker",
+          "act": "jump"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "walker",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "In 1885, physicist Osborne Reynolds",
+      "say": "In eighteen eighty-five, physicist Osborne Reynolds",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "jar2",
+          "type": "jar",
+          "pos": [
+            0.4,
+            1.0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "reynolds",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1885",
+          "style": "paper",
+          "pos": [
+            -0.8,
+            2.9,
+            -1.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "reynolds",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "reynolds",
+        "angle": 12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "proved the exact opposite happens.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "reynolds",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "reynolds",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "reynolds",
+        "angle": -10,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "He called it Reynolds dilatancy.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "DILATANCY",
+          "style": "chalk",
+          "pos": [
+            0.4,
+            2.8,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "reynolds",
+          "act": "point_at",
+          "id": "jar2"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "reynolds",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Because grains are locked spheres,",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ball1",
+          "type": "cannonball",
+          "pos": [
+            -0.4,
+            0.4,
+            -2.0
+          ],
+          "scale": 0.8
+        },
+        {
+          "id": "ball2",
+          "type": "cannonball",
+          "pos": [
+            0.4,
+            0.4,
+            -2.0
+          ],
+          "scale": 0.8
+        },
+        {
+          "id": "ball3",
+          "type": "cannonball",
+          "pos": [
+            0.0,
+            1.1,
+            -2.0
+          ],
+          "scale": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.3,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "ball3"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          0.8,
+          -2.0
+        ],
+        "dist": 4.2,
+        "height": 0.1,
+        "angle": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "shear stress forces them",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.2
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "hold"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "to roll over each other.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "spin"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Rolling apart expands the void space",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "VOIDS EXPAND",
+          "style": "plank",
+          "pos": [
+            0,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          0.8,
+          -2.0
+        ],
+        "dist": 4.8,
+        "height": 0.3,
+        "angle": -12,
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "by several percentage points!",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "+ PORE SPACE",
+          "style": "metal",
+          "pos": [
+            -1.3,
+            2.9,
+            -1.2
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "The sand expands from within.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rock2",
+          "type": "pillar_rock",
+          "pos": [
+            -5,
+            0,
+            -12
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "walker",
+          "act": "jump"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.15
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "walker",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "That creates powerful suction,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0,
+            0.1,
+            -1.0
+          ],
+          "scale": 0.6
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "walker",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "drinking milliliters of surface water",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "SUCTION!",
+          "style": "banner",
+          "pos": [
+            0,
+            2.8,
+            -1.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "walker",
+          "act": "cower"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "down beneath your sole!",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "bubbles",
+          "at": [
+            0,
+            0,
+            -1.0
+          ],
+          "scale": 0.9
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "walker",
+          "pose": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "walker",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "Capillary action and gravity draw",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl3",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "jar3",
+          "type": "jar",
+          "pos": [
+            0.3,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "reynolds",
+          "pos": [
+            -0.8,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "GRAVITY",
+          "style": "chalk",
+          "pos": [
+            -0.8,
+            2.8,
+            -1.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "reynolds",
+          "act": "point_at",
+          "id": "jar3"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "reynolds",
+        "angle": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "the puddle down deep.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "reynolds",
+          "motion": "hop"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "reynolds",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "reynolds",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Without water on top,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rock3",
+          "type": "pillar_rock",
+          "pos": [
+            5,
+            0,
+            -14
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            0.5,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "shrug",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "walker"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "walker",
+          "pose": "idle"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "walker",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "the surface instantly looks white.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.5,
+            0.1,
+            -1.2
+          ],
+          "scale": 0.9
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "walker",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "walker",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker",
+        "angle": -12,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Lift your foot up,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "walker",
+          "act": "jump"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "walker",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "grains settle tightly again,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.2
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "walker"
+      },
+      "transition": null
+    },
+    {
+      "text": "and trapped water returns.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "splash",
+          "at": [
+            0.5,
+            0.1,
+            -1.2
+          ],
+          "scale": 1.1
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "walker",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "walker",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Step down again,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "walker",
+          "act": "jump"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "walker",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "roll": 7
+      },
+      "transition": null
+    },
+    {
+      "text": "and you suck it dry!",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.5,
+            0.1,
+            -1.2
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "wave"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "walker",
+        "roll": -4
+      },
+      "transition": null
+    }
+  ]
+}

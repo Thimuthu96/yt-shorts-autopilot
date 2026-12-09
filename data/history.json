@@ -549,6 +549,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "brief_date": "2026-12-09",
+      "published_at": "2026-12-09T23:34:10+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-wet-sand-turns-dry",
+      "title": "Why Wet Sand Turns Dry Under Your Feet",
+      "category": "science",
+      "format": "explainer",
+      "topic_id": "why-wet-sand-gets-dry-under-your-footste",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 47.6,
+      "video_id": "Dck2UKmBCDo",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
