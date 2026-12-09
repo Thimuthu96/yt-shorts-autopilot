@@ -701,27 +701,27 @@
   format: explainer
   angle: If you drop a solid iron cannonball into a furnace of liquid slag, the heavy iron floats on top because
     solid metal is less dense than liquid rock.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-09'
+  reason: 'research: the topic is a myth'
 - id: levels-of-sea-navigation
   title_idea: Levels of Sea Navigation
   category: levels
   format: levels
   angle: Escalating through 5 levels from staring at cloud patterns and migrating birds to using astrolabes, mechanical
     chronometers, and satellite constellation pings.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-09'
+  reason: not enough sources
 - id: why-train-wheels-are-tapered-not-flat
   title_idea: Why Train Wheels Are Tapered Not Flat
   category: engineering
   format: explainer
   angle: If train wheels were flat cylinders, sharp turns would derail the train instantly; a subtle cone shape
     automatically centers the wheels back onto the rails.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-09'
+  reason: not enough sources
 - id: why-old-ships-were-coated-in-boiling-tar
   title_idea: Why Old Ships Were Coated in Boiling Tar
   category: history
