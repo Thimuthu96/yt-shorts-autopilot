@@ -746,9 +746,9 @@
   format: explainer
   angle: If you try to tickle your own skin, your cerebellum predicts the exact touch milliseconds before it happens
     and completely suppresses your brain's panic response.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-10'
+  reason: not enough sources
 - id: the-job-of-listening-for-cracks-in-canno
   title_idea: The Job of Listening for Cracks in Cannonballs
   category: laws_jobs_customs
