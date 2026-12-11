@@ -571,6 +571,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "brief_date": "2026-12-11",
+      "published_at": "2026-12-11T23:04:46+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "what-if-ship-boiler-room",
+      "title": "What If You Stood Inside a Steamship Boiler Room",
+      "category": "what_if",
+      "format": "explainer",
+      "topic_id": "what-if-you-stood-inside-a-ship-boiler-r",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 51.6,
+      "video_id": "GEyzGsisxWs",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

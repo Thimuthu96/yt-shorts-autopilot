@@ -773,8 +773,8 @@
   format: explainer
   angle: Coal trimmers worked non-stop in ambient heat over 130°F, where a single ruptured steam pipe could superheat
     the room and cook a worker's lungs instantly.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-11'
   reason: null
 - id: levels-of-ship-signals-from-lantern-to-f
   title_idea: 'Levels of Ship Signals: From Lantern to Flare'
@@ -845,6 +845,132 @@
   format: levels
   angle: Escalating across 5 terrifying stages from a matchstick's 600°C flame to Bunsen burners, iron furnace cores,
     and the 15-million-degree center of the sun.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-ships-were-wrapped-in-sheet-copper
+  title_idea: Why Ships Were Wrapped in Sheet Copper
+  category: engineering
+  format: explainer
+  angle: If you sailed a wooden ship in warm waters in 1770, shipworms could eat through your hull in months until
+    navy warships lined their bottoms with thousands of thin copper plates.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-waking-up-workers-with-pea-sh
+  title_idea: The Job of Waking Up Workers With Pea Shooters
+  category: laws_jobs_customs
+  format: explainer
+  angle: Before affordable alarm clocks, factory towns hired knocker-uppers who used long bamboo sticks and pea
+    shooters to blast dried peas at second-story windows every morning.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-you-forget-what-you-came-for-at-door
+  title_idea: Why You Forget What You Came For at Doors
+  category: psychology
+  format: explainer
+  angle: The second you step through a doorway, your brain treats the frame as an event boundary, actively purging
+    short-term memories from the previous room to reset.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-metal-feels-colder-than-wood-at-room
+  title_idea: Why Metal Feels Colder Than Wood at Room Temp
+  category: science
+  format: explainer
+  angle: If a metal lever and a wooden chair are in the exact same room, they are the same temperature, but metal
+    steals heat from your skin hundreds of times faster.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-knots-from-shoelace-to-monkeys
+  title_idea: 'Levels of Knots: From Shoelace to Monkey''s Fist'
+  category: levels
+  format: levels
+  angle: See how friction and geometry escalate holding power across 5 levels, from tying a simple shoe knot to
+    securing a multi-ton ship at harbour.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-roulette-numbers-always-add-up-to-66
+  title_idea: Why Roulette Numbers Always Add Up to 666
+  category: luck_games
+  format: explainer
+  angle: If you add up every single number printed on a standard casino roulette wheel from 1 to 36, the total is
+    exactly 666.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-drank-heavy-water-instead-of
+  title_idea: What If You Drank Heavy Water Instead of Normal
+  category: what_if
+  format: explainer
+  angle: If you swapped all your daily drinking water with heavy water, the extra neutron in its hydrogen atoms
+    would slow down your body's cell division until key organs failed.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-train-tracks-sit-on-loose-gravel
+  title_idea: Why Train Tracks Sit on Loose Gravel
+  category: engineering
+  format: explainer
+  angle: Trains weighing thousands of tons don't ride on solid concrete; their tracks rest on crushed rock ballast
+    that interlocks to lock rails in place while draining rain instantly.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-coffee-stains-are-always-darker-on-t
+  title_idea: Why Coffee Stains Are Always Darker on the Rim
+  category: science
+  format: explainer
+  angle: When a spilled coffee drop evaporates from the edges first, liquid from the center rushes outward, pulling
+    millions of solid coffee particles directly into a ring.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-law-that-forced-everyone-to-wear-woo
+  title_idea: The Law That Forced Everyone to Wear Wool Caps
+  category: laws_jobs_customs
+  format: explainer
+  angle: In 1571, English law made it illegal for any non-noble male over six years old to go to church on Sunday
+    without a wool cap, punishable by a daily fine.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-water-pressure-from-pool-to-tr
+  title_idea: 'Levels of Water Pressure: From Pool to Trench'
+  category: levels
+  format: levels
+  angle: Track how ocean depth escalates across 5 levels, from a mild squeeze at 10 feet to crushing a hollow steel
+    barrel instantly at the trench floor.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-doing-favors-makes-people-like-you-m
+  title_idea: Why Doing Favors Makes People Like You More
+  category: psychology
+  format: explainer
+  angle: If you ask someone for a small favor like borrowing a mug, their brain creates a psychological shortcut
+    that tricks them into believing they must really like you.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-23-people-in-a-room-usually-share-a
+  title_idea: Why 23 People in a Room Usually Share a Birthday
+  category: luck_games
+  format: explainer
+  angle: In a group of just 23 people, there is a 50% chance two share the exact same birthday because you are checking
+    253 unique pairs of people.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-stood-in-a-complete-vacuum
+  title_idea: What If You Stood in a Complete Vacuum
+  category: what_if
+  format: explainer
+  angle: If you stepped into a complete vacuum without a suit, your blood wouldn't instantly explode, but all surface
+    moisture on your tongue and eyes would boil away instantly.
   status: queued
   used_on: null
   reason: null

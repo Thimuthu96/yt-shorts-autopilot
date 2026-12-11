@@ -1,0 +1,1494 @@
+{
+  "slug": "what-if-ship-boiler-room",
+  "title": "What If You Stood Inside a Steamship Boiler Room",
+  "version": 2,
+  "category": "what_if",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "stoker": {
+      "look": {
+        "costume": "worker",
+        "shirt": "#2B2B2B",
+        "pants": "#1C1C1C",
+        "hat": "cap",
+        "hatColor": "#222222"
+      }
+    },
+    "trimmer": {
+      "look": {
+        "costume": "sailor",
+        "shirt": "#3A3A3A",
+        "pants": "#1E1E1E",
+        "bandana": "#8B2500"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.liverpoolmuseums.org.uk/stories/engine-and-boiler-rooms-of-titanic",
+      "title": "National Museums Liverpool - The Engine and Boiler Rooms of Titanic"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC3188046/",
+      "title": "National Center for Biotechnology Information - Steam Inhalation Injury: A Review"
+    },
+    {
+      "url": "https://www.usni.org/magazines/proceedings/1991/december/lessons-iwo-jima",
+      "title": "U.S. Naval Institute - Lessons of the Iwo Jima"
+    }
+  ],
+  "summary": "Inside 20th-century steamship boiler rooms, the Black Gang worked rotating four-hour watches shoveling tons of coal in temperatures up to 140°F. But their deadliest enemy was invisible superheated steam running at 600 psi that could slice like a blade and destroy human lungs in seconds.",
+  "hashtags": [
+    "#SteamshipHistory",
+    "#BoilerRoom",
+    "#MaritimeHistory",
+    "#ExtremeJobs",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you stepped inside a boiler room,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "f1",
+          "type": "furnace",
+          "pos": [
+            -1.8,
+            0,
+            -2.6
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            2.0,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "stoker",
+          "pos": [
+            1.5,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "pain",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            -1.8,
+            1.2,
+            -2.5
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "stoker",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "an invisible blade could slice you first.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "scared"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "stoker",
+          "pose": "cower"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "closeUp",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Old steamship stokeholds",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "f1",
+          "type": "furnace",
+          "pos": [
+            -2.2,
+            0,
+            -2.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "cr1",
+          "type": "crate",
+          "pos": [
+            2.2,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "stoker",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "pain",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "trimmer",
+          "pos": [
+            1.0,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "carry",
+          "expr": "angry",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "stoker",
+        "look_at": "trimmer"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "routinely reached one hundred thirty degrees.",
+      "say": "routinely reached one hundred thirty degrees.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "130°F",
+          "style": "metal",
+          "pos": [
+            0.2,
+            3.2,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "stoker",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "The Black Gang worked four-hour watches,",
+      "say": "The Black Gang worked four-hour watches,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "4-Hour Watch",
+          "style": "banner",
+          "pos": [
+            -0.4,
+            3.1,
+            -1.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "stoker",
+          "motion": "bob"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "stoker",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "shoveling up to ten tons of coal.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            -2.2,
+            1.2,
+            -2.6
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "10 Tons Coal",
+          "style": "metal",
+          "pos": [
+            0.8,
+            3.2,
+            -1.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.25
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "trimmer"
+      },
+      "transition": null
+    },
+    {
+      "text": "Extreme heat caused severe dehydration,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "stoker",
+          "pose": "fall"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "stoker",
+          "expr": "pain"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "drop",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "stoker",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "forcing eight hours of rest.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "8 Hours Rest",
+          "style": "chalk",
+          "pos": [
+            0.2,
+            3.0,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "trimmer",
+          "expr": "neutral"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "stoker",
+        "look_at": "trimmer"
+      },
+      "transition": null
+    },
+    {
+      "text": "But superheated steam was the real nightmare.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            -2.0,
+            1.2,
+            -2.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            2.0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Lines ran up to six hundred psi,",
+      "say": "Lines ran up to six hundred psi,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "600 PSI",
+          "style": "metal",
+          "pos": [
+            1.2,
+            3.2,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "carrying steam completely invisible to the eye.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            -1.0,
+            2.0,
+            -1.8
+          ],
+          "scale": 0.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "At close range, it cut like a blade.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.4,
+            1.8,
+            -1.5
+          ],
+          "scale": 0.9
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "duck"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "Workers sweeping brooms to check leaks",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            -1.8,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "cr1",
+          "type": "crate",
+          "pos": [
+            2.0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "stoker",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "Broom Test",
+          "style": "plank",
+          "pos": [
+            0.0,
+            3.2,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "stoker",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "saw bristles sliced cleanly in half.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splinters",
+          "at": [
+            0.8,
+            1.4,
+            -1.5
+          ],
+          "scale": 1.1
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "stoker",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "stoker",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "If a pipe ruptured,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            -1.8,
+            1.4,
+            -2.6
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "stoker",
+          "pos": [
+            -0.3,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            1.0,
+            1.6,
+            -1.8
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.4
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "stoker",
+        "angle": -12,
+        "roll": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "steam above two hundred twelve degrees",
+      "say": "steam above two hundred twelve degrees",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            -0.4,
+            2.0,
+            -1.5
+          ],
+          "scale": 2.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "> 212°F",
+          "style": "metal",
+          "pos": [
+            0.5,
+            3.2,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "stoker",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "stoker",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "rapidly displaced breathable air.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.0,
+            1.5,
+            -1.4
+          ],
+          "scale": 1.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "stoker",
+          "pose": "facepalm"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "stoker",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "Thermal burns destroyed lung tissue,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "stoker",
+          "expr": "pain"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "stoker",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "drop",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "stoker"
+      },
+      "transition": null
+    },
+    {
+      "text": "suffocating workers in seconds.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "Seconds",
+          "style": "chalk",
+          "pos": [
+            -0.3,
+            3.0,
+            -1.4
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "stoker",
+          "pose": "fall"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "stoker",
+        "roll": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "In nineteen ninety, on the USS Iwo Jima,",
+      "say": "In nineteen ninety, on the U S S Iwo Jima,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            -1.6,
+            0,
+            -2.4
+          ]
+        },
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            1.8,
+            1.2,
+            -2.6
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "USS IWO JIMA 1990",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.4,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "an eight hundred fifty degree line ruptured",
+      "say": "an eight hundred fifty degree line ruptured",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            1.0,
+            1.8,
+            -1.8
+          ],
+          "scale": 2.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "850°F Steam",
+          "style": "metal",
+          "pos": [
+            1.2,
+            3.1,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 6,
+          "do": "shake",
+          "amount": 0.35
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cower"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "at six hundred psi,",
+      "say": "at six hundred psi,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0.0,
+            2.0,
+            -1.5
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "600 PSI",
+          "style": "metal",
+          "pos": [
+            -1.2,
+            3.2,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.45
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "killing all ten crew members almost instantly.",
+      "say": "killing all ten crew members almost instantly.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "10 Crew Lost",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -1.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "So inside a boiler room,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "f1",
+          "type": "furnace",
+          "pos": [
+            -2.0,
+            0,
+            -2.6
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            2.0,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "stoker",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            -2.0,
+            1.4,
+            -2.5
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "f1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "stoker",
+        "angle": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "fear the invisible blade before the heat.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "stoker",
+          "expr": "worried"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 12,
+        "roll": -4
+      },
+      "transition": null
+    }
+  ]
+}
