@@ -755,18 +755,18 @@
   format: explainer
   angle: Naval inspectors struck every cast-iron cannonball with a small hammer—a dull thud meant microscopic air
     pockets that would shatter the ball inside your own gun.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-11'
+  reason: not enough sources
 - id: why-playing-card-backs-have-patterns
   title_idea: Why Playing Card Backs Have Patterns
   category: luck_games
   format: explainer
   angle: If playing cards had plain white backs, gamblers could easily read card values reflected off polished metal
     coat buttons or mirrored pocket watches.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-11'
+  reason: not enough sources
 - id: what-if-you-stood-inside-a-ship-boiler-r
   title_idea: What If You Stood Inside a Ship Boiler Room
   category: what_if
