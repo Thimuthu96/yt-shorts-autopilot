@@ -593,6 +593,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "brief_date": "2026-12-12",
+      "published_at": "2026-12-12T17:52:06+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "why-stone-bridges-stand-on-wooden-teeth",
+      "title": "Why Stone Bridges Stand on Wooden Teeth",
+      "category": "engineering",
+      "format": "explainer",
+      "topic_id": "why-old-bridges-built-wooden-teeth-into",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 54.8,
+      "video_id": "PoWPSustam0",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

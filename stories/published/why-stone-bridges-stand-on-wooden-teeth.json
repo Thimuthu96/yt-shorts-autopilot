@@ -1,0 +1,1621 @@
+{
+  "slug": "why-stone-bridges-stand-on-wooden-teeth",
+  "title": "Why Stone Bridges Stand on Wooden Teeth",
+  "version": 2,
+  "category": "engineering",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "traveler": {
+      "look": {
+        "costume": "plain",
+        "hat": "cap",
+        "hatColor": "#5A4A3A"
+      }
+    },
+    "builder": {
+      "look": {
+        "costume": "worker",
+        "hat": "hardhat",
+        "hatColor": "#D68F2F",
+        "prop": "hammer"
+      }
+    },
+    "vitruvius": {
+      "look": {
+        "costume": "plain",
+        "hat": "beret",
+        "hatColor": "#8C3B2F"
+      }
+    },
+    "craftsman": {
+      "look": {
+        "costume": "worker",
+        "hat": "cap",
+        "hatColor": "#4A4A4A"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.gutenberg.org/files/20239/20239-h/20239-h.htm",
+      "title": "The Ten Books on Architecture by Vitruvius"
+    },
+    {
+      "url": "https://historicengland.org.uk/images-books/publications/preserving-archaeological-remains/heag100a-preserving-archaeological-remains/",
+      "title": "Historic England: Preserving Archaeological Remains in Situ"
+    },
+    {
+      "url": "https://structurae.net/en/structures/rialto-bridge",
+      "title": "Rialto Bridge - Structurae"
+    }
+  ],
+  "summary": "Massive stone bridges weigh thousands of tons, but many rest on underwater wooden stilts hammered deep into riverbeds. Submerged completely in oxygen-starved mud, wood-decaying fungi cannot survive, allowing timber piles under Old London Bridge and Venice's Rialto Bridge to last for centuries without rotting.",
+  "hashtags": [
+    "#AncientEngineering",
+    "#BridgeHistory",
+    "#CivilEngineering",
+    "#MedievalTech",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you knew what held this bridge up,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bridge_stone",
+          "type": "pillar_rock",
+          "pos": [
+            0,
+            -0.2,
+            -3.2
+          ],
+          "scale": 1.4
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.1,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": "shake"
+        },
+        {
+          "id": "traveler",
+          "pos": [
+            0.9,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": "shake"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "traveler",
+          "act": "look_at",
+          "id": "bridge_stone",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 6,
+          "do": "shake",
+          "amount": 0.2
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "traveler",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually be terrified to cross.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "traveler",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "traveler",
+          "act": "cower"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "traveler",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Massive stone piers weigh thousands of tons.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "pier_heavy",
+          "type": "pillar_rock",
+          "pos": [
+            0,
+            0.8,
+            -2.4
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "builder",
+          "pos": [
+            -1.3,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "STONE PIER",
+          "style": "metal",
+          "pos": [
+            0,
+            3.5,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "1,000+ TONS",
+          "style": "metal",
+          "pos": [
+            0,
+            2.2,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.25
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "builder",
+        "angle": 12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "On soft river mud, they sink.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "impact",
+          "at": [
+            0,
+            -0.2,
+            -2.4
+          ],
+          "surface": "water",
+          "scale": 1.6
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "builder",
+          "motion": "shake"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "builder",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "target": [
+          0,
+          0.4,
+          -2.2
+        ],
+        "dist": 5.2,
+        "height": 0.2,
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "So builders hammered sharpened wooden piles deep,",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "stake1",
+          "type": "sign_post",
+          "pos": [
+            -0.6,
+            -0.4,
+            -2.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "stake2",
+          "type": "sign_post",
+          "pos": [
+            0.6,
+            -0.4,
+            -2.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "builder",
+          "pos": [
+            -1.4,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "angry",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "builder",
+          "act": "point_at",
+          "id": "stake1"
+        },
+        {
+          "at_word": 2,
+          "do": "impact",
+          "at": [
+            -0.6,
+            0.6,
+            -2.0
+          ],
+          "surface": "wood",
+          "scale": 1.4
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "builder",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "driving stilts into the riverbed.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "TIMBER PILES",
+          "style": "plank",
+          "pos": [
+            0,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "builder",
+          "expr": "happy"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "builder",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "target": [
+          0,
+          0.6,
+          -2.0
+        ],
+        "dist": 4.8,
+        "height": 0.1,
+        "angle": 14
+      },
+      "transition": null
+    },
+    {
+      "text": "Architect Vitruvius recorded this Roman trick",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "scroll_desk",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "vitruvius",
+          "pos": [
+            -0.6,
+            0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.3,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "VITRUVIUS",
+          "style": "banner",
+          "pos": [
+            -0.6,
+            3.4,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "vitruvius",
+          "act": "look_at",
+          "id": "scroll_desk"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "vitruvius",
+        "look_at": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "in the first century BCE.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "1st C. BCE",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "target": [
+          0.3,
+          1.8,
+          -1.5
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "Charred oak piles made indestructible foundations.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "CHARRED OAK",
+          "style": "chalk",
+          "pos": [
+            -0.6,
+            3.1,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "vitruvius",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "vitruvius",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "vitruvius"
+      },
+      "transition": null
+    },
+    {
+      "text": "In 1176, Peter of Colechurch",
+      "say": "In eleven seventy-six, Peter of Colechurch",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "river_pier",
+          "type": "pillar_rock",
+          "pos": [
+            1.8,
+            0,
+            -3.8
+          ],
+          "scale": 1.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "builder",
+          "pos": [
+            -0.9,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1176",
+          "style": "plank",
+          "pos": [
+            -0.9,
+            3.3,
+            -1.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "PETER OF COLECHURCH",
+          "style": "banner",
+          "pos": [
+            0.6,
+            3.5,
+            -2.4
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "builder",
+        "angle": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "started building Old London Bridge",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "OLD LONDON BRIDGE",
+          "style": "metal",
+          "pos": [
+            0.8,
+            3.3,
+            -2.8
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "builder",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "frame": "wide",
+        "subject": "builder"
+      },
+      "transition": null
+    },
+    {
+      "text": "on thousands of iron-shod elm piles.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "IRON-SHOD ELM",
+          "style": "barrel_label",
+          "pos": [
+            -0.8,
+            2.9,
+            -1.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "fx",
+          "type": "splash",
+          "at": [
+            1.2,
+            0.2,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "builder"
+      },
+      "transition": null
+    },
+    {
+      "text": "Venice's stone Rialto Bridge",
+      "set": {
+        "type": "coast",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rialto_arch",
+          "type": "pillar_rock",
+          "pos": [
+            0,
+            -0.2,
+            -3.8
+          ],
+          "scale": 1.4
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.1,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "RIALTO BRIDGE",
+          "style": "banner",
+          "pos": [
+            0,
+            3.5,
+            -2.8
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "stands on twelve thousand timber piles.",
+      "set": {
+        "type": "coast",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "12,000 PILES",
+          "style": "metal",
+          "pos": [
+            0.8,
+            3.2,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "target": [
+          0,
+          1.8,
+          -2.2
+        ],
+        "dist": 5.8,
+        "height": 0.0,
+        "angle": -14
+      },
+      "transition": null
+    },
+    {
+      "text": "Wait. Doesn't wet wood rot?",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "log_sample",
+          "type": "barrel",
+          "pos": [
+            0,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.9,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "question",
+          "at": [
+            -0.9,
+            3.2,
+            -1.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Normally, white rot and brown rot fungi",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "WHITE ROT",
+          "style": "paper",
+          "pos": [
+            -0.6,
+            3.2,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "BROWN ROT",
+          "style": "paper",
+          "pos": [
+            0.7,
+            3.2,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "devour cellulose and lignin.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "CELLULOSE & LIGNIN",
+          "style": "metal",
+          "pos": [
+            0,
+            2.9,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Fungi need dissolved oxygen to survive.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "mud_layer",
+          "type": "crate",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.1,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "OXYGEN REQUIRED",
+          "style": "banner",
+          "pos": [
+            0.2,
+            3.3,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Deep waterlogged river silt has zero oxygen.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "ZERO OXYGEN",
+          "style": "metal",
+          "pos": [
+            0.2,
+            2.7,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "target": [
+          0,
+          1.6,
+          -1.6
+        ],
+        "dist": 4.6,
+        "height": 0.1,
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "Without oxygen, wood-decay fungi cannot live.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Submerged timber stays locked in time.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "bubbles",
+          "at": [
+            0,
+            0.6,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "When Old London Bridge was demolished in 1832,",
+      "say": "When Old London Bridge was demolished in eighteen thirty-two,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bridge_rubble",
+          "type": "crate",
+          "pos": [
+            0.9,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "craftsman",
+          "pos": [
+            -0.9,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "1832 DEMOLITION",
+          "style": "banner",
+          "pos": [
+            0,
+            3.5,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 6,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "craftsman",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "after six hundred years submerged,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "600+ YEARS",
+          "style": "metal",
+          "pos": [
+            -0.8,
+            3.2,
+            -1.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "target": [
+          0,
+          1.8,
+          -1.8
+        ],
+        "dist": 4.8,
+        "height": 0.0,
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "the twelfth-century elm stakes were completely unrotted.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "craftsman",
+          "act": "jump"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "craftsman",
+          "pose": "present"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "craftsman",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "craftsman"
+      },
+      "transition": null
+    },
+    {
+      "text": "Craftsmen carved them into souvenir snuff boxes!",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "SNUFF BOXES",
+          "style": "paper",
+          "pos": [
+            0,
+            3.3,
+            -1.4
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "act",
+          "who": "craftsman",
+          "act": "toast"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "craftsman"
+      },
+      "transition": null
+    },
+    {
+      "text": "So when you cross a stone bridge,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bridge_final",
+          "type": "pillar_rock",
+          "pos": [
+            0,
+            -0.2,
+            -3.4
+          ],
+          "scale": 1.4
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.9,
+            0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "trust the wooden teeth deep in mud.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "WOODEN TEETH",
+          "style": "plank",
+          "pos": [
+            0,
+            3.4,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 6,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "wide",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ]
+}

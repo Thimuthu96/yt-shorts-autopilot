@@ -782,17 +782,17 @@
   format: levels
   angle: Escalating across 5 stages from swinging hand lanterns to signaling flags, heavy blank cannon blasts, and
     chemical distress flares lit across open water.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-12'
+  reason: not enough sources
 - id: why-old-bridges-built-wooden-teeth-into
   title_idea: Why Old Bridges Built Wooden Teeth Into Stone
   category: engineering
   format: explainer
   angle: Builders hammered thousands of sharpened wooden stilts deep into riverbeds because oxygen-starved mud prevents
     rot, allowing wood under stone piers to last centuries.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-12'
   reason: null
 - id: why-oil-and-water-refuse-to-mix
   title_idea: Why Oil and Water Refuse to Mix
