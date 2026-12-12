@@ -800,17 +800,17 @@
   format: explainer
   angle: If you pour cooking oil into water, water molecules cling to one another so tightly that they literally
     squeeze the non-polar oil molecules out of the liquid matrix.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-12'
+  reason: not enough sources
 - id: the-job-of-smelling-butter-on-old-ships
   title_idea: The Job of Smelling Butter on Old Ships
   category: laws_jobs_customs
   format: explainer
   angle: Harbour inspectors drove hollow iron skewers to the bottom of butter casks; if a single layer smelled rancid,
     the entire barrel was rejected to save a crew from mass food poisoning.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-12'
   reason: null
 - id: why-castle-stairs-always-turn-clockwise
   title_idea: Why Castle Stairs Always Turn Clockwise

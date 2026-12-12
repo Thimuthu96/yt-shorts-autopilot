@@ -1,0 +1,1413 @@
+{
+  "slug": "the-job-of-smelling-ship-butter",
+  "title": "The Job of Smelling Ship Butter",
+  "version": 2,
+  "category": "laws_jobs_customs",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    },
+    "purser": {
+      "look": {
+        "costume": "officer",
+        "hat": "tricorn",
+        "coat": "#1B2A4A",
+        "prop": "clipboard"
+      }
+    },
+    "merchant": {
+      "look": {
+        "costume": "suit",
+        "hat": "bowler",
+        "coat": "#5C3A21",
+        "mustache": true
+      }
+    }
+  },
+  "summary": "Naval inspectors and trade officials used a hollow iron butter trier to pull deep core samples from casks. Dishonest merchants concealed rank tallow, dirt, and mashed turnips beneath a thin layer of sweet butter, so every layer was smelled and tested before ships set sail.",
+  "hashtags": [
+    "#MaritimeHistory",
+    "#FoodHistory",
+    "#RoyalNavy",
+    "#Victualling",
+    "#HistoricalFacts"
+  ],
+  "sources": [
+    {
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co130097/butter-trier-butter-tester",
+      "title": "Science Museum Group Collection: Butter Trier"
+    },
+    {
+      "url": "https://snr.org.uk/mariners-mirror/",
+      "title": "The Mariner's Mirror (Society for Nautical Research): Victualling the Navy in the Eighteenth Century"
+    }
+  ],
+  "beats": [
+    {
+      "text": "If you checked a ship's butter barrel,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            0.5,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.8,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "sailor",
+          "act": "look_at",
+          "id": "b1"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "shake"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "you might actually dig into mashed turnips.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "cower"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "MASHED TURNIPS",
+          "style": "barrel_label",
+          "pos": [
+            0.5,
+            1.8,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Royal Navy sailors got half a pound weekly.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "dock_ship",
+          "type": "ship",
+          "pos": [
+            10,
+            -0.5,
+            -22
+          ],
+          "rot": [
+            0,
+            -15,
+            0
+          ],
+          "scale": 0.9
+        },
+        {
+          "id": "b_dock",
+          "type": "barrel",
+          "pos": [
+            1.2,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "1/2 LB WEEKLY",
+          "style": "chalk",
+          "pos": [
+            0.2,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 7,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "It was a key sea ration,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "b_dock"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "but butter spoiled fast on long voyages.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sea_barrel",
+          "type": "barrel",
+          "pos": [
+            0.4,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.9,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.4,
+            1.2,
+            -2.0
+          ],
+          "scale": 0.7
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "worried"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Yet simple rot wasn't the biggest threat.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "neutral"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "Dishonest merchants practiced a trick called topping.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "shop_barrel",
+          "type": "barrel",
+          "pos": [
+            0.8,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "merchant",
+          "pos": [
+            -0.5,
+            0,
+            -1.6
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "merchant",
+          "expr": "sly"
+        },
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "TOPPING",
+          "style": "banner",
+          "pos": [
+            0.5,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "merchant",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "They packed sweet butter at the top,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "1 INCH SWEET",
+          "style": "chalk",
+          "pos": [
+            0.8,
+            1.9,
+            -1.9
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.8,
+          1.2,
+          -2.0
+        ],
+        "dist": 3.5,
+        "height": 0.1,
+        "angle": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "and filled the core with rank tallow,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.8,
+            0.7,
+            -2.0
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "RANK TALLOW",
+          "style": "barrel_label",
+          "pos": [
+            0.8,
+            1.0,
+            -1.9
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "merchant",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "dirt, or mashed turnips.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "merchant",
+          "expr": "smug"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "merchant",
+          "act": "point_at",
+          "id": "shop_barrel"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "merchant",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "One fresh inch easily fooled casual eyes.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "merchant",
+          "pose": "present"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "merchant",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "merchant",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "So inspectors brought out a butter trier.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "test_barrel",
+          "type": "barrel",
+          "pos": [
+            0.3,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "trier",
+          "type": "tongs",
+          "pos": [
+            -0.2,
+            1.2,
+            -1.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "purser",
+          "pos": [
+            -0.9,
+            0,
+            -1.6
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "purser",
+          "act": "grab",
+          "prop": "trier"
+        },
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "BUTTER TRIER",
+          "style": "metal",
+          "pos": [
+            0.2,
+            2.8,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "purser",
+        "angle": -12
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "This hollow iron rod",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "purser",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "purser",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "plunged straight through the barrel.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "purser",
+          "act": "point_at",
+          "id": "test_barrel"
+        },
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.3,
+          1.0,
+          -2.0
+        ],
+        "dist": 3.8,
+        "height": 0.2,
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "When pulled, it extracted a full core sample.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "CORE SAMPLE",
+          "style": "paper",
+          "pos": [
+            0.3,
+            2.4,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "purser",
+        "angle": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "Inspectors smelled along the scoop",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "purser",
+          "pose": "think"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "purser",
+          "expr": "neutral"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "purser",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "at intervals to find hidden pockets of decay.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "purser",
+          "act": "look_at",
+          "id": "trier"
+        },
+        {
+          "at_word": 7,
+          "do": "expr",
+          "who": "purser",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 7,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "purser",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "At supply yards like Deptford,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "DEPTFORD YARD",
+          "style": "plank",
+          "pos": [
+            -0.9,
+            3.0,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "purser",
+        "angle": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "if one layer smelled sour,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.3,
+            1.1,
+            -2.0
+          ],
+          "scale": 0.6
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "purser",
+          "expr": "angry"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "purser",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "purser",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "regulations forced pursers to reject the cask.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "REJECTED!",
+          "style": "metal",
+          "pos": [
+            0.3,
+            2.6,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "purser",
+          "act": "point_at",
+          "id": "test_barrel"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "purser",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Salted butter rarely killed sailors,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "b_deck",
+          "type": "barrel",
+          "pos": [
+            0.4,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.6,
+            0,
+            -1.7
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "but crews flatly refused foul fat.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "cross"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "angry"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "This hollow probe was used everywhere,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "flag_post",
+          "type": "sign_post",
+          "pos": [
+            1.8,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "from Irish butter markets to distant harbours.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "CORK MARKET",
+          "style": "banner",
+          "pos": [
+            1.8,
+            3.2,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "It stopped fraud before ships set sail,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "whenever they checked a butter barrel.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "good_b",
+          "type": "barrel",
+          "pos": [
+            0.6,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.6,
+            0,
+            -1.7
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0.6,
+            1.4,
+            -2.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "sailor",
+          "act": "look_at",
+          "id": "good_b"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "happy"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "sailor",
+        "look_at": "good_b",
+        "angle": -12
+      },
+      "transition": "whipR"
+    }
+  ]
+}
