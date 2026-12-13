@@ -827,8 +827,8 @@
   format: explainer
   angle: When two jackpot symbols align and the third stops one notch away, the reel didn't almost win—it was programmed
     to display that exact loss to trigger your brain's dopamine reward loop.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-13'
   reason: null
 - id: what-if-you-fired-a-pistol-underwater
   title_idea: What If You Fired a Pistol Underwater

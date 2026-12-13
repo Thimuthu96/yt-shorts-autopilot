@@ -1,0 +1,1733 @@
+{
+  "slug": "why-slot-machines-fake-near-misses",
+  "title": "Why Slot Machines Show Near Misses",
+  "version": 2,
+  "category": "luck_games",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "player": {
+      "look": {
+        "costume": "plain",
+        "shirt": "#E63946",
+        "pants": "#1D3557"
+      }
+    },
+    "inge": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round",
+        "coat": "#F4F1DE"
+      }
+    },
+    "clark": {
+      "look": {
+        "costume": "doctor",
+        "glasses": "square"
+      }
+    }
+  },
+  "summary": "When a slot machine stops one notch short of a jackpot, you did not almost win. Rather than illegally faking spin graphics, machines use Inge Telnaes's 1984 virtual reel mapping patent to weight flanking blanks heavily, tricking your brain's dopamine reward loop into treating losses like acquired skill.",
+  "hashtags": [
+    "#SlotMachines",
+    "#Psychology",
+    "#Dopamine",
+    "#CasinoMath",
+    "#GamingSecrets"
+  ],
+  "sources": [
+    {
+      "url": "https://patents.google.com/patent/US4448419A/en",
+      "title": "Google Patents: Electronic gaming device utilizing a random number generator for selecting the reel stop positions (US4448419A)"
+    },
+    {
+      "url": "https://www.cell.com/neuron/fulltext/S0896-6273(09",
+      "title": "Neuron (Cell Press): Misleading Craving: Gambling Near-Misses Activate Striatal and Insular Reward Circuitry"
+    }
+  ],
+  "beats": [
+    {
+      "text": "If your slot machine misses by one notch,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl1",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.5
+          ]
+        },
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            0.4,
+            0.8,
+            -1.2
+          ],
+          "scale": 1.1
+        }
+      ],
+      "chars": [
+        {
+          "id": "player",
+          "pos": [
+            -0.6,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": "bob"
+        }
+      ],
+      "signs": [
+        {
+          "text": "7 - 7 - BLANK",
+          "pos": [
+            0.0,
+            2.7,
+            -1.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "player",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": 8,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "you were actually never even close.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.8,
+            0.0,
+            -1.1
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "sly",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "player",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "player",
+          "expr": "sad"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "player"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "player",
+        "look_at": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "That near miss was mathematically planned.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "player",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Casinos cannot fake spin animations.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "desk1",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "FAKING BANNED",
+          "pos": [
+            0.4,
+            3.2,
+            -1.8
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Under Nevada Regulation 14,",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "REGULATION 14",
+          "pos": [
+            0.4,
+            2.4,
+            -1.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "rigging a fake loss is illegal.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "NO SECONDARY DRAW",
+          "pos": [
+            0.4,
+            3.8,
+            -1.8
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "angry"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "A single random draw creates the outcome.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "coin_box",
+          "type": "crate",
+          "pos": [
+            0.6,
+            0.0,
+            -1.4
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "RNG DRAW",
+          "pos": [
+            0.6,
+            2.0,
+            -1.4
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "The trick is virtual reel mapping.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "reel1",
+          "type": "gear",
+          "pos": [
+            0.2,
+            1.2,
+            -1.6
+          ],
+          "scale": 1.4,
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "sly",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -12
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "In 1984, mathematician Inge Telnaes",
+      "say": "In nineteen eighty-four mathematician Inge Telnaes",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "desk",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "chair",
+          "pos": [
+            -0.6,
+            0.0,
+            -2.1
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "inge",
+          "pos": [
+            -0.6,
+            0.0,
+            -1.3
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1984 PATENT",
+          "pos": [
+            -0.6,
+            3.0,
+            -1.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "inge",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "inge",
+        "angle": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "patented code for digital slot reels.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            0.7,
+            1.1,
+            -1.4
+          ],
+          "scale": 0.8,
+          "anim": "spin"
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "US 4,448,419",
+          "pos": [
+            0.7,
+            2.7,
+            -1.6
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "inge",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "inge",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "Physical reels had twenty-two stops.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "reel2",
+          "type": "gear",
+          "pos": [
+            0.0,
+            1.2,
+            -1.6
+          ],
+          "scale": 1.3,
+          "anim": "wobble"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "22 STOPS",
+          "pos": [
+            0.0,
+            3.2,
+            -1.8
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "He mapped hundreds of virtual stops",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "VIRTUAL MAP",
+          "pos": [
+            0.0,
+            2.9,
+            -1.6
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.0,
+            1.2,
+            -1.5
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "onto those physical positions.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "A jackpot symbol gets one stop.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "coin1",
+          "type": "coin",
+          "pos": [
+            0.0,
+            1.0,
+            -1.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.0,
+            1.0,
+            -1.0
+          ],
+          "scale": 0.6
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "One virtual stop in 128.",
+      "say": "One virtual stop in one twenty-eight.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "JACKPOT: 1 / 128",
+          "pos": [
+            0.0,
+            2.8,
+            -1.4
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "So jackpot odds are tiny.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "But the blanks right beside it",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "BLANKS FLANKING",
+          "pos": [
+            0.2,
+            3.2,
+            -1.7
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "coin1"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "get thirty or forty stops!",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "30 to 40 STOPS",
+          "pos": [
+            0.2,
+            3.2,
+            -1.7
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0.2,
+            2.3,
+            -1.6
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Flanking blank odds reach one in three!",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "post1",
+          "type": "sign_post",
+          "pos": [
+            -0.6,
+            0.0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "player",
+          "pos": [
+            0.8,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "shocked",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "BLANKS = 1 IN 3",
+          "pos": [
+            -0.6,
+            2.8,
+            -1.4
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            -0.6,
+            2.2,
+            -1.4
+          ],
+          "scale": 1.1
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "player",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "So you constantly see near misses.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "NEAR MISS FLOOD",
+          "pos": [
+            0.0,
+            3.4,
+            -1.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "player",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "player",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "In 2009, Cambridge doctor Luke Clark",
+      "say": "In two thousand nine Cambridge doctor Luke Clark",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lab_tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "clark",
+          "pos": [
+            0.6,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "CAMBRIDGE 2009",
+          "pos": [
+            0.6,
+            3.0,
+            -1.4
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "clark",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "clark",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "scanned players during near misses.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "player",
+          "pos": [
+            -0.8,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            -0.8,
+            2.0,
+            -1.2
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "clark",
+          "act": "point_at",
+          "id": "player"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "clark",
+        "look_at": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "They activate the ventral striatum",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "VENTRAL STRIATUM",
+          "pos": [
+            -0.8,
+            3.2,
+            -1.4
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            -0.8,
+            2.2,
+            -1.1
+          ],
+          "scale": 0.9
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.2
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "player",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "and anterior insula.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "ANTERIOR INSULA",
+          "pos": [
+            -0.8,
+            2.4,
+            -1.4
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            -0.8,
+            2.1,
+            -1.1
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player"
+      },
+      "transition": null
+    },
+    {
+      "text": "That fires dopamine like real wins!",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "DOPAMINE SURGE!",
+          "pos": [
+            0.0,
+            3.4,
+            -1.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            -0.8,
+            2.0,
+            -1.1
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "player",
+          "act": "jump"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "clark",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "player",
+        "look_at": "clark",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Your brain treats the loss",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl_end",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.6
+          ]
+        },
+        {
+          "id": "lever_end",
+          "type": "lever",
+          "pos": [
+            0.4,
+            0.8,
+            -1.3
+          ],
+          "scale": 1.1
+        }
+      ],
+      "chars": [
+        {
+          "id": "player",
+          "pos": [
+            -0.6,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "cross",
+          "expr": "angry",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "player",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "player",
+          "pose": "facepalm"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "as a sign of acquired skill.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.8,
+            0.0,
+            -1.1
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "ACQUIRED SKILL?",
+          "pos": [
+            -0.6,
+            3.0,
+            -1.4
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "player",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "player",
+        "look_at": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "So you bet again,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "coin_drop",
+          "type": "coin",
+          "pos": [
+            0.2,
+            1.4,
+            -1.2
+          ],
+          "scale": 1.3,
+          "anim": "drop"
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "player",
+          "act": "grab",
+          "prop": "coin_drop"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "feeling you were one inch away.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "ONE INCH AWAY!",
+          "pos": [
+            0.0,
+            3.2,
+            -1.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.4,
+            1.2,
+            -1.3
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "player",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "look_at",
+          "id": "player"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player",
+        "roll": 4
+      },
+      "transition": null
+    }
+  ]
+}

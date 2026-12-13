@@ -637,6 +637,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "brief_date": "2026-12-13",
+      "published_at": "2026-12-13T23:10:44+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-slot-machines-fake-near-misses",
+      "title": "Why Slot Machines Show Near Misses",
+      "category": "luck_games",
+      "format": "explainer",
+      "topic_id": "why-slot-machines-fake-near-misses",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 49.0,
+      "video_id": "UkdhIZnStYw",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
