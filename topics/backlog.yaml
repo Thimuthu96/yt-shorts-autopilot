@@ -818,9 +818,9 @@
   format: explainer
   angle: Medieval spiral staircases wind clockwise ascending so right-handed defenders walking down had free sword
     room while attackers charging up struck stone walls.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-13'
+  reason: not enough sources
 - id: why-slot-machines-fake-near-misses
   title_idea: Why Slot Machines Fake Near Misses
   category: luck_games
