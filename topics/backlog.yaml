@@ -836,27 +836,27 @@
   format: explainer
   angle: Because water is 800 times denser than air, a bullet fired beneath the surface stops cold after just three
     feet while gas pressure risks blowing the pistol frame apart.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-14'
+  reason: 'invalid story: too short: 78 words (130-170)'
 - id: levels-of-fire-from-matchstick-to-sun
   title_idea: 'Levels of Fire: From Matchstick to Sun'
   category: levels
   format: levels
   angle: Escalating across 5 terrifying stages from a matchstick's 600°C flame to Bunsen burners, iron furnace cores,
     and the 15-million-degree center of the sun.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-14'
+  reason: 'invalid story: too short: 103 words (130-170); beat 2: 10 words (2-8)'
 - id: why-ships-were-wrapped-in-sheet-copper
   title_idea: Why Ships Were Wrapped in Sheet Copper
   category: engineering
   format: explainer
   angle: If you sailed a wooden ship in warm waters in 1770, shipworms could eat through your hull in months until
     navy warships lined their bottoms with thousands of thin copper plates.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-14'
+  reason: not enough sources
 - id: the-job-of-waking-up-workers-with-pea-sh
   title_idea: The Job of Waking Up Workers With Pea Shooters
   category: laws_jobs_customs
