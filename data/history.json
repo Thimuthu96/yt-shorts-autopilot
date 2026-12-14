@@ -659,6 +659,28 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "brief_date": "2026-12-14",
+      "published_at": "2026-12-14T23:17:00+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "the-pea-shooting-knocker-uppers",
+      "title": "The Job That Woke Workers With Dried Peas",
+      "category": "laws_jobs_customs",
+      "format": "explainer",
+      "topic_id": "the-job-of-waking-up-workers-with-pea-sh",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 49.1,
+      "video_id": "DB3e66PhSF8",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

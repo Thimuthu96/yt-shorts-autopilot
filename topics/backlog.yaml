@@ -863,8 +863,8 @@
   format: explainer
   angle: Before affordable alarm clocks, factory towns hired knocker-uppers who used long bamboo sticks and pea
     shooters to blast dried peas at second-story windows every morning.
-  status: queued
-  used_on: null
+  status: used
+  used_on: '2026-12-14'
   reason: null
 - id: why-you-forget-what-you-came-for-at-door
   title_idea: Why You Forget What You Came For at Doors
