@@ -1,0 +1,21 @@
+field,text
+format,short
+title,Why Every Shuffled Deck Is Brand New
+category,luck_games
+source,https://en.wikipedia.org/wiki/Shuffling
+source,https://en.wikipedia.org/wiki/Factorial
+comment,How many times do you shuffle before you deal?
+hashtag,#cards
+hashtag,#math
+hashtag,#shuffling
+line,"Shuffle a deck of cards well, and you've almost certainly made an order no one has ever held before."
+line,A deck has fifty two cards.
+line,The first card can be any of fifty two.
+line,"The second, any of the fifty one left."
+line,"Then fifty, then forty nine, all the way down to one."
+line,"Multiply all of that, and you get a number sixty eight digits long."
+line,Every person who ever lived could shuffle all their life and never get close to repeating one.
+line,But it has to be a real shuffle.
+line,Mathematicians worked out that about seven riffle shuffles are enough to truly mix a deck.
+line,"Fewer, and the old order still shows through."
+line,So shuffle seven times.
