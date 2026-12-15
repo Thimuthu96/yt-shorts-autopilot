@@ -70,7 +70,7 @@ def fake(monkeypatch):
         monkeypatch.setattr(llm, "generate_json", f.json)
         monkeypatch.setattr(writer, "_grounding_down", False)
         monkeypatch.setattr(writer, "TARGET_MAX", 999)  # the 162-word sample: length has its own tests
-        monkeypatch.setattr(writer, "wiki_refs", lambda t, c, log=print: [])
+        monkeypatch.setattr(writer, "wiki_refs", lambda t, c, log=print, **k: [])
         monkeypatch.setattr(writer, "check_url", lambda u: {"https://redirect/1": "https://en.wikipedia.org/wiki/X",
                                                             "https://redirect/2": "https://www.noaa.gov/y"}.get(u, u))
         return f
@@ -258,7 +258,7 @@ def test_grounding_failure_is_remembered_for_the_run(fake):
 def test_wikipedia_texts_reach_the_research_prompt(fake, monkeypatch):
     f = fake()
     refs = [{"url": "https://en.wikipedia.org/wiki/Lighthouse", "title": "Lighthouse", "text": "A lighthouse is..."}]
-    monkeypatch.setattr(writer, "wiki_refs", lambda t, c, log=print: refs)
+    monkeypatch.setattr(writer, "wiki_refs", lambda t, c, log=print, **k: refs)
     writer.research(TOPIC, CFG, log=lambda *a: None)
     assert "[W1] Lighthouse - https://en.wikipedia.org/wiki/Lighthouse" in f.prompts["research"][0]
     assert "A lighthouse is..." in f.prompts["research"][0]

@@ -229,18 +229,19 @@ def _shape(story) -> list[str]:
     return p
 
 
-def validate(story: dict, catalog: dict) -> list[str]:
-    """Every problem as a short string; never raises on a malformed story."""
+def validate(story: dict, catalog: dict, override: dict | None = None) -> list[str]:
+    """Every problem as a short string; never raises on a malformed story. `override`: {words, shots, cuts} limits
+    instead of the format's (one chapter of a long video is checked on its own)."""
     shape = _shape(story)
     if shape:
         return shape
     try:
-        return _validate(story, catalog)
+        return _validate(story, catalog, override)
     except (TypeError, AttributeError, KeyError, ValueError, IndexError) as e:
         return [f"malformed story: {type(e).__name__}: {e}"]
 
 
-def _validate(story: dict, catalog: dict) -> list[str]:
+def _validate(story: dict, catalog: dict, override: dict | None = None) -> list[str]:
     p: list[str] = []
     cat = catalog
     for k in ("slug", "title", "category", "format", "music_mood", "cast", "beats", "sources", "summary", "hashtags"):
@@ -268,7 +269,7 @@ def _validate(story: dict, catalog: dict) -> list[str]:
     if "comment" in story:  # optional: the first comment posted under the video (a question to viewers)
         p += [f"comment: {x}" for x in comment_problems(story["comment"])]
 
-    fl = limits(story)
+    fl = override or limits(story)
     lo, hi = fl["shots"]
     if not lo <= len(beats) <= hi:
         p.append(f"{len(beats)} shots (need {lo}-{hi})")
