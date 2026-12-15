@@ -337,5 +337,5 @@ const ACT_FIELDS = Object.fromEntries(Object.entries(ACTS).map(([name, a]) =>
 
 // Names this registry adds to studio/catalog.json (events.js lists the event types).
 export function catalog() {
-  return { acts: Object.keys(ACTS), act_fields: ACT_FIELDS, surfaces: Object.keys(SURFACES) };
+  return { acts: Object.keys(ACTS), act_fields: ACT_FIELDS, surfaces: Object.keys(SURFACES), impacts: IMPACTS };
 }

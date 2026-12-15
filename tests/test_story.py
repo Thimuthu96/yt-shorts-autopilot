@@ -47,7 +47,7 @@ def test_levels():
 
 def test_word_counts():
     def short(s):
-        for b in s["beats"][10:]:
+        for b in s["beats"][1:]:
             b["text"] = "Short text."
     has(mut(short), "too short")
     def long(s):
@@ -114,6 +114,10 @@ def test_events():
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "expr", "who": "gus"})), "expr needs 'expr'")
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "expr", "who": "zed", "expr": "happy"})), "unknown id 'zed'")
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "act", "who": "gus", "act": "run_to"})), "act run_to needs 'pos'")
+    # the engine throws "unknown impact" at render time (2026-12-10 run): the validator must catch it first
+    has(mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "impact": "sparks"})), "unknown impact 'sparks'")
+    has(mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "surface": "lava"})), "unknown surface 'lava'")
+    assert mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "impact": "splash"})) == []
 
 
 def test_cam_rules():
@@ -208,3 +212,42 @@ def test_sources_of_the_wrong_type_are_a_problem_not_a_crash(sources):
     s["sources"] = sources
     assert "sources must be a list" in S._shape(s)
     assert "sources must be a list" in S.validate(s, CAT)
+
+
+def test_comment_rules():
+    assert mut(lambda s: s.update(comment="Would you have trusted a blinking lighthouse?")) == []
+    has(mut(lambda s: s.update(comment="Lighthouses are great.")), "comment: must ask viewers a question")
+    has(mut(lambda s: s.update(comment="Subscribe for more, ok?")), "comment: no links")
+    has(mut(lambda s: s.update(comment="See https://x.org ?")), "comment: no links")
+    has(mut(lambda s: s.update(comment="x" * 151 + "?")), "comment: 152 chars")
+    has(mut(lambda s: s.update(comment=7)), "comment: must be a non-empty string")
+
+
+def long_story(copies=7):
+    s = copy.deepcopy(V2)
+    n = len(s["beats"])
+    s["beats"] = [copy.deepcopy(b) for _ in range(copies) for b in V2["beats"]]
+    s["format"] = "long"
+    s["chapters"] = [{"title": f"Part {i + 1}", "beat": i * n} for i in range(copies)]
+    return s
+
+
+def test_long_format_valid():
+    s = long_story()
+    assert S.words(s) >= 1000 and S.validate(s, CAT) == []
+
+
+def test_long_format_rules():
+    def check(fn, text):
+        s = long_story()
+        fn(s)
+        has(S.validate(s, CAT), text)
+    check(lambda s: s.pop("chapters"), "chapters must be a list")
+    check(lambda s: s.update(chapters=s["chapters"][:3]), "3 chapters (need 4-8)")
+    check(lambda s: s["chapters"][0].update(beat=1), "first chapter opens on beat 0")
+    check(lambda s: s["chapters"][2].update(beat=s["chapters"][1]["beat"] + 3), "chapter 2 has 3 shots")
+    check(lambda s: s["chapters"][1].update(title="x" * 41), "chapter 2 title")
+    check(lambda s: s["chapters"][3].update(beat="7"), "int beat")
+    short = long_story(3)
+    short["chapters"].append({"title": "Extra", "beat": len(short["beats"]) - 12})
+    has(S.validate(short, CAT), "too short")

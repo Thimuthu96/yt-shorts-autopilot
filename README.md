@@ -8,7 +8,7 @@ checked; the sources go in the description.
 
 | Edition | Run starts (UTC) | Publishes (UTC) | Sri Lanka | New York | Where |
 |---|---|---|---|---|---|
-| Short A (`short_a`) | 16:25 daily | ~17:00 | ~22:30 | ~12 pm (1 pm in summer) | YouTube Short + Facebook Reel |
+| Short A (`short_a`) | 19:25 daily | ~20:00 | ~01:30 | ~3 pm (4 pm in summer) | YouTube Short + Facebook Reel |
 | Short B (`short_b`) | 22:25 daily | ~23:00 | ~04:30 | ~6 pm (7 pm in summer) | YouTube Short + Facebook Reel |
 
 **How a video is made:** the next topic in `topics/backlog.yaml` (Gemini refills it) → Gemini researches it with
@@ -55,7 +55,7 @@ kept 7 days under the run's **Artifacts**.
    `GEMINI_API_KEY` secret): download the artifact and watch `short.mp4`, read `metadata.json` and the sources. Do this
    real `--no-upload` run with GEMINI_API_KEY and review it before setting `gus.enabled` true.
 10. Set `gus.enabled: true` in `config.yaml`, `git pull`, commit, push.
-11. Watch the first day's two runs (Actions → "Timer · short_a" ~16:25 UTC and "Timer · short_b" ~22:25 UTC): each
+11. Watch the first day's two runs (Actions → "Timer · short_a" ~19:25 UTC and "Timer · short_b" ~22:25 UTC): each
     should end with the YouTube and Facebook ids in the log and a "Log published edition" commit.
 
 ## Setup (once)
@@ -115,7 +115,7 @@ Settings → Secrets and variables → Actions → **New repository secret**: `G
 
 ### 6. Outside timer (cron-job.org)
 
-**Shortcut:** `python setup_cronjobs.py` creates or fixes the two jobs ("Gus Explains · short_a" at 16:25 UTC and
+**Shortcut:** `python setup_cronjobs.py` creates or fixes the two jobs ("Gus Explains · short_a" at 19:25 UTC and
 "Gus Explains · short_b" at 22:25 UTC, every day) from `config.yaml`. It asks for a cron-job.org API key
 (Settings → API) and the GitHub token below, with hidden input, and stores neither. `--dry-run` shows the plan without
 any key; `--delete-retired` deletes every old "CryptoFX · …" job; `--disable short_a,short_b` makes them paused.
@@ -126,7 +126,7 @@ By hand:
    and write** (nothing else). Expiry: 1 year.
 2. **cron-job.org** → Create cronjob: URL
    `https://api.github.com/repos/Thimuthu96/yt-shorts-autopilot/actions/workflows/autopilot.yml/dispatches`, schedule
-   every day **16:25**, time zone **UTC**; Advanced → method **POST**, headers `Authorization: Bearer <token>`,
+   every day **19:25**, time zone **UTC**; Advanced → method **POST**, headers `Authorization: Bearer <token>`,
    `Accept: application/vnd.github+json`, `Content-Type: application/json`; body
    `{"ref":"main","inputs":{"session":"short_a","scheduled":"true"}}`. **Test run** → `204` = a "Timer · short_a"
    run appears in Actions (it stops at once while `gus.enabled` is false).
@@ -179,6 +179,21 @@ units, so a run deletes at most `--max` (default 150 ≈ 7,500 units) YouTube it
 it reports nothing left. **Finish the deletion before you set `gus.enabled: true`**, so it never takes the quota the
 day's uploads need.
 
+## Long-form series (weekly 16:9 video, off until you approve it)
+
+One 7-10 minute landscape video a week, for watch hours (YouTube Partner Program counts long-form hours, not
+Shorts). Design: `docs/superpowers/specs/2026-12-15-long-form-series.md`. It is written fresh in chapters (not
+stitched Shorts), rendered by parallel jobs and uploaded with a custom thumbnail and YouTube chapters.
+
+1. Actions → **Gus Explains long video** → Run workflow (leave `no_upload` ticked; optionally a `topic`). It takes
+   about 1.5 hours.
+2. Download the `long-video-<n>` artifact: watch `long.mp4` all the way, look at `thumbnail.jpg`, read
+   `metadata.json` (chapters, sources).
+3. Happy: set `longform.enabled: true` in `config.yaml`, commit, push. The weekly run (Saturdays 15:00 UTC, up
+   ~16:30 UTC) then uploads; a manual run with `no_upload` unticked uploads at once.
+4. After a few weeks, check the long videos' average view duration in YouTube Studio (under ~35 %: ask for shorter
+   chapters). Topics: `topics/long_backlog.yaml` (Gemini refills it).
+
 ## Settings you'll likely change (`config.yaml`)
 
 | Setting | What it does |
@@ -189,6 +204,7 @@ day's uploads need.
 | `video.music_db` | music level under the voice |
 | `upload.review_window_hours` | `0` = public at once; e.g. `6` = private for 6 h so you can check it, then public |
 | `facebook.enabled` | Facebook on / off |
+| `longform.enabled` | the weekly long video on / off (after you approved a test video) |
 | Posting times | change all of: `start_utc`, the cron-job.org job (`setup_cronjobs.py`), the backup `cron` line in `.github/workflows/autopilot.yml` and the matching string in its `EDITION:` line and `concurrency.group` |
 | Topics | add your own to `topics/backlog.yaml` (status `queued`), or use the `topic` input of a manual run |
 

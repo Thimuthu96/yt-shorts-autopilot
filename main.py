@@ -9,6 +9,10 @@ music + SFX mixes (YouTube / Facebook) → studio render → mux → thumbnail �
     python main.py --session short_b --scheduled                  # timed run: gate, late/early skip, once a day
     python main.py --session short_a --platforms facebook         # publish to Facebook only
     python main.py --session short_a --as-edition                 # manual run that fills today's slot
+    python main.py --stock                                        # write stories ahead (stories/stock/), no render
+
+A publishing run without --story / --topic takes the oldest suitable story from stories/stock/ (no Gemini needed);
+an empty stock → the writer as before.
 
 Timed runs skip while gus.enabled is false. Manual runs always make (and publish unless --no-upload) and don't stop
 the timed run of that edition unless --as-edition.
@@ -22,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from autopilot import metadata, soundtrack, studio, timeline, topics, writer
+from autopilot import analytics, metadata, soundtrack, stock, studio, timeline, topics, writer
 from autopilot import story as story_mod
 from autopilot.history import ID_KEYS, PLATFORM_IDS, History
 
@@ -32,9 +36,10 @@ HISTORY = ROOT / "data" / "history.json"
 BACKLOG = ROOT / "topics" / "backlog.yaml"
 OUTPUT = ROOT / "output"
 PUBLISHED = ROOT / "stories" / "published"  # every published story, so a re-run for a missed platform re-renders it
+STOCK = ROOT / "stories" / "stock"  # stories written ahead of time (python main.py --stock), oldest used first
 
 DEFAULT_SESSIONS = {
-    "short_a": {"label": "Short A", "start_utc": "16:25", "publish_note": "~17:00 UTC", "platforms": ["youtube", "facebook"]},
+    "short_a": {"label": "Short A", "start_utc": "19:25", "publish_note": "~20:00 UTC", "platforms": ["youtube", "facebook"]},
     "short_b": {"label": "Short B", "start_utc": "22:25", "publish_note": "~23:00 UTC", "platforms": ["youtube", "facebook"]},
 }
 PLATFORMS = ("youtube", "facebook")
@@ -75,8 +80,8 @@ def platform_off(platform: str, cfg: dict) -> str:
 
 
 # ─── making one Short ──────────────────────────────────────────────────────
-def _unique_slug(s: dict, history: History) -> None:
-    taken, base, k = history.slugs(), s["slug"], 2
+def _unique_slug(s: dict, history: History, extra: set | None = None) -> None:
+    taken, base, k = history.slugs() | (extra or set()), s["slug"], 2
     while s["slug"] in taken:
         s["slug"] = f"{base[:44]}-{k}"
         k += 1
@@ -122,17 +127,18 @@ def _write_story(cfg, history, date, catalog, topic_text, workdir, log, persist=
     vcfg, max_s = cfg["voice"], float((cfg.get("video") or {}).get("max_seconds", 60))
     backlog = None if topic_text else topics.load(BACKLOG)
     before = None if backlog is None else [dict(e) for e in backlog]
+    weights = None if topic_text else analytics.category_weights(history, cfg, log)
     refilled, tried = False, 0
     for tried in range(1, int(gus.get("max_topics", 3)) + 1):
         if topic_text:
             topic = _manual_topic(topic_text)
         else:
-            topic = topics.next_topic(backlog, history.titles(), history.stories(), log=log)
+            topic = topics.next_topic(backlog, history.titles(), history.stories(), log=log, weights=weights)
             if topic is None and not refilled:
                 log("The topic backlog has no usable queued topic; asking Gemini for more.")
                 refill(cfg, history, backlog, log, persist, before, workdir)
                 refilled = True
-                topic = topics.next_topic(backlog, history.titles(), history.stories(), log=log)
+                topic = topics.next_topic(backlog, history.titles(), history.stories(), log=log, weights=weights)
             if topic is None:
                 raise RuntimeError("the topic backlog has no usable queued topic")
         log(f"Topic {tried}: {topic.title_idea} ({topic.category or 'any category'}, {topic.format})")
@@ -156,16 +162,52 @@ def _write_story(cfg, history, date, catalog, topic_text, workdir, log, persist=
     raise RuntimeError(f"{tried} topics failed in a row; nothing to publish")
 
 
+def _drop_stocked(path, topic, backlog, before, workdir, date, reason, persist) -> None:
+    """A stocked story that can't be used (too long, render error): out of the stock, its topic marked failed."""
+    log(f"Stocked story {Path(path).name} dropped: {reason}")
+    if not persist:
+        return
+    stock.note_done(workdir, path, reason)
+    if backlog is not None and topic is not None:
+        try:
+            topics.mark(backlog, topic.id, "failed", reason[:300], date)
+            save_backlog(backlog, before, workdir)
+        except KeyError:
+            pass
+
+
 def make_short(cfg: dict, history: History, session: str, date: str, story_path: str | None = None,
-               topic_text: str | None = None, log=log, persist: bool = True, reuse: bool = False) -> dict | None:
+               topic_text: str | None = None, log=log, persist: bool = True, reuse: bool = False,
+               use_stock: bool = False) -> dict | None:
     """Make one Short in output/<stamp>-<session>/: short.mp4 (YouTube mix), short_fb.mp4 (Facebook mix),
-    thumbnail.jpg, story.json, timeline.json, metadata.json. Raises on failure (nothing is published)."""
+    thumbnail.jpg, story.json, timeline.json, metadata.json. Raises on failure (nothing is published).
+    `use_stock`: take the oldest suitable story from stories/stock/ first (no --story / --topic)."""
     workdir = OUTPUT / f"{now_utc().strftime('%Y%m%d-%H%M%S')}-{session}"
     workdir.mkdir(parents=True, exist_ok=True)
     catalog = story_mod.load_catalog()
     video_cfg = cfg.get("video") or {}
-    topic = backlog = before = None
-    if story_path:
+    max_s = float(video_cfg.get("max_seconds", 60))
+    topic = backlog = before = s = stock_path = None
+    if use_stock and not story_path and not topic_text:
+        picked = stock.pick(STOCK, history, catalog, log=log,
+                            drop=(lambda p, why: stock.note_done(workdir, p, why)) if persist else None)
+        if picked:
+            stock_path, raw = picked
+            s, topic = stock.plain(raw), stock.topic_of(raw)
+            backlog = topics.load(BACKLOG) if topic else None
+            before = None if backlog is None else [dict(e) for e in backlog]
+            log(f"Story from the stock: {stock_path.name} ({s['title']}; {len(stock.items(STOCK)) - 1} left)")
+            try:
+                tl = timeline.build(s, cfg["voice"], workdir, max_s, log=log)
+            except timeline.TooLong as e:
+                _drop_stocked(stock_path, topic, backlog, before, workdir, date,
+                              f"too long: narration {e.seconds:.1f}s", persist)
+                topic = backlog = before = s = stock_path = None
+        else:
+            log("The story stock is empty; writing one now.")
+    if s is not None:
+        pass
+    elif story_path:
         s = json.loads(Path(story_path).read_text(encoding="utf-8"))
         problems = story_mod.validate(s, catalog)
         if problems:
@@ -173,7 +215,7 @@ def make_short(cfg: dict, history: History, session: str, date: str, story_path:
         log(f"Story from {story_path}: {s['title']}")
         if not reuse:  # a re-run for a missed platform keeps the published story's slug
             _unique_slug(s, history)
-        tl = timeline.build(s, cfg["voice"], workdir, float(video_cfg.get("max_seconds", 60)), log=log)
+        tl = timeline.build(s, cfg["voice"], workdir, max_s, log=log)
     else:
         s, tl, topic, backlog, before = _write_story(cfg, history, date, catalog, topic_text, workdir, log, persist)
 
@@ -185,8 +227,13 @@ def make_short(cfg: dict, history: History, session: str, date: str, story_path:
     db = float(video_cfg.get("music_db", -20))
     mix_yt = soundtrack.mix(workdir / "voice.wav", tl, s, yt, workdir / "mix_yt.wav", db)
     mix_fb = mix_yt if fb is yt else soundtrack.mix(workdir / "voice.wav", tl, s, fb, workdir / "mix_fb.wav", db)
-    video = studio.render(s, tl, workdir, log=log, scale=float(video_cfg.get("render_scale") or 1.0),
-                          timeout_minutes=float(video_cfg.get("render_timeout_minutes") or 45))
+    try:
+        video = studio.render(s, tl, workdir, log=log, scale=float(video_cfg.get("render_scale") or 1.0),
+                              timeout_minutes=float(video_cfg.get("render_timeout_minutes") or 45))
+    except Exception as e:
+        if stock_path:  # never retried: the next run would pick the same broken story
+            _drop_stocked(stock_path, topic, backlog, before, workdir, date, f"render failed: {str(e)[:200]}", persist)
+        raise
     short = studio.mux(video, mix_yt, workdir / "short.mp4")
     short_fb = workdir / "short_fb.mp4"
     if mix_fb is mix_yt:
@@ -202,11 +249,12 @@ def make_short(cfg: dict, history: History, session: str, date: str, story_path:
              "session": session, "kind": "short", "slug": s["slug"], "title": meta["title"],
              "category": s.get("category"), "format": s.get("format"), "topic_id": topic.id if topic else None,
              "voice": tl.get("voice"), "music_yt": yt["file"] if yt else None, "music_fb": fb["file"] if fb else None,
-             "seconds": round(float(tl["duration"]), 1)}
+             "seconds": round(float(tl["duration"]), 1),
+             "source": "stock" if stock_path else ("story" if story_path else "writer")}
     log(f"Made {s['slug']}: {tl['duration']:.1f}s → {short}")
     return {"video": short, "video_fb": short_fb, "thumbnail": thumb, "meta": meta, "fb_caption": caption,
             "entry": entry, "story": s, "topic": topic, "backlog": backlog, "backlog_before": before,
-            "workdir": workdir}
+            "workdir": workdir, "stock_path": stock_path}
 
 
 def publish(made: dict, pending: list[str], cfg: dict) -> tuple[dict, list[str]]:
@@ -219,6 +267,11 @@ def publish(made: dict, pending: list[str], cfg: dict) -> tuple[dict, list[str]]
             entry["video_id"] = youtube.upload(made["video"], made["meta"], cfg, log=log)
             if cfg["upload"].get("set_thumbnail", True):
                 youtube.set_thumbnail(entry["video_id"], made["thumbnail"], log=log)
+            comment = str((made.get("story") or {}).get("comment") or "").strip()
+            if cfg["upload"].get("first_comment", True) and comment:
+                cid = youtube.post_comment(entry["video_id"], comment, log=log)
+                if cid:
+                    entry["comment_id"] = cid
         except Exception as e:
             log(f"YouTube upload failed: {e}")
             failed.append("youtube")
@@ -238,6 +291,8 @@ def _after_publish(made: dict, cfg: dict, history: History, date: str) -> None:
     commits these from output/<stamp>/ (story.json, backlog_changes.json) after resetting to origin/main."""
     PUBLISHED.mkdir(parents=True, exist_ok=True)
     (PUBLISHED / f"{made['story']['slug']}.json").write_text(json.dumps(made["story"], indent=2, ensure_ascii=False))
+    if made.get("stock_path"):
+        stock.note_done(made["workdir"], made["stock_path"], "published")
     backlog, topic = made.get("backlog"), made.get("topic")
     if backlog is None or topic is None:
         return
@@ -248,6 +303,65 @@ def _after_publish(made: dict, cfg: dict, history: History, date: str) -> None:
     before, workdir = made.get("backlog_before"), made.get("workdir")
     save_backlog(backlog, before, workdir)
     refill(cfg, history, backlog, before=before, workdir=workdir)
+
+
+# ─── the stock (stories written ahead) ─────────────────────────────────────
+def stock_run(cfg: dict, history: History, log=log) -> int:
+    """Write stories until gus.stock_target are stocked: research + story + checks only (no voice, no render).
+    Each lands in output/<stamp>-stock/stock/ and its topic is marked "stocked"; the stock workflow's Save step
+    copies them into stories/stock/. Returns 1 only when stories were needed and none could be written."""
+    gus = cfg.get("gus") or {}
+    target, max_failed = int(gus.get("stock_target", 4)), int(gus.get("max_topics", 3))
+    have = stock.items(STOCK)
+    need = target - len(have)
+    log(f"Stock: {len(have)} stocked ({', '.join(p.stem for p, _ in have) or 'none'}), target {target}")
+    if need <= 0:
+        log("The stock is full; nothing to write.")
+        return 0
+    now = now_utc()
+    date, workdir = now.strftime("%Y-%m-%d"), OUTPUT / f"{now.strftime('%Y%m%d-%H%M%S')}-stock"
+    catalog = story_mod.load_catalog()
+    backlog = topics.load(BACKLOG)
+    before = [dict(e) for e in backlog]
+    recent = history.stories() + [{"category": s.get("category"), "format": s.get("format")} for _, s in have]
+    titles = history.titles() + [s.get("title", "") for _, s in have]
+    taken = {s.get("slug") for _, s in have}
+    written = failed = 0
+    refilled = False
+    weights = analytics.category_weights(history, cfg, log)
+    while written < need and failed < max_failed:
+        topic = topics.next_topic(backlog, titles, recent, log=log, weights=weights)
+        if topic is None and not refilled:
+            refill(cfg, history, backlog, log, True, before, workdir)
+            refilled = True
+            topic = topics.next_topic(backlog, titles, recent, log=log, weights=weights)
+        if topic is None:
+            log("Stock: no usable queued topic left")
+            break
+        log(f"Stock topic: {topic.title_idea} ({topic.category or 'any category'}, {topic.format})")
+        try:
+            s = writer.write(topic, cfg, catalog, log=log)
+        except writer.WriteFailed as e:
+            log(f"Topic {topic.id} failed: {e}")
+            topics.mark(backlog, topic.id, "failed", str(e)[:300], date)
+            failed += 1
+            continue
+        except RuntimeError as e:  # Gemini unreachable: stop without burning topics
+            log(f"Stock: Gemini unavailable, stopping ({str(e)[:200]})")
+            break
+        _unique_slug(s, history, taken)
+        path = stock.put(s, topic, workdir, now_utc().isoformat(timespec="seconds"))
+        topics.mark(backlog, topic.id, "stocked", None, date)
+        taken.add(s["slug"])
+        titles.append(s.get("title", ""))
+        recent.append({"category": s.get("category"), "format": s.get("format")})
+        written += 1
+        log(f"Stocked {path.name}: {s['title']} ({story_mod.words(s)} words)")
+    if topics.changes(before, backlog)["marks"] or topics.changes(before, backlog)["added"]:
+        save_backlog(backlog, before, workdir)
+    refill(cfg, history, backlog, log, True, before, workdir)
+    log(f"Stock: wrote {written}, {len(have) + written} stocked")
+    return 0 if written else 1
 
 
 # ─── the edition ───────────────────────────────────────────────────────────
@@ -262,9 +376,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-upload", action="store_true", help="make it only, publish nowhere")
     p.add_argument("--story", default="", metavar="PATH", help="render this story JSON (skips the writer)")
     p.add_argument("--topic", default="", metavar="TEXT", help="write about this topic instead of the backlog's next")
+    p.add_argument("--stock", action="store_true",
+                   help="write stories ahead into stories/stock/ (up to gus.stock_target); no render, no upload")
     args = p.parse_args(argv)
 
     cfg = load_config()
+    if args.stock:
+        if args.scheduled and not (cfg.get("gus") or {}).get("enabled", False):
+            log(GATE_OFF)
+            return 0
+        return stock_run(cfg, History(HISTORY))
     now = now_utc()
     today = now.strftime("%Y-%m-%d")
     session_key = (args.session or "").strip().lower()
@@ -336,7 +457,8 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         made = make_short(cfg, history, session_key, today, story_path=story_path, topic_text=args.topic or None,
-                          persist=bool(pending), reuse=reuse)
+                          persist=bool(pending), reuse=reuse,
+                          use_stock=bool(pending) and (cfg.get("gus") or {}).get("use_stock", True))
     except Exception as e:
         log(f"Short failed: {e}")
         return 1

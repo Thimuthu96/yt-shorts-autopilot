@@ -3,6 +3,8 @@
     build(story, track_yt, cfg) -> {"title", "description", "tags", "category_id": upload.category_id (default "22")}
         description: hook line → summary → "Sources:" site names (no URLs) → music attribution (if any) → disclosure line
         (exactly once) → 3-5 hashtags + #Shorts last
+    build_long(story, timeline, track_yt, cfg) -> same keys; description: hook line → summary → "Chapters:" (0:00 …,
+        one per story chapter, the YouTube chapter list) → Sources → music → disclosure → 3-5 hashtags (no #Shorts)
     reel_caption(story, track_fb, cfg) -> str
         the same without links (sources named by site), without #Shorts, < 2,200 chars
     hook_line(story) -> str           the narration's first sentence
@@ -100,3 +102,35 @@ def reel_caption(story: dict, track_fb: dict | None, cfg: dict) -> str:
     tail = line + "\n\n" + " ".join(hashtags(story, False))
     body = "\n\n".join(p for p in parts if p)
     return (body[:2190 - len(tail) - 2].rstrip() + "\n\n" + tail).strip()
+
+
+def stamp(seconds: float) -> str:
+    s = int(seconds)
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+
+
+def chapter_lines(story: dict, timeline: dict) -> list[str]:
+    """"0:00 Title" per chapter, at its first shot's start (YouTube needs the first at 0:00)."""
+    beats = timeline.get("beats") or []
+    out = []
+    for i, c in enumerate(story.get("chapters") or []):
+        b = c.get("beat", 0)
+        t = 0.0 if i == 0 else float(beats[b]["start"]) if 0 <= b < len(beats) else None
+        if t is not None:
+            out.append(f"{stamp(t)} {_safe(c.get('title', ''))}")
+    return out if len(out) >= 3 else []
+
+
+def build_long(story: dict, timeline: dict, track_yt: dict | None, cfg: dict) -> dict:
+    line = rules.disclosure(cfg)
+    summary = rules.without_disclosure(_safe(story.get("summary", "")), line)
+    chapters = chapter_lines(story, timeline)
+    parts = [hook_line(story), summary, ("Chapters:\n" + "\n".join(chapters)) if chapters else "",
+             "Sources:\n" + "\n".join(f"• {s['url']}" for s in story.get("sources", []) if s.get("url"))]
+    attr = soundtrack.attribution_line(track_yt)
+    if attr:
+        parts.append(attr)
+    tail = line + "\n\n" + " ".join(hashtags(story, False)[:4])
+    body = "\n\n".join(p for p in parts if p)
+    return {"title": title(story), "description": body[:4900 - len(tail) - 2].rstrip() + "\n\n" + tail,
+            "tags": tags(story), "category_id": str(cfg.get("upload", {}).get("category_id", "22")), "kind": "long"}

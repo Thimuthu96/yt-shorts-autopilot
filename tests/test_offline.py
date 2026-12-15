@@ -149,6 +149,8 @@ def run_offline() -> Path:
         P(llm, "generate_text", fake_text)
         P(llm, "generate_json", fake_json)
         P(writer, "check_url", lambda url: url)
+        P(writer, "wiki_refs", lambda t, c, log=print, **k: [])
+        P(writer, "_grounding_down", False)
         P(voice, "synthesize", fake_tts)
         if not chromium_ok():
             P(studio, "render", plain_render)

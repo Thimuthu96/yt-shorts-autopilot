@@ -8,7 +8,7 @@ on:
   # If you change a cron line, change the same string in EDITION below and in concurrency.group
   # (tests/test_workflow.py checks the three places agree with config.yaml).
   schedule:
-    - cron: "42 16 * * *"   # Short A (due 16:25 UTC, publishes ~17:00 UTC → 22:30 Sri Lanka)
+    - cron: "42 19 * * *"   # Short A (due 19:25 UTC, publishes ~20:00 UTC → 01:30 Sri Lanka)
     - cron: "42 22 * * *"   # Short B (due 22:25 UTC, publishes ~23:00 UTC → 04:30 Sri Lanka)
   workflow_dispatch:          # the "Run workflow" button (manual runs make and publish unless no_upload)
     inputs:
@@ -54,7 +54,7 @@ jobs:
     # Timed runs of the same edition (timer + backup) queue one after the other, so the second sees the first's
     # upload and stops. Manual runs get their own group: they never wait for or cancel anything.
     concurrency:
-      group: "${{ (github.event_name == 'schedule' || github.event.inputs.scheduled == 'true') && format('timed-{0}', github.event_name == 'schedule' && (github.event.schedule == '42 16 * * *' && 'short_a' || github.event.schedule == '42 22 * * *' && 'short_b' || '') || inputs.session) || format('manual-{0}', github.run_id) }}"
+      group: "${{ (github.event_name == 'schedule' || github.event.inputs.scheduled == 'true') && format('timed-{0}', github.event_name == 'schedule' && (github.event.schedule == '42 19 * * *' && 'short_a' || github.event.schedule == '42 22 * * *' && 'short_b' || '') || inputs.session) || format('manual-{0}', github.run_id) }}"
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -72,7 +72,7 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           # which edition: from the backup cron that fired, or from the timer's / manual run's choice
-          EDITION: "${{ github.event_name == 'schedule' && (github.event.schedule == '42 16 * * *' && 'short_a' || github.event.schedule == '42 22 * * *' && 'short_b' || '') || inputs.session || '' }}"
+          EDITION: "${{ github.event_name == 'schedule' && (github.event.schedule == '42 19 * * *' && 'short_a' || github.event.schedule == '42 22 * * *' && 'short_b' || '') || inputs.session || '' }}"
           SCHEDULED: ${{ (github.event_name == 'schedule' || github.event.inputs.scheduled == 'true') && 'true' || '' }}
           AS_EDITION: ${{ inputs.as_edition && 'true' || '' }}
           NO_UPLOAD: ${{ inputs.no_upload && 'true' || '' }}
@@ -94,7 +94,8 @@ jobs:
           shopt -s nullglob
           entries=(output/*/history_entry.json)      # a run that published anywhere
           changes=(output/*/backlog_changes.json)    # topics marked used / failed, refill (publishing runs only)
-          if [ ${#entries[@]} -eq 0 ] && [ ${#changes[@]} -eq 0 ]; then echo "Nothing published, nothing to log"; exit 0; fi
+          done_stock=(output/*/stock_done.json)      # stocked stories published or dropped (stories/stock/)
+          if [ ${#entries[@]} -eq 0 ] && [ ${#changes[@]} -eq 0 ] && [ ${#done_stock[@]} -eq 0 ]; then echo "Nothing published, nothing to log"; exit 0; fi
           git config user.name "gus-explains-autopilot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Other runs may have pushed meanwhile: start from the latest main and re-apply this run's changes.
@@ -108,8 +109,12 @@ jobs:
             if [ ${#changes[@]} -gt 0 ]; then
               python -m autopilot.topics apply "${changes[@]}"
             fi
+            if [ ${#done_stock[@]} -gt 0 ]; then
+              python -m autopilot.stock done "${done_stock[@]}"
+            fi
             git add data/history.json topics/backlog.yaml
             if [ -d stories/published ]; then git add stories/published/; fi
+            if [ -d stories/stock ]; then git add -A stories/stock/; fi
             if git diff --cached --quiet; then echo "History already up to date"; exit 0; fi
             git commit -qm "Log published edition"
             if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "History saved"; exit 0; fi
@@ -133,5 +138,6 @@ jobs:
             output/*/timeline.json
             output/*/history_entry.json
             output/*/backlog_changes.json
+            output/*/stock_done.json
           retention-days: 7
           if-no-files-found: ignore

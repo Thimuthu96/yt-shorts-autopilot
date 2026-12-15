@@ -1,0 +1,56 @@
+# Gus Explains long-form topic queue (autopilot/longform.py). Each weekly long video takes the next queued topic;
+# status: queued | used | failed. Refilled by Gemini when fewer than longform.min_backlog are queued.
+- id: odd-jobs-history-forgot
+  title_idea: Odd Jobs History Forgot
+  category: laws_jobs_customs
+  format: long
+  angle: Real jobs that vanished, each stranger than the last - knocker-uppers who woke workers with poles, human
+    computers who did math by hand, bowling pinsetters, ice cutters, lamplighters - and what replaced each one.
+  status: queued
+  used_on: null
+  reason: null
+- id: how-sailors-survived-months-at-sea
+  title_idea: How Sailors Survived Months at Sea
+  category: history
+  format: long
+  angle: Life on a sailing ship layer by layer - rock-hard ship's biscuit, water that went bad, rationed grog, scurvy
+    and James Lind's 1747 citrus trial, ship's cats against rats, and finding the way without GPS.
+  status: queued
+  used_on: null
+  reason: null
+- id: inventions-found-by-accident
+  title_idea: Inventions Found by Accident
+  category: science
+  format: long
+  angle: Discoveries nobody was looking for - X-rays (1895), penicillin on a forgotten dish (1928), the microwave oven
+    from a melted snack bar, vulcanised rubber, and the weak glue behind sticky notes - and why noticing mattered.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-castles-were-built-that-way
+  title_idea: Why Castles Were Built That Way
+  category: engineering
+  format: long
+  angle: A castle as a machine for defence, one feature at a time - moats, gatehouses and murder holes, arrow slits,
+    curtain walls and towers, concentric rings of walls - and the siege tricks each was built to stop.
+  status: queued
+  used_on: null
+  reason: null
+- id: how-lighthouses-kept-ships-alive
+  title_idea: How Lighthouses Kept Ships Alive
+  category: engineering
+  format: long
+  angle: From bonfires on towers to the Fresnel lens (1822) that threw light for miles, each light's own flash code,
+    foghorns for days the light couldn't help, and the keepers who lived on the rocks to keep the lamps burning.
+  status: queued
+  used_on: null
+  reason: null
+- id: strange-laws-that-once-made-sense
+  title_idea: Strange Laws That Once Made Sense
+  category: laws_jobs_customs
+  format: long
+  angle: Laws that sound absurd now but had real reasons then - like Britain's 1865 Red Flag Act, which made early
+    motor vehicles slow to a walk behind a person carrying a red flag - and the problems each one tried to solve.
+  status: queued
+  used_on: null
+  reason: null

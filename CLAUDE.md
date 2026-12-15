@@ -6,7 +6,7 @@ Context for Claude Code. Read this before changing anything. Design: `docs/super
 ## What this is
 
 **Gus Explains**: a fully automatic, faceless odd-fact cartoon channel. Two Shorts a day (YouTube Short + Facebook
-Reel), each 45–60 s, rendered from a code-built Three.js cartoon world (white round-head characters, toon-shaded
+Reel), each ~32–40 s (90–115 words; was 45–60 s until Dec 2026), rendered from a code-built Three.js cartoon world (white round-head characters, toon-shaded
 sets, a moving camera, actions on words) narrated by edge-tts. Same YouTube channel and Facebook Page as the retired
 crypto channel (CryptoFX Daily); its history is archived in `data/archive/crypto-history.json`.
 Runs free on **GitHub Actions** (repo `Thimuthu96/yt-shorts-autopilot`, branch `main`; made public for unlimited
@@ -20,8 +20,11 @@ Owner goals: hands-off, near-zero cost, eventually monetized (YouTube Partner Pr
 ```
 topics/backlog.yaml → topics.next_topic()   first queued topic whose category differs from the last video's, no two
                                             `levels` in a row, title not a near-copy (Jaccard ≥ 0.6) of a past title
-→ writer.write()        Gemini (free tier): research with Google Search grounding (429 / error → ungrounded, logged
-                        "grounding unavailable"); VERDICT MYTH → WriteFailed; sources = grounding + cited URLs that pass
+   (a publishing run without --story / --topic first takes the oldest suitable story from stories/stock/, written
+    ahead by `python main.py --stock` (stock.yml): then only voice → render → upload; an empty stock → the writer)
+→ writer.write()        Gemini (free tier): research with Wikipedia reference texts (titles named by Gemini, else a
+                        keyword search) + Google Search grounding (429 / error → ungrounded, logged "grounding
+                        unavailable", skipped for the rest of the run); VERDICT MYTH → WriteFailed; sources = grounding + cited URLs that pass
                         check_url, < 2 → "not enough sources" → story JSON v2 draft → story.validate against
                         studio/catalog.json (≤ 2 redrafts with the problems) → hook check (rules + Gemini score,
                         1 redraft) → fact_check (1 redraft). WriteFailed → topic marked failed, next topic
@@ -37,11 +40,29 @@ topics/backlog.yaml → topics.next_topic()   first queued topic whose category 
                         → short.mp4 (YouTube mix) + short_fb.mp4 (Facebook mix); thumbnail.jpg = frame 0
 → metadata.build()      title, description (hook line → summary → Sources by site name, no URLs → music attribution → disclosure once →
                         3-5 hashtags, #Shorts last), tags, category 27; reel_caption: no links, no #Shorts
-→ main.publish()        youtube.upload + set_thumbnail (refusal ignored) · facebook.publish_reel; one platform's failure
+→ main.publish()        youtube.upload + set_thumbnail (refusal ignored) + post_comment (the story's "comment"
+                        question, upload.first_comment; refusal logged) · facebook.publish_reel; one platform's failure
                         never blocks the other (the run exits 1 if any failed)
 → output/<stamp>-<session>/  history_entry.json, backlog_changes.json, story.json → the workflow's Save step merges
                         them into data/history.json, topics/backlog.yaml and stories/published/<slug>.json
 ```
+
+Story stock: `.github/workflows/stock.yml` (09:20 and 13:20 UTC, after Gemini's 08:00 UTC quota reset; Python only)
+runs `python main.py --stock`: research + story + checks until `gus.stock_target` (4) stories wait in
+`stories/stock/<slug>.json` (`_stock` = their topic; topic status `stocked`). A stocked story that is invalid against
+the catalog, already published, too long or fails to render is dropped (`stock_done.json`, topic failed); the Save
+step removes published / dropped ones (`python -m autopilot.stock done`). `gus.use_stock: false` turns it off.
+
+Long-form series (`autopilot/longform.py`, `.github/workflows/longform.yml`, design
+`docs/superpowers/specs/2026-12-15-long-form-series.md`): one 16:9 video of ~7-10 min a week (Saturday 15:00 UTC),
+story format `long` written chapter by chapter by `autopilot/longwriter.py` (outline → one Gemini call per chapter,
+each validated alone → fact-check per chapter → assembled, validated, hook rules). Jobs: prepare (write, voice, mix,
+`plan.json`) → render matrix (`render.js --landscape --from A --to B --name chunk_NN.mp4`, ≤ 2,400 frames each; chunk
+0 also renders the thumbnail frame with `--no-captions`) → finish (concat, mux, thumbnail with `thumbnail_text`,
+description with YouTube chapters, upload + `thumbnails.set` + first comment, Save via `longform save`). Topics:
+`topics/long_backlog.yaml`. History entries `kind: "long"`, `session: "long"`; `History.stories()` leaves them out
+(Shorts rotation / stock / analytics), `History.long_stories()` lists them; stories kept in `stories/long/`. Gate
+`longform.enabled: false` until the owner approves a test video; manual runs default to `no_upload`.
 
 Backlog refill: after a publish, fewer than `gus.min_backlog` (10) queued topics → `writer.propose_topics` adds
 `gus.refill_count` (15). A `--no-upload` run never writes the backlog (failed topics are marked in memory only).
@@ -50,7 +71,7 @@ Backlog refill: after a publish, fewer than `gus.min_backlog` (10) queued topics
 
 | key | due (`start_utc`) | publishes | Sri Lanka | New York (EST / EDT) | outside timer | backup cron | platforms |
 |---|---|---|---|---|---|---|---|
-| `short_a` | 16:25 | ~17:00 | ~22:30 | ~12 pm / 1 pm | cron-job.org "Gus Explains · short_a" | `42 16 * * *` | YT Short + FB Reel |
+| `short_a` | 19:25 | ~20:00 | ~01:30 | ~3 pm / 4 pm | cron-job.org "Gus Explains · short_a" | `42 19 * * *` | YT Short + FB Reel |
 | `short_b` | 22:25 | ~23:00 | ~04:30 | ~6 pm / 7 pm | cron-job.org "Gus Explains · short_b" | `42 22 * * *` | YT Short + FB Reel |
 
 - The run starts ~35 min early: research + render take ~20–30 min (estimate; the repo is public, so the standard
@@ -72,15 +93,17 @@ Backlog refill: after a publish, fewer than `gus.min_backlog` (10) queued topics
 - **Manual runs** (Actions → Gus Explains autopilot → Run workflow): `session`, `platforms` (all / youtube / facebook),
   `as_edition` (fills today's slot), `story` (render a story file, no writer), `topic` (write about this topic; the
   backlog is untouched), `no_upload`. Own concurrency group `manual-<run id>`; logged `trigger: manual, counts: false`
-  unless `as_edition`. Run names: "Timer · short_a", "Backup schedule · 42 16 * * *", "Manual · short_b".
+  unless `as_edition`. Run names: "Timer · short_a", "Backup schedule · 42 19 * * *", "Manual · short_b".
   No topic lock: a manual run from the backlog (no `topic` / `story`) started while a timed run is working reads the
   same backlog and can pick the same queued topic (a topic is only marked `used` by the Save step after publishing),
-  so both publish it. Accepted (owner-started, rare): don't start a backlog manual run 16:25–17:10 or 22:25–23:10
+  so both publish it. Accepted (owner-started, rare): don't start a backlog manual run 19:25–20:10 or 22:25–23:10
   UTC, or give it a `topic`. `topics apply` stays idempotent (the second `used` mark changes nothing).
 - **History saving** is safe with parallel runs: the Save step (always) resets to `origin/main`, runs
   `python -m autopilot.history add`, `python -m autopilot.history stories`, `python -m autopilot.topics apply`, commits
   `data/history.json topics/backlog.yaml stories/published/` and retries the push 5×. Run artifacts are kept 7 days.
-- Quotas: YouTube 2 uploads/day ≈ 3,200 of 10,000 units; Facebook 2 of 30 API Reels / Page / 24 h.
+- OAuth: YT_REFRESH_TOKEN was re-made 2026-12-15 with `get_token.py --manage-scopes` (upload, youtube,
+  youtube.force-ssl for comments, yt-analytics.readonly). stock.yml gets the YT secrets only to read analytics.
+- Quotas: YouTube 2 uploads/day ≈ 3,200 of 10,000 units (+ 50 per first comment); Facebook 2 of 30 API Reels / Page / 24 h.
 
 ## Story format v2 (`stories/*.json`; validated by `autopilot/story.py` against `studio/catalog.json`)
 
@@ -92,7 +115,10 @@ shot = {text (2-8 words; the hook shot ≤ 10), say?, set: {type, mood}, keep, r
         sfx[], events: [{at_word, do, who?, …, delay?}], cam: {frame + subject [+ look_at] | target/dist/height/angle,
         fov, roll, move, follow, cut}, transition: null|whipL|whipR|whipU|iris|cut, level? (levels: 4-7 levels)}
 ```
-15–40 shots, 130–170 words, at most 2 cuts, every id and name known to the catalog. `at_word` = index into the
+Format `long` (16:9 series): 1,000–1,800 words, 100–380 shots, ≤ 14 cuts, `chapters: [{title ≤ 40, beat}]` (4–8, first
+at beat 0, ≥ 10 shots each), optional `thumbnail_text`; limits per format in `story.limits()`.
+Shorts: 15–40 shots, 90–170 words (the writer aims for 90–115 and redrafts over 125: `writer.TARGET_WORDS`), the last line
+leads back into shot 0 (loop), at most 2 cuts, every id and name known to the catalog. `at_word` = index into the
 shot's `text.split()`; the event fires at that word's start in timeline.json (+ `delay`). Event types: expr, pose,
 motion, fx, sign, sfx_mark, shake, fire, launch, impact, fly_off, act (hold, drink, toast, throw, duck, cower, grab,
 run_to, point_at, look_at, jump, fall). Framing presets: close, medium, two_shot / ots (need `look_at`), low_hero,
@@ -105,9 +131,15 @@ After changing an engine registry run `node studio/catalog.js` and commit `studi
 main.py                   orchestration + CLI: --session short_a|short_b, --platforms, --scheduled, --as-edition, --force,
                           --no-upload, --story PATH, --topic TEXT; make_short, publish, refill, save_backlog
 config.yaml               channel, gus (gate, backlog sizes), llm, sessions, voice, video, facebook, upload
-autopilot/topics.py       backlog queue, rotation, mark, add (refill), changes / apply (+ workflow CLI)
+autopilot/topics.py       backlog queue (queued | stocked | used | failed), rotation, mark, add (refill), changes / apply
+autopilot/analytics.py    category weights from each Short's views (YouTube Analytics, yt-analytics.readonly); None
+                          on any failure → backlog order. topics.next_topic gives the most under-served category first
+autopilot/longform.py     long-form pipeline CLI: prepare | range | thumbtime | finish | save; gate, weekly spacing, chunks
+autopilot/longwriter.py   long-form writer: outline → chapters (each validated + fact-checked) → story format "long"
+autopilot/stock.py        stories written ahead: items, pick (valid, not published, rotation), put, add / done CLI
 autopilot/writer.py       Gemini research → story → validate → hook check → fact-check; check_url; propose_topics
-autopilot/llm.py          Gemini REST client: generate_json, generate_text (grounding), model fallback
+autopilot/llm.py          Gemini REST client: generate_json, generate_text (grounding), model fallback; 429 by quotaId
+                          (per-minute → wait retryDelay; daily / none → next model, skipped later); 503 → 10 / 30 s
 autopilot/story.py        story validator (v1 beats + v2 shots), load_catalog, gus_narration_problems
 autopilot/timeline.py     narration per shot → voice.wav + timeline.json; TooLong
 autopilot/voice.py        edge-tts with word timings, retries, Piper fallback
@@ -119,7 +151,9 @@ autopilot/youtube.py      upload, set_thumbnail, delete_video; SCOPES (upload) /
 autopilot/facebook.py     Graph API v26.0: publish_reel, delete_video, classified errors / retries
 autopilot/history.py      data/history.json: guards, titles / slugs / stories, add + stories CLI
 autopilot/media.py        ffmpeg / ffprobe helpers
-studio/render.js          story + timeline → frames → video.mp4 (--stills t1,t2, --scale); exports its static server
+studio/render.js          story + timeline → frames → video.mp4 (--stills t1,t2, --scale; --landscape 1920x1080 with
+                          subtitles; --from/--to/--name a chunk, walked to without drawing; --no-captions);
+                          exports its static server
 studio/catalog.js         writes studio/catalog.json from the engine registries
 studio/branding.js        channel art → branding/*.png through studio/engine/branding.html
 studio/engine/            index.html + engine.js (shots, camera handoff, iris, whip blur), world.js (sets, moods, props),
@@ -138,6 +172,9 @@ get_token.py              one-time OAuth login → YT_* secrets (--manage-scopes
 data/history.json         publish log, committed by the workflow (don't hand-edit casually)
 data/archive/crypto-history.json   the crypto channel's history (read by nothing)
 .github/workflows/autopilot.yml    backup crons, workflow_dispatch inputs, Save step
+.github/workflows/stock.yml        the story stock (python main.py --stock), its Save step
+.github/workflows/longform.yml     the weekly long video: prepare → render matrix → finish (+ Save)
+topics/long_backlog.yaml           the long-form topic queue; stories/long/ = published long stories
 .github/actions/setup/action.yml   Node 22 + npm ci + cached Playwright Chromium + Python 3.12 + ffmpeg
 tests/                    pytest: story, timeline, soundtrack, studio, topics, writer, metadata, main, workflow,
                           delete_old; tests/test_offline.py renders a cut-down story with every service mocked
@@ -153,8 +190,9 @@ tests/                    pytest: story, timeline, soundtrack, studio, topics, w
   are in-world signs, never overlays.
 - Captions: one word at a time, centred at 58 % of the height, white `#FFFFFF`, ink outline `#17142B` ≈ 10 px + soft
   shadow, ~70 px Fredoka Bold, no box, no highlight colour.
-- Voice: edge-tts `en-US-AndrewMultilingualNeural` at `+8%`; each shot retried with waits; still failing → the whole
-  video is voiced by Piper `en_US-ryan-high` (estimated word times).
+- Voice: edge-tts `en-US-AndrewMultilingualNeural` at `+8%`; each shot retried with waits (0/4/15/45 s, at most
+  `voice.EDGE_BUDGET` = 10 min for the video); still failing → the whole video is voiced by Piper `en_US-ryan-high`
+  (estimated word times).
 - Thumbnail: custom Shorts thumbnails can't be set via the API for this channel, so frame 0 (the hook shot,
   mid-action) is the thumbnail; `set_thumbnail` is attempted and its refusal ignored; `thumbnail.jpg` is the Reel cover.
 - Disclosure line, exactly once in every description / caption: `Narrated with a synthetic voice.`
@@ -208,6 +246,11 @@ Look at stills / the video after any visual change. A local `--no-upload` run ne
   `gus.enabled` is turned on.
 
 ## Gotchas we hit (carried over)
+
+- Dec 2026: Google Search grounding answered 429 "exceeded your current quota" (no per-minute quotaId) to every
+  run; the old client retried it as a rate limit for ~17 min, then ungrounded research cited made-up URLs →
+  "not enough sources". About half the editions were lost (short_a most). Fixed by the quota classification,
+  Wikipedia reference texts and the story stock. `music/tracks.yaml` was empty: no video had music.
 
 - edge-tts 403 "Invalid response status" (2026-10-12): Microsoft refused GitHub's runners for a while → retries with
   waits + the Piper fallback voice.
