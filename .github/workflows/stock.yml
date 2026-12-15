@@ -1,0 +1,69 @@
+name: Gus Explains stock
+run-name: "${{ github.event_name == 'schedule' && 'Stock · scheduled' || 'Stock · manual' }}"
+
+# Writes stories ahead of time into stories/stock/ (research + story + checks with Gemini; no voice, no render),
+# so the timed editions (autopilot.yml) only voice, render and upload. Runs after Gemini's free quota resets
+# (midnight Pacific = 08:00 UTC; 07:00 UTC in summer). Not time-critical: GitHub's schedule being late is fine, and
+# the second run tops up whatever the first couldn't write.
+on:
+  schedule:
+    - cron: "20 9 * * *"
+    - cron: "20 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write             # commits stories/stock/ and topics/backlog.yaml
+
+concurrency:
+  group: stock
+  cancel-in-progress: false
+
+jobs:
+  write-ahead:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Write stories ahead
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCHEDULED: ${{ github.event_name == 'schedule' && 'true' || '' }}
+        run: |
+          args=(--stock)
+          [ -n "$SCHEDULED" ] && args+=(--scheduled)
+          python main.py "${args[@]}"
+
+      - name: Save the stock
+        if: always()
+        run: |
+          shopt -s nullglob
+          new=(output/*/stock/*.json)
+          changes=(output/*/backlog_changes.json)
+          if [ ${#new[@]} -eq 0 ] && [ ${#changes[@]} -eq 0 ]; then echo "Nothing written, nothing to save"; exit 0; fi
+          git config user.name "gus-explains-autopilot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard "origin/$GITHUB_REF_NAME"
+            if [ ${#new[@]} -gt 0 ]; then python -m autopilot.stock add "${new[@]}"; fi
+            if [ ${#changes[@]} -gt 0 ]; then python -m autopilot.topics apply "${changes[@]}"; fi
+            git add topics/backlog.yaml
+            if [ -d stories/stock ]; then git add -A stories/stock/; fi
+            if git diff --cached --quiet; then echo "Stock already up to date"; exit 0; fi
+            git commit -qm "Stock stories written ahead"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Stock saved"; exit 0; fi
+            echo "Push rejected (attempt $attempt), retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not save the stock"
+          exit 1

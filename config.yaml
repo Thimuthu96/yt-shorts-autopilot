@@ -13,6 +13,8 @@ gus:
   min_backlog: 10             # fewer queued topics in topics/backlog.yaml → Gemini proposes refill_count more after a publish
   refill_count: 15
   max_topics: 3               # topics tried per run (a writer / too-long failure marks the topic failed, next one)
+  stock_target: 4             # stories kept written ahead in stories/stock/ (python main.py --stock, stock.yml)
+  use_stock: true             # publishing runs take the oldest suitable stocked story first (the writer if empty)
 
 # ─── Gemini (free tier; never enable billing on the AI Studio project) ──────────────────────────────────────
 llm:

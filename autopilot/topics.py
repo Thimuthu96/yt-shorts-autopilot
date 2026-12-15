@@ -9,7 +9,7 @@
                                                  published video, isn't a second `levels` in a row, and whose
                                                  title isn't a near-copy (token Jaccard >= 0.6) of a past title;
                                                  none passes rotation → the first non-duplicate (logged)
-    mark(backlog, id, status, reason=None, date=None)   status queued | used | failed
+    mark(backlog, id, status, reason=None, date=None)   status queued | stocked | used | failed
     needs_refill(backlog, minimum=10) -> bool    fewer than `minimum` queued
     add(backlog, proposals, history_titles, log) -> int   append writer.propose_topics results as queued
     similar(a, b) -> float                       token Jaccard of two normalized titles
@@ -30,7 +30,7 @@ import yaml
 CATEGORIES = ("history", "engineering", "science", "psychology", "laws_jobs_customs", "luck_games", "what_if",
               "levels")
 FORMATS = ("explainer", "levels")
-STATUSES = ("queued", "used", "failed")
+STATUSES = ("queued", "stocked", "used", "failed")  # stocked = written ahead, waiting in stories/stock/
 SIMILAR = 0.6
 MARK_FIELDS = ("status", "reason", "used_on")
 BACKLOG = Path(__file__).resolve().parents[1] / "topics" / "backlog.yaml"
@@ -60,7 +60,7 @@ def save(path, backlog: list[dict]) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     head = "# Gus Explains topic queue (autopilot/topics.py). The daily run takes the next queued topic;\n" \
-           "# status: queued | used | failed. Refilled by Gemini when fewer than gus.min_backlog are queued.\n"
+           "# status: queued | stocked | used | failed. Refilled by Gemini when fewer than gus.min_backlog are queued.\n"
     p.write_text(head + yaml.safe_dump(backlog, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
 
 

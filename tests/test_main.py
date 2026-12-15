@@ -31,12 +31,13 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(M, "BACKLOG", tmp_path / "backlog.yaml")
     monkeypatch.setattr(M, "OUTPUT", tmp_path / "output")
     monkeypatch.setattr(M, "PUBLISHED", tmp_path / "published")
+    monkeypatch.setattr(M, "STOCK", tmp_path / "stock")
     monkeypatch.setattr(M, "now_utc", lambda: DUE)
     monkeypatch.setattr(M, "platform_off", lambda plat, cfg: "")
 
     def fake_make(cfg, history, session, date, story_path=None, topic_text=None, log=M.log, persist=True,
-                  reuse=False):
-        state["persist"], state["reuse"] = persist, reuse
+                  reuse=False, use_stock=False):
+        state["persist"], state["reuse"], state["use_stock"] = persist, reuse, use_stock
         state["made"] += 1
         state["story_path"] = story_path
         wd = tmp_path / "output" / f"run{state['made']}"

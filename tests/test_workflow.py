@@ -34,8 +34,23 @@ def _mapping(expr: str) -> dict:
     return dict(re.findall(r"github\.event\.schedule == '([^']+)' && '([a-z_]+)'", expr))
 
 
-def test_only_the_gus_workflow_is_left():
-    assert sorted(p.name for p in WF.parent.iterdir()) == ["autopilot.yml"]
+def test_only_the_gus_workflows_are_left():
+    assert sorted(p.name for p in WF.parent.iterdir()) == ["autopilot.yml", "stock.yml"]
+
+
+def test_stock_workflow_writes_ahead_and_saves():
+    st = yaml.safe_load((WF.parent / "stock.yml").read_text(encoding="utf-8"))
+    crons = [c["cron"] for c in _on(st)["schedule"]]
+    assert all(int(c.split()[1]) >= 8 for c in crons)  # after Gemini's daily reset (08:00 UTC)
+    assert st["concurrency"]["group"] == "stock"
+    steps = st["jobs"]["write-ahead"]["steps"]
+    write = next(s for s in steps if s.get("name") == "Write stories ahead")
+    assert "python main.py" in write["run"] and "--stock" in write["run"] and "${{" not in write["run"]
+    assert set(write["env"]) >= {"GEMINI_API_KEY"} and "YT_REFRESH_TOKEN" not in write["env"]  # no upload rights
+    save = next(s for s in steps if s.get("name") == "Save the stock")
+    for part in ("python -m autopilot.stock add", "python -m autopilot.topics apply", "stories/stock/",
+                 'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
+        assert part in save["run"], part
 
 
 def test_backup_crons_match_edition_and_concurrency(wf, sessions):
@@ -72,7 +87,8 @@ def test_save_step_commits_history_backlog_and_stories(wf):
     assert save["if"] == "always()"
     for part in ("python -m autopilot.history add", "python -m autopilot.history stories",
                  "python -m autopilot.topics apply", "git add data/history.json topics/backlog.yaml",
-                 "stories/published/", 'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
+                 "stories/published/", "python -m autopilot.stock done", "stories/stock/",
+                 'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
         assert part in run, part
 
 

@@ -94,7 +94,8 @@ jobs:
           shopt -s nullglob
           entries=(output/*/history_entry.json)      # a run that published anywhere
           changes=(output/*/backlog_changes.json)    # topics marked used / failed, refill (publishing runs only)
-          if [ ${#entries[@]} -eq 0 ] && [ ${#changes[@]} -eq 0 ]; then echo "Nothing published, nothing to log"; exit 0; fi
+          done_stock=(output/*/stock_done.json)      # stocked stories published or dropped (stories/stock/)
+          if [ ${#entries[@]} -eq 0 ] && [ ${#changes[@]} -eq 0 ] && [ ${#done_stock[@]} -eq 0 ]; then echo "Nothing published, nothing to log"; exit 0; fi
           git config user.name "gus-explains-autopilot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Other runs may have pushed meanwhile: start from the latest main and re-apply this run's changes.
@@ -108,8 +109,12 @@ jobs:
             if [ ${#changes[@]} -gt 0 ]; then
               python -m autopilot.topics apply "${changes[@]}"
             fi
+            if [ ${#done_stock[@]} -gt 0 ]; then
+              python -m autopilot.stock done "${done_stock[@]}"
+            fi
             git add data/history.json topics/backlog.yaml
             if [ -d stories/published ]; then git add stories/published/; fi
+            if [ -d stories/stock ]; then git add -A stories/stock/; fi
             if git diff --cached --quiet; then echo "History already up to date"; exit 0; fi
             git commit -qm "Log published edition"
             if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "History saved"; exit 0; fi
@@ -133,5 +138,6 @@ jobs:
             output/*/timeline.json
             output/*/history_entry.json
             output/*/backlog_changes.json
+            output/*/stock_done.json
           retention-days: 7
           if-no-files-found: ignore
