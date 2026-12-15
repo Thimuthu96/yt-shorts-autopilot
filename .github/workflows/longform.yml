@@ -75,14 +75,18 @@ jobs:
             output/long/plan.json
             output/long/mix.wav
             output/long/long_backlog_changes.json
+            output/long/sheets_done.json
           retention-days: 3
           if-no-files-found: error
 
       - name: Save failed topics and the refill (nothing to render)
         if: always() && steps.prep.outputs.go != 'true' && !inputs.no_upload
         run: |
-          [ -f output/long/long_backlog_changes.json ] || { echo "Nothing to save"; exit 0; }
-          mkdir -p "$RUNNER_TEMP/long" && cp output/long/long_backlog_changes.json "$RUNNER_TEMP/long/"
+          if [ ! -f output/long/long_backlog_changes.json ] && [ ! -f output/long/sheets_done.json ]; then
+            echo "Nothing to save"; exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/long"
+          cp output/long/long_backlog_changes.json output/long/sheets_done.json "$RUNNER_TEMP/long/" 2>/dev/null || true
           git config user.name "gus-explains-autopilot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
@@ -90,6 +94,7 @@ jobs:
             git reset -q --hard "origin/$GITHUB_REF_NAME"
             python -m autopilot.longform save "$RUNNER_TEMP/long"
             git add topics/long_backlog.yaml
+            if [ -d sheets ]; then git add -A sheets/; fi
             if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
             git commit -qm "Long-form topics updated"
             if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Saved"; exit 0; fi
@@ -197,7 +202,7 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/long"
           cp output/long/history_entry.json output/long/story.json output/long/long_backlog_changes.json \
-            "$RUNNER_TEMP/long/" 2>/dev/null || true
+            output/long/sheets_done.json "$RUNNER_TEMP/long/" 2>/dev/null || true
           git config user.name "gus-explains-autopilot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
@@ -206,6 +211,7 @@ jobs:
             python -m autopilot.longform save "$RUNNER_TEMP/long"
             git add data/history.json topics/long_backlog.yaml
             if [ -d stories/long ]; then git add stories/long/; fi
+            if [ -d sheets ]; then git add -A sheets/; fi
             if git diff --cached --quiet; then echo "History already up to date"; exit 0; fi
             git commit -qm "Log published long video"
             if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "History saved"; exit 0; fi

@@ -179,6 +179,11 @@ units, so a run deletes at most `--max` (default 150 ≈ 7,500 units) YouTube it
 it reports nothing left. **Finish the deletion before you set `gus.enabled: true`**, so it never takes the quota the
 day's uploads need.
 
+## Your own scripts (Excel)
+
+Write a Short's or a long video's words yourself in Excel and the autopilot only stages, voices, renders and
+uploads them: a fraction of the Gemini quota, and your angle. Steps, row names and templates: `sheets/README.md`.
+
 ## Long-form series (weekly 16:9 video, off until you approve it)
 
 One 7-10 minute landscape video a week, for watch hours (YouTube Partner Program counts long-form hours, not

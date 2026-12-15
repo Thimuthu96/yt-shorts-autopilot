@@ -76,6 +76,7 @@ def test_stock_workflow_writes_ahead_and_saves():
     assert "FB_PAGE_TOKEN" not in write["env"]
     save = next(s for s in steps if s.get("name") == "Save the stock")
     for part in ("python -m autopilot.stock add", "python -m autopilot.topics apply", "stories/stock/",
+                 "python -m autopilot.sheets done", "git add -A sheets/",
                  'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
         assert part in save["run"], part
 

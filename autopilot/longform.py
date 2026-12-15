@@ -30,7 +30,7 @@ from pathlib import Path
 
 import yaml
 
-from autopilot import analytics, longwriter, metadata, soundtrack, studio, timeline, topics, writer
+from autopilot import analytics, longwriter, metadata, sheets, soundtrack, studio, timeline, topics, writer
 from autopilot import story as story_mod
 from autopilot.history import History
 
@@ -39,6 +39,7 @@ CONFIG = ROOT / "config.yaml"
 HISTORY = ROOT / "data" / "history.json"
 LONG_BACKLOG = ROOT / "topics" / "long_backlog.yaml"
 LONG_STORIES = ROOT / "stories" / "long"
+SHEETS = ROOT / "sheets"  # the owner's scripts (autopilot/sheets.py); format long ones go before the backlog
 LONG_HEAD = ("# Gus Explains long-form topic queue (autopilot/longform.py). Each weekly long video takes the next queued "
              "topic;\n# status: queued | used | failed. Refilled by Gemini when fewer than longform.min_backlog are "
              "queued.\n")
@@ -141,8 +142,21 @@ def prepare(cfg: dict, out: Path, topic_text: str | None = None, story_path: str
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     catalog = story_mod.load_catalog()
-    backlog = before = topic = None
-    if story_path:
+    backlog = before = topic = sheet = None
+    s = None
+    if not story_path and not topic_text:
+        for path in sheets.pending(SHEETS, "long"):
+            try:
+                s = sheets.stage_long(sheets.read(path), cfg, catalog, log=log)
+                sheet = path.name
+                log(f"Long video from the sheet {path.name}: {s['title']}")
+                break
+            except sheets.SheetError as e:
+                log(f"Sheet {path.name} rejected: {e}")
+                sheets.note(out, path, "failed", e.problems)
+    if s is not None:
+        pass
+    elif story_path:
         s = json.loads(Path(story_path).read_text(encoding="utf-8"))
         p = story_mod.validate(s, catalog)
         if p or s.get("format") != "long":
@@ -181,6 +195,9 @@ def prepare(cfg: dict, out: Path, topic_text: str | None = None, story_path: str
     try:
         tl = timeline.build(s, cfg["voice"], out, float(s_cfg["max_seconds"]), log=log)
     except timeline.TooLong as e:
+        if sheet:
+            sheets.note(out, SHEETS / sheet, "failed", [f"the narration is {e.seconds:.0f} s, over longform.max_seconds "
+                                                        f"({s_cfg['max_seconds']} s): cut some lines"])
         if backlog is not None and topic is not None:
             topics.mark(backlog, topic.id, "failed", f"too long: {e.seconds:.0f}s", now.strftime("%Y-%m-%d"))
             _changes(out, before, backlog)
@@ -191,7 +208,8 @@ def prepare(cfg: dict, out: Path, topic_text: str | None = None, story_path: str
     frames = math.ceil(tl["duration"] * tl["fps"])
     plan = {"slug": s["slug"], "title": s["title"], "frames": frames, "seconds": tl["duration"],
             "chunks": chunk_ranges(frames, int(s_cfg["frames_per_chunk"]), int(s_cfg["max_chunks"])),
-            "topic_id": topic.id if topic else None, "music": yt["file"] if yt else None, "voice": tl.get("voice")}
+            "topic_id": topic.id if topic else None, "music": yt["file"] if yt else None, "voice": tl.get("voice"),
+            "sheet": sheet}
     (out / "story.json").write_text(json.dumps(s, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
     log(f"Prepared {s['slug']}: {tl['duration']:.0f}s, {frames} frames in {len(plan['chunks'])} chunks"
@@ -313,6 +331,9 @@ def finish(cfg: dict, d: Path, upload: bool, scheduled: bool = False, log=log) -
         cid = youtube.post_comment(vid, comment, log=log)
         if cid:
             entry["comment_id"] = cid
+    if plan.get("sheet"):
+        entry["source"] = "sheet"
+        sheets.note(d, d / plan["sheet"], "staged")  # the Save step moves it to sheets/done/
     (d / "history_entry.json").write_text(json.dumps(entry, indent=2, ensure_ascii=False), encoding="utf-8")
     if plan.get("topic_id"):
         backlog = topics.load(LONG_BACKLOG)
@@ -329,7 +350,7 @@ def finish(cfg: dict, d: Path, upload: bool, scheduled: bool = False, log=log) -
 
 
 def save(d: Path, history_path: Path = HISTORY, backlog_path: Path = LONG_BACKLOG, stories: Path = LONG_STORIES,
-         log=log) -> bool:
+         log=log, sheet_dir: Path | None = None) -> bool:
     """Merge one run's results into the repo files. True when something changed."""
     d, changed = Path(d), False
     entry = d / "history_entry.json"
@@ -345,6 +366,8 @@ def save(d: Path, history_path: Path = HISTORY, backlog_path: Path = LONG_BACKLO
             stories.mkdir(parents=True, exist_ok=True)
             (stories / f"{e['slug']}.json").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
             changed = True
+    if (d / "sheets_done.json").exists():
+        changed = bool(sheets.apply_done([d / "sheets_done.json"], sheet_dir or SHEETS, log=log)) or changed
     ch = d / "long_backlog_changes.json"
     if ch.exists():
         backlog = topics.load(backlog_path)

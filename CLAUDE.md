@@ -65,6 +65,15 @@ description with YouTube chapters, upload + `thumbnails.set` + first comment, Sa
 (Shorts rotation / stock / analytics), `History.long_stories()` lists them; stories kept in `stories/long/`. Gate
 `longform.enabled: false` until the owner approves a test video; manual runs default to `no_upload`.
 
+Owner scripts (`autopilot/sheets.py`, how-to `sheets/README.md`): `sheets/<name>.xlsx|csv`, two columns field / text
+(format, title, category, source ≥ 2, comment, hashtag, thumbnail, chapter, line). The owner writes the words and
+vouches for the facts; Gemini only stages them (Short: 1 call + ≤ 2 redrafts; long: 1 cast call + 1 per chapter), the
+shot texts must be the sheet's words exactly (`words_problems`); no research, hook score or fact-check. Short sheets
+are staged by the stock run into the stock (`_stock.source: "sheet:<file>"`, picked before the writer's stories, no
+near-copy-title check); long sheets go before the long backlog in `longform prepare`. Outcome in
+`sheets_done.json` → the Save steps run `python -m autopilot.sheets done` (staged → `sheets/done/`, rejected →
+`sheets/failed/` + `<name>.problems.txt`). `python -m autopilot.sheets check [files]` checks without Gemini.
+
 Backlog refill: after a publish, fewer than `gus.min_backlog` (10) queued topics → `writer.propose_topics` adds
 `gus.refill_count` (15). A `--no-upload` run never writes the backlog (failed topics are marked in memory only).
 
@@ -137,6 +146,7 @@ autopilot/analytics.py    category weights from each Short's views (YouTube Anal
                           on any failure → backlog order. topics.next_topic gives the most under-served category first
 autopilot/longform.py     long-form pipeline CLI: prepare | range | thumbtime | finish | save; gate, weekly spacing, chunks
 autopilot/longwriter.py   long-form writer: outline → chapters (each validated + fact-checked) → story format "long"
+autopilot/sheets.py       owner script sheets: read (csv / xlsx), problems, stage_short / stage_long, done / check CLI
 autopilot/stock.py        stories written ahead: items, pick (valid, not published, rotation), put, add / done CLI
 autopilot/writer.py       Gemini research → story → validate → hook check → fact-check; check_url; propose_topics
 autopilot/llm.py          Gemini REST client: generate_json, generate_text (grounding), model fallback; 429 by quotaId
@@ -175,6 +185,7 @@ data/archive/crypto-history.json   the crypto channel's history (read by nothing
 .github/workflows/autopilot.yml    backup crons, workflow_dispatch inputs, Save step
 .github/workflows/stock.yml        the story stock (python main.py --stock), its Save step
 .github/workflows/longform.yml     the weekly long video: prepare → render matrix → finish (+ Save)
+sheets/                            owner scripts (README, examples/ templates); done/ and failed/ are filled by runs
 topics/long_backlog.yaml           the long-form topic queue; stories/long/ = published long stories
 .github/actions/setup/action.yml   Node 22 + npm ci + cached Playwright Chromium + Python 3.12 + ffmpeg
 tests/                    pytest: story, timeline, soundtrack, studio, topics, writer, metadata, main, workflow,

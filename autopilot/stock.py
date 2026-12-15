@@ -67,7 +67,9 @@ def pick(folder: Path, history, catalog: dict, log=log, drop=None) -> tuple[Path
     for p, s in items(folder):
         problems = story_mod.validate(plain(s), catalog)
         reason = ("invalid: " + "; ".join(problems[:3])) if problems else None
-        if not reason and (s.get("slug") in slugs or topics._duplicate(s.get("title", ""), titles)):
+        sheet = str((s.get(META) or {}).get("source", "")).startswith("sheet")
+        # an owner's sheet may revisit a published subject on purpose: only its slug must be new
+        if not reason and (s.get("slug") in slugs or (not sheet and topics._duplicate(s.get("title", ""), titles))):
             reason = "already published (title or slug)"
         if reason:
             log(f"stock: {p.name} dropped, {reason}")
@@ -75,6 +77,8 @@ def pick(folder: Path, history, catalog: dict, log=log, drop=None) -> tuple[Path
                 drop(p, reason)
             continue
         usable.append((p, s))
+    # the owner's sheets go before the writer's stories
+    usable.sort(key=lambda x: not str((x[1].get(META) or {}).get("source", "")).startswith("sheet"))
     for p, s in usable:
         if last.get("category") and s.get("category") == last.get("category"):
             continue
@@ -87,12 +91,12 @@ def pick(folder: Path, history, catalog: dict, log=log, drop=None) -> tuple[Path
     return None
 
 
-def put(s: dict, topic, outdir: Path, written_at: str) -> Path:
+def put(s: dict, topic, outdir: Path, written_at: str, source: str = "writer") -> Path:
     d = Path(outdir) / "stock"
     d.mkdir(parents=True, exist_ok=True)
     meta = {"topic_id": topic.id if topic else None, "title_idea": topic.title_idea if topic else None,
             "category": topic.category if topic else None, "angle": topic.angle if topic else None,
-            "written_at": written_at}
+            "written_at": written_at, "source": source}
     path = d / f"{s['slug']}.json"
     path.write_text(json.dumps({**s, META: meta}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path

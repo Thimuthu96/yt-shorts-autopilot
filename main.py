@@ -26,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from autopilot import analytics, metadata, soundtrack, stock, studio, timeline, topics, writer
+from autopilot import analytics, metadata, sheets, soundtrack, stock, studio, timeline, topics, writer
 from autopilot import story as story_mod
 from autopilot.history import ID_KEYS, PLATFORM_IDS, History
 
@@ -37,6 +37,7 @@ BACKLOG = ROOT / "topics" / "backlog.yaml"
 OUTPUT = ROOT / "output"
 PUBLISHED = ROOT / "stories" / "published"  # every published story, so a re-run for a missed platform re-renders it
 STOCK = ROOT / "stories" / "stock"  # stories written ahead of time (python main.py --stock), oldest used first
+SHEETS = ROOT / "sheets"  # the owner's scripts (autopilot/sheets.py), staged by the stock run
 
 DEFAULT_SESSIONS = {
     "short_a": {"label": "Short A", "start_utc": "19:25", "publish_note": "~20:00 UTC", "platforms": ["youtube", "facebook"]},
@@ -306,21 +307,51 @@ def _after_publish(made: dict, cfg: dict, history: History, date: str) -> None:
 
 
 # ─── the stock (stories written ahead) ─────────────────────────────────────
+def stage_sheets(cfg: dict, history: History, catalog: dict, workdir: Path, log=log) -> int:
+    """The owner's Short scripts (sheets/*.xlsx|csv, format short) → staged stories in the stock, before anything
+    the writer makes. A sheet with problems is moved to sheets/failed/ with the reasons (by the Save step); Gemini
+    down → the sheets wait for the next run. Returns how many were staged."""
+    waiting = sheets.pending(SHEETS, "short")
+    if not waiting:
+        return 0
+    log(f"Sheets: {len(waiting)} Short script(s) waiting: {', '.join(p.name for p in waiting)}")
+    taken, n = {s.get("slug") for _, s in stock.items(STOCK)}, 0
+    for path in waiting:
+        try:
+            s = sheets.stage_short(sheets.read(path), cfg, catalog, log=log)
+        except sheets.SheetError as e:
+            log(f"Sheet {path.name} rejected: {e}")
+            sheets.note(workdir, path, "failed", e.problems)
+            continue
+        except RuntimeError as e:
+            log(f"Sheets: Gemini unavailable, the sheets wait for the next run ({str(e)[:200]})")
+            break
+        _unique_slug(s, history, taken)
+        taken.add(s["slug"])
+        p = stock.put(s, None, workdir, now_utc().isoformat(timespec="seconds"), source=f"sheet:{path.name}")
+        sheets.note(workdir, path, "staged")
+        n += 1
+        log(f"Stocked {p.name} from the sheet {path.name}: {s['title']}")
+    return n
+
+
 def stock_run(cfg: dict, history: History, log=log) -> int:
     """Write stories until gus.stock_target are stocked: research + story + checks only (no voice, no render).
     Each lands in output/<stamp>-stock/stock/ and its topic is marked "stocked"; the stock workflow's Save step
     copies them into stories/stock/. Returns 1 only when stories were needed and none could be written."""
     gus = cfg.get("gus") or {}
     target, max_failed = int(gus.get("stock_target", 4)), int(gus.get("max_topics", 3))
-    have = stock.items(STOCK)
-    need = target - len(have)
-    log(f"Stock: {len(have)} stocked ({', '.join(p.stem for p, _ in have) or 'none'}), target {target}")
-    if need <= 0:
-        log("The stock is full; nothing to write.")
-        return 0
     now = now_utc()
     date, workdir = now.strftime("%Y-%m-%d"), OUTPUT / f"{now.strftime('%Y%m%d-%H%M%S')}-stock"
     catalog = story_mod.load_catalog()
+    from_sheets = stage_sheets(cfg, history, catalog, workdir, log)
+    have = stock.items(STOCK)
+    need = target - len(have) - from_sheets
+    log(f"Stock: {len(have) + from_sheets} stocked ({', '.join(p.stem for p, _ in have) or 'none'}"
+        f"{f' + {from_sheets} from sheets' if from_sheets else ''}), target {target}")
+    if need <= 0:
+        log("The stock is full; nothing to write.")
+        return 0
     backlog = topics.load(BACKLOG)
     before = [dict(e) for e in backlog]
     recent = history.stories() + [{"category": s.get("category"), "format": s.get("format")} for _, s in have]
@@ -360,8 +391,8 @@ def stock_run(cfg: dict, history: History, log=log) -> int:
     if topics.changes(before, backlog)["marks"] or topics.changes(before, backlog)["added"]:
         save_backlog(backlog, before, workdir)
     refill(cfg, history, backlog, log, True, before, workdir)
-    log(f"Stock: wrote {written}, {len(have) + written} stocked")
-    return 0 if written else 1
+    log(f"Stock: wrote {written}, {len(have) + from_sheets + written} stocked")
+    return 0 if written or from_sheets else 1
 
 
 # ─── the edition ───────────────────────────────────────────────────────────
