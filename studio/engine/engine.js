@@ -8,11 +8,19 @@ import { Char, CHAR_HEIGHT, HEAD_AT, charPosAt } from "./cast.js";
 import { camPose, handoff, irisMask, placeCamera, whipAt, whipLimit, cutsAt } from "./camera.js";
 import { makeFx, updateFx } from "./fx.js";
 import { spawnSign } from "./signs.js";
-import { captionWord, drawCaption } from "./captions.js";
+import { captionWord, captionLine, drawCaption, drawSubtitle } from "./captions.js";
 import { EVENT_TYPES, shotEvents, shotRoster, applyEvents, stageAt, followPosAt } from "./events.js";
 
-const W = 1080, H = 1920;
 const Q = Object.fromEntries(new URLSearchParams(location.search));
+// orient=landscape: the 16:9 long-form frame (1920 x 1080) with a narrower lens (LAND_FOV x the story's fov, so the
+// presets, sized for 9:16, frame people about as tall in the frame) and one-line subtitles instead of word captions
+const LAND = Q.orient === "landscape";
+const CAPS = Q.cap !== "0"; // cap=0: no captions / subtitles (the long video's thumbnail frame)
+const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920;
+export const LAND_FOV = 0.72;
+for (const el of document.querySelectorAll("#stage, #c, #blur, #cap")) { el.style.width = W + "px"; el.style.height = H + "px"; }
+const irisEl = document.getElementById("iris");
+irisEl.style.left = W / 2 + "px"; irisEl.style.top = H / 2 + "px";
 const RS = parseFloat(Q.scale || "1");
 
 const canvas = document.getElementById("c");
@@ -302,7 +310,8 @@ window.setup = async (story, timeline) => {
   return true;
 };
 
-window.renderAt = (t) => {
+// draw = false: advance the state only (render.js walks a chunk's start this way: same state, no WebGL frame)
+window.renderAt = (t, draw = true) => {
   let i = TL.beats.findIndex((b, k) => t < (k + 1 < TL.beats.length ? TL.beats[k + 1].start : Infinity));
   if (i < 0) i = TL.beats.length - 1;
   if (i !== beatIdx) { beatIdx = i; applyBeat(i); }
@@ -317,12 +326,21 @@ window.renderAt = (t) => {
   signs.forEach((o) => o.userData.tick(t));
   // the move's pose, then the shake ([right, up] in the camera's own axes), the whip turn and the roll (camera.js)
   const whip = whipNow(t);
-  placeCamera(camera, poseAt(i, t), { shake: now.shake, whip });
+  const pose = poseAt(i, t);
+  placeCamera(camera, LAND ? { ...pose, fov: pose.fov * LAND_FOV } : pose, { shake: now.shake, whip });
   applyIris(irisAt(t));
-  const word = captionWord(TL, t);
-  if (word !== capWord) { capWord = word; drawCaption(capCtx, word, W, H); }
+  if (!CAPS) {
+    // no caption layer
+  } else if (LAND) {
+    const line = captionLine(TL, t);
+    if (line !== capWord) { capWord = line; drawSubtitle(capCtx, line, W, H); }
+  } else {
+    const word = captionWord(TL, t);
+    if (word !== capWord) { capWord = word; drawCaption(capCtx, word, W, H); }
+  }
   const mouth = (TL.mouth || [])[Math.round(t * (TL.fps || 30))] || 0;
   chars.forEach(({ c }, id) => { c.frame(now.chars.get(id), t, mouth); c.faceCamera(camera); });
+  if (!draw) return true;
   renderer.render(scene, camera);
   drawBlur(whip);
   return true;

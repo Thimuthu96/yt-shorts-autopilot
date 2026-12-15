@@ -186,7 +186,7 @@ def wiki_pages(titles: list[str], chars: int = WIKI_CHARS) -> list[dict]:
     return out
 
 
-def wiki_refs(topic, cfg: dict, log=print, n: int = WIKI_REFS) -> list[dict]:
+def wiki_refs(topic, cfg: dict, log=print, n: int = WIKI_REFS, chars: int = WIKI_CHARS) -> list[dict]:
     """Reference texts for the research: the Wikipedia articles Gemini names for the topic (one cheap call), else
     a keyword search. Real pages with real text, so research without Google Search still has true, checkable
     sources. [] when Wikipedia (or Gemini) can't help: the research goes on without them."""
@@ -198,20 +198,21 @@ def wiki_refs(topic, cfg: dict, log=print, n: int = WIKI_REFS) -> list[dict]:
     except RuntimeError as e:
         log(f"writer: no Wikipedia titles from Gemini ({str(e)[:80]})")
     try:
-        refs = wiki_pages(titles)
+        refs = wiki_pages(titles, chars)
         if not refs:
             hits = _wiki_get({"action": "query", "list": "search", "srsearch": wiki_query(topic.title_idea),
                               "srlimit": n}).get("query", {}).get("search", [])
-            refs = wiki_pages([h["title"] for h in hits])
+            refs = wiki_pages([h["title"] for h in hits], chars)
     except (requests.RequestException, ValueError, KeyError) as e:
         log(f"writer: Wikipedia unavailable ({str(e)[:100]})")
         return []
     return refs[:n]
 
 
-def research(topic, cfg: dict, log=print) -> tuple[str, list[dict], list[str]]:
+def research(topic, cfg: dict, log=print, refs_n: int = WIKI_REFS, chars: int = WIKI_CHARS,
+             max_sources: int = MAX_SOURCES) -> tuple[str, list[dict], list[str]]:
     global _grounding_down
-    refs = wiki_refs(topic, cfg, log)
+    refs = wiki_refs(topic, cfg, log, n=refs_n, chars=chars)
     log(f"writer: {len(refs)} Wikipedia reference(s): {', '.join(r['title'] for r in refs) or '-'}")
     texts = "\n\n".join(f"[W{i + 1}] {r['title']} - {r['url']}\n{r['text']}" for i, r in enumerate(refs))
     prompt = RESEARCH.format(title=topic.title_idea, angle=topic.angle or "(none given)",
@@ -234,7 +235,7 @@ def research(topic, cfg: dict, log=print) -> tuple[str, list[dict], list[str]]:
     candidates += _cited(text)
     sources, seen = [], set()
     for url, title in candidates:
-        if len(sources) >= MAX_SOURCES:
+        if len(sources) >= max_sources:
             break
         if not url or not url.startswith("http"):
             continue

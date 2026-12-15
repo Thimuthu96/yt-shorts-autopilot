@@ -221,3 +221,33 @@ def test_comment_rules():
     has(mut(lambda s: s.update(comment="See https://x.org ?")), "comment: no links")
     has(mut(lambda s: s.update(comment="x" * 151 + "?")), "comment: 152 chars")
     has(mut(lambda s: s.update(comment=7)), "comment: must be a non-empty string")
+
+
+def long_story(copies=7):
+    s = copy.deepcopy(V2)
+    n = len(s["beats"])
+    s["beats"] = [copy.deepcopy(b) for _ in range(copies) for b in V2["beats"]]
+    s["format"] = "long"
+    s["chapters"] = [{"title": f"Part {i + 1}", "beat": i * n} for i in range(copies)]
+    return s
+
+
+def test_long_format_valid():
+    s = long_story()
+    assert S.words(s) >= 1000 and S.validate(s, CAT) == []
+
+
+def test_long_format_rules():
+    def check(fn, text):
+        s = long_story()
+        fn(s)
+        has(S.validate(s, CAT), text)
+    check(lambda s: s.pop("chapters"), "chapters must be a list")
+    check(lambda s: s.update(chapters=s["chapters"][:3]), "3 chapters (need 4-8)")
+    check(lambda s: s["chapters"][0].update(beat=1), "first chapter opens on beat 0")
+    check(lambda s: s["chapters"][2].update(beat=s["chapters"][1]["beat"] + 3), "chapter 2 has 3 shots")
+    check(lambda s: s["chapters"][1].update(title="x" * 41), "chapter 2 title")
+    check(lambda s: s["chapters"][3].update(beat="7"), "int beat")
+    short = long_story(3)
+    short["chapters"].append({"title": "Extra", "beat": len(short["beats"]) - 12})
+    has(S.validate(short, CAT), "too short")

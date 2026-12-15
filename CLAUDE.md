@@ -53,6 +53,17 @@ runs `python main.py --stock`: research + story + checks until `gus.stock_target
 the catalog, already published, too long or fails to render is dropped (`stock_done.json`, topic failed); the Save
 step removes published / dropped ones (`python -m autopilot.stock done`). `gus.use_stock: false` turns it off.
 
+Long-form series (`autopilot/longform.py`, `.github/workflows/longform.yml`, design
+`docs/superpowers/specs/2026-12-15-long-form-series.md`): one 16:9 video of ~7-10 min a week (Saturday 15:00 UTC),
+story format `long` written chapter by chapter by `autopilot/longwriter.py` (outline → one Gemini call per chapter,
+each validated alone → fact-check per chapter → assembled, validated, hook rules). Jobs: prepare (write, voice, mix,
+`plan.json`) → render matrix (`render.js --landscape --from A --to B --name chunk_NN.mp4`, ≤ 2,400 frames each; chunk
+0 also renders the thumbnail frame with `--no-captions`) → finish (concat, mux, thumbnail with `thumbnail_text`,
+description with YouTube chapters, upload + `thumbnails.set` + first comment, Save via `longform save`). Topics:
+`topics/long_backlog.yaml`. History entries `kind: "long"`, `session: "long"`; `History.stories()` leaves them out
+(Shorts rotation / stock / analytics), `History.long_stories()` lists them; stories kept in `stories/long/`. Gate
+`longform.enabled: false` until the owner approves a test video; manual runs default to `no_upload`.
+
 Backlog refill: after a publish, fewer than `gus.min_backlog` (10) queued topics → `writer.propose_topics` adds
 `gus.refill_count` (15). A `--no-upload` run never writes the backlog (failed topics are marked in memory only).
 
@@ -104,7 +115,9 @@ shot = {text (2-8 words; the hook shot ≤ 10), say?, set: {type, mood}, keep, r
         sfx[], events: [{at_word, do, who?, …, delay?}], cam: {frame + subject [+ look_at] | target/dist/height/angle,
         fov, roll, move, follow, cut}, transition: null|whipL|whipR|whipU|iris|cut, level? (levels: 4-7 levels)}
 ```
-15–40 shots, 90–170 words (the writer aims for 90–115 and redrafts over 125: `writer.TARGET_WORDS`), the last line
+Format `long` (16:9 series): 1,000–1,800 words, 100–380 shots, ≤ 14 cuts, `chapters: [{title ≤ 40, beat}]` (4–8, first
+at beat 0, ≥ 10 shots each), optional `thumbnail_text`; limits per format in `story.limits()`.
+Shorts: 15–40 shots, 90–170 words (the writer aims for 90–115 and redrafts over 125: `writer.TARGET_WORDS`), the last line
 leads back into shot 0 (loop), at most 2 cuts, every id and name known to the catalog. `at_word` = index into the
 shot's `text.split()`; the event fires at that word's start in timeline.json (+ `delay`). Event types: expr, pose,
 motion, fx, sign, sfx_mark, shake, fire, launch, impact, fly_off, act (hold, drink, toast, throw, duck, cower, grab,
@@ -121,6 +134,8 @@ config.yaml               channel, gus (gate, backlog sizes), llm, sessions, voi
 autopilot/topics.py       backlog queue (queued | stocked | used | failed), rotation, mark, add (refill), changes / apply
 autopilot/analytics.py    category weights from each Short's views (YouTube Analytics, yt-analytics.readonly); None
                           on any failure → backlog order. topics.next_topic gives the most under-served category first
+autopilot/longform.py     long-form pipeline CLI: prepare | range | thumbtime | finish | save; gate, weekly spacing, chunks
+autopilot/longwriter.py   long-form writer: outline → chapters (each validated + fact-checked) → story format "long"
 autopilot/stock.py        stories written ahead: items, pick (valid, not published, rotation), put, add / done CLI
 autopilot/writer.py       Gemini research → story → validate → hook check → fact-check; check_url; propose_topics
 autopilot/llm.py          Gemini REST client: generate_json, generate_text (grounding), model fallback; 429 by quotaId
@@ -136,7 +151,9 @@ autopilot/youtube.py      upload, set_thumbnail, delete_video; SCOPES (upload) /
 autopilot/facebook.py     Graph API v26.0: publish_reel, delete_video, classified errors / retries
 autopilot/history.py      data/history.json: guards, titles / slugs / stories, add + stories CLI
 autopilot/media.py        ffmpeg / ffprobe helpers
-studio/render.js          story + timeline → frames → video.mp4 (--stills t1,t2, --scale); exports its static server
+studio/render.js          story + timeline → frames → video.mp4 (--stills t1,t2, --scale; --landscape 1920x1080 with
+                          subtitles; --from/--to/--name a chunk, walked to without drawing; --no-captions);
+                          exports its static server
 studio/catalog.js         writes studio/catalog.json from the engine registries
 studio/branding.js        channel art → branding/*.png through studio/engine/branding.html
 studio/engine/            index.html + engine.js (shots, camera handoff, iris, whip blur), world.js (sets, moods, props),
@@ -156,6 +173,8 @@ data/history.json         publish log, committed by the workflow (don't hand-edi
 data/archive/crypto-history.json   the crypto channel's history (read by nothing)
 .github/workflows/autopilot.yml    backup crons, workflow_dispatch inputs, Save step
 .github/workflows/stock.yml        the story stock (python main.py --stock), its Save step
+.github/workflows/longform.yml     the weekly long video: prepare → render matrix → finish (+ Save)
+topics/long_backlog.yaml           the long-form topic queue; stories/long/ = published long stories
 .github/actions/setup/action.yml   Node 22 + npm ci + cached Playwright Chromium + Python 3.12 + ffmpeg
 tests/                    pytest: story, timeline, soundtrack, studio, topics, writer, metadata, main, workflow,
                           delete_old; tests/test_offline.py renders a cut-down story with every service mocked

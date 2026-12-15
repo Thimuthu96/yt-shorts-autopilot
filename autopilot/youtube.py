@@ -71,7 +71,7 @@ def upload(video_path: Path, meta: dict, cfg: dict, log=print) -> str:
     }
     yt = _client()
     vid = _insert(yt, video_path, body, bool(up.get("notify_subscribers", True)), log)
-    log(f"Uploaded: https://youtube.com/shorts/{vid} (status: {status['privacyStatus']}"
+    log(f"Uploaded: https://youtube.com/{'watch?v=' if meta.get('kind') == 'long' else 'shorts/'}{vid} (status: {status['privacyStatus']}"
         + (f", goes public {status['publishAt']}" if "publishAt" in status else "") + ")")
     return vid
 

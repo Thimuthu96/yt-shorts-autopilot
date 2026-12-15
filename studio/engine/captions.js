@@ -1,5 +1,5 @@
 // Captions: one word at a time, centred at 58 % of the frame height, white with a dark outline and a soft shadow,
-// no box. Pure timing (captionWord, captionText) plus drawCaption(ctx, word), which paints onto a 2D canvas laid
+// no box. Landscape (long-form): the shot's whole line as a subtitle near the bottom (captionLine, drawSubtitle). Pure timing (captionWord, captionText) plus drawCaption(ctx, word), which paints onto a 2D canvas laid
 // over the 3D view. No DOM access at import time.
 import { INK } from "./core.js";
 
@@ -47,5 +47,40 @@ export function drawCaption(ctx, word, W = 1080, H = 1920) {
   ctx.strokeText(text, x, y);
   ctx.restore();
   ctx.fillStyle = CAPTION.fill;
+  ctx.fillText(text, x, y);
+}
+
+// Long-form subtitles: the shot's whole line, from its first word until the shot ends ("" outside every shot).
+export const SUBTITLE = { y: 0.87, size: 54, fill: "#FFFFFF", outline: INK, stroke: 7, maxWidth: 0.84 };
+export function captionLine(timeline, t) {
+  const beats = (timeline && timeline.beats) || [];
+  const b = beats.find((x) => t >= x.start && t < x.end);
+  if (!b || !(b.words || []).length || t < b.words[0].s) return "";
+  return b.words.map((w) => w.w).join(" ");
+}
+
+export function drawSubtitle(ctx, line, W = 1920, H = 1080) {
+  ctx.clearRect(0, 0, W, H);
+  const text = String(line || "").trim();
+  if (!text) return;
+  let size = SUBTITLE.size;
+  ctx.font = `600 ${size}px Fredoka`;
+  const wide = ctx.measureText(text).width;
+  if (wide > W * SUBTITLE.maxWidth) size = Math.floor((size * W * SUBTITLE.maxWidth) / wide);
+  ctx.font = `600 ${size}px Fredoka`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  ctx.miterLimit = 2;
+  const x = W / 2, y = H * SUBTITLE.y;
+  ctx.save();
+  ctx.shadowColor = "rgba(10, 6, 30, 0.5)";
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetY = 4;
+  ctx.strokeStyle = SUBTITLE.outline;
+  ctx.lineWidth = SUBTITLE.stroke * 2;
+  ctx.strokeText(text, x, y);
+  ctx.restore();
+  ctx.fillStyle = SUBTITLE.fill;
   ctx.fillText(text, x, y);
 }

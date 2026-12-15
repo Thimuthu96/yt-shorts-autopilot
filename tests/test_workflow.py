@@ -35,7 +35,31 @@ def _mapping(expr: str) -> dict:
 
 
 def test_only_the_gus_workflows_are_left():
-    assert sorted(p.name for p in WF.parent.iterdir()) == ["autopilot.yml", "stock.yml"]
+    assert sorted(p.name for p in WF.parent.iterdir()) == ["autopilot.yml", "longform.yml", "stock.yml"]
+
+
+def test_longform_workflow_prepares_renders_in_chunks_and_saves():
+    lf = yaml.safe_load((WF.parent / "longform.yml").read_text(encoding="utf-8"))
+    on = _on(lf)
+    assert len(on["schedule"]) == 1 and on["schedule"][0]["cron"].split()[4] == "6"  # weekly
+    assert on["workflow_dispatch"]["inputs"]["no_upload"]["default"] is True  # manual = test video by default
+    assert lf["concurrency"]["group"] == "longform"
+    jobs = lf["jobs"]
+    assert jobs["render"]["needs"] == "prepare" and "fromJSON(needs.prepare.outputs.chunks)" in \
+        jobs["render"]["strategy"]["matrix"]["chunk"]
+    assert set(jobs["finish"]["needs"]) == {"prepare", "render"}
+    for job in jobs.values():
+        for st in job["steps"]:
+            run = st.get("run", "")
+            assert "${{" not in run, f"{st.get('name')}: pass inputs through env"
+    render = next(s for s in jobs["render"]["steps"] if "render.js" in s.get("run", ""))
+    assert all(x in render["run"] for x in ("--landscape", "--from", "--to", "--name"))
+    prep = next(s for s in jobs["prepare"]["steps"] if s.get("id") == "prep")
+    assert "FB_PAGE_TOKEN" not in prep["env"] and "GEMINI_API_KEY" in prep["env"]
+    save = next(s for s in jobs["finish"]["steps"] if s.get("name") == "Save history")
+    for part in ("python -m autopilot.longform save", "data/history.json", "topics/long_backlog.yaml",
+                 "stories/long/", 'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
+        assert part in save["run"], part
 
 
 def test_stock_workflow_writes_ahead_and_saves():
