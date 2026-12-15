@@ -30,6 +30,16 @@ test("captionWord: the word being spoken", async () => {
   assert.strictEqual(captionWord(TL, 2.7), "code.");
 });
 
+test("captionLine: the long-form subtitle is the shot's whole line from its first word", async () => {
+  const { captionLine } = await load("captions.js");
+  assert.strictEqual(captionLine(TL, 0.05), "");
+  assert.strictEqual(captionLine(TL, 0.2), "Every lighthouse blinks");
+  assert.strictEqual(captionLine(TL, 1.9), "Every lighthouse blinks");
+  assert.strictEqual(captionLine(TL, 2.1), "");
+  assert.strictEqual(captionLine(TL, 2.6), "in code.");
+  assert.strictEqual(captionLine(TL, 4.5), "");
+});
+
 test("captionWord: a gap inside a beat keeps the previous word", async () => {
   const { captionWord } = await load("captions.js");
   assert.strictEqual(captionWord(TL, 1.0), "lighthouse");

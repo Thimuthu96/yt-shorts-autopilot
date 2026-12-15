@@ -1,6 +1,9 @@
 // Usage:
 //   node studio/render.js <story.json> --timeline <timeline.json> --out <dir> [--stills t1,t2] [--scale 0.5]
+//        [--landscape] [--from N --to M --name chunk_00.mp4]
 // Writes <dir>/video.mp4 (silent), or <dir>/still_<t>.jpg per requested time.
+// --landscape: the 16:9 long-form frame (1920 x 1080, subtitles). --from / --to: only frames [N, M) (a chunk of a long
+// video rendered in parallel; the engine is first walked up to N, as for stills), written to --name.
 // Exit code 1 and "render failed at frame N: <reason>" on stderr when a frame cannot be rendered.
 const http = require("http");
 const fs = require("fs");
@@ -11,7 +14,8 @@ const { chromium } = require("playwright");
 const STUDIO = __dirname;
 const REPO = path.resolve(STUDIO, "..");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".ttf": "font/ttf", ".woff2": "font/woff2", ".json": "application/json" };
-const W = 1080, H = 1920;
+const LAND = process.argv.includes("--landscape");
+const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920;
 
 function arg(name) {
   const i = process.argv.indexOf("--" + name);
@@ -52,7 +56,7 @@ async function main() {
       if ((m.type() === "error" || m.type() === "warning") && !m.text().includes("GL Driver Message")) console.error("[page]", m.text());
     });
     page.on("pageerror", (e) => console.error("[pageerror]", e.message));
-    await page.goto(`http://127.0.0.1:${srv.address().port}/engine/index.html?aa=1&scale=${scale}`);
+    await page.goto(`http://127.0.0.1:${srv.address().port}/engine/index.html?aa=1&scale=${scale}${LAND ? "&orient=landscape" : ""}`);
     await page.waitForFunction(() => window.ENGINE_READY === true, null, { timeout: 30000 });
     await page.evaluate(([s, t]) => window.setup(s, t), [story, tl]);
     const CLIP = { x: 0, y: 0, width: W, height: H };
@@ -70,14 +74,18 @@ async function main() {
       return;
     }
 
-    const fps = tl.fps, n = Math.ceil(tl.duration * fps);
+    const fps = tl.fps, total = Math.ceil(tl.duration * fps);
+    const first = Math.max(0, parseInt(arg("from") || "0", 10)), n = Math.min(total, parseInt(arg("to") || String(total), 10));
+    const name = arg("name") || "video.mp4";
+    // the engine is stateful at shot changes: walk it up to the chunk's first frame (no screenshots)
+    for (frame = 0; frame < first; frame += 5) await at(frame / fps);
     const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
-      "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "60", "-pix_fmt", "yuv420p", path.join(out, "video.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
+      "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "60", "-pix_fmt", "yuv420p", path.join(out, name)], { stdio: ["pipe", "inherit", "inherit"] });
     const closed = new Promise((r) => ff.on("close", r));
     ff.stdin.on("error", () => {});
     const t0 = Date.now();
     try {
-      for (frame = 0; frame < n; frame++) {
+      for (frame = first; frame < n; frame++) {
         await at(frame / fps);
         const buf = await page.screenshot({ clip: CLIP, type: "jpeg", quality: 92, timeout: 180000 });
         if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
@@ -86,7 +94,7 @@ async function main() {
     } catch (e) { ff.kill(); throw e; }
     ff.stdin.end();
     if ((await closed) !== 0) throw new Error("ffmpeg failed");
-    console.log(`${story.slug}: rendered ${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    console.log(`${story.slug}: rendered ${n - first} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   } catch (e) {
     console.error(`render failed at frame ${frame}: ${(e && e.message) || e}`);
     process.exitCode = 1;
