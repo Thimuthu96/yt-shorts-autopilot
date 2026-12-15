@@ -1,0 +1,227 @@
+name: Gus Explains long video
+run-name: "${{ github.event_name == 'schedule' && 'Long · weekly' || (inputs.no_upload && 'Long · manual test (no upload)' || 'Long · manual') }}"
+
+# The weekly long-form video (16:9, ~7-10 min, story format "long"): autopilot/longform.py.
+#   prepare  research + outline + chapters (Gemini) → voice → music mix → plan.json (the render chunks)
+#   render   one job per chunk, in parallel: node studio/render.js --landscape --from A --to B
+#   finish   join the chunks → mux (-14 LUFS) → thumbnail → YouTube upload + first comment → Save
+# Gate: longform.enabled in config.yaml (false → the weekly run stops in prepare). Manual runs default to no upload:
+# the video, thumbnail and description are kept as the run's artifacts for the owner to watch first.
+on:
+  schedule:
+    - cron: "0 15 * * 6"      # Saturdays 15:00 UTC → up ~16:30 UTC (11:30 am New York, 10 pm Sri Lanka)
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Write about this topic (empty = the next one in topics/long_backlog.yaml)"
+        required: false
+        default: ""
+      story:
+        description: "Render this long story file instead (e.g. stories/long/<slug>.json); no writing"
+        required: false
+        default: ""
+      no_upload:
+        description: "Make the video only (keep it as an artifact, upload nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write             # data/history.json, stories/long/, topics/long_backlog.yaml
+
+concurrency:
+  group: longform
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      go: ${{ steps.prep.outputs.go }}
+      chunks: ${{ steps.prep.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - name: Write and voice the long video
+        id: prep
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SCHEDULED: ${{ github.event_name == 'schedule' && 'true' || '' }}
+          TOPIC: ${{ inputs.topic }}
+          STORY: ${{ inputs.story }}
+        run: |
+          args=(prepare --out output/long)
+          [ -n "$SCHEDULED" ] && args+=(--scheduled)
+          [ -n "$TOPIC" ] && args+=(--topic "$TOPIC")
+          [ -n "$STORY" ] && args+=(--story "$STORY")
+          python -m autopilot.longform "${args[@]}"
+
+      - name: Hand the prepared files to the render jobs
+        if: steps.prep.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-prep
+          path: |
+            output/long/story.json
+            output/long/timeline.json
+            output/long/plan.json
+            output/long/mix.wav
+            output/long/long_backlog_changes.json
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Save failed topics and the refill (nothing to render)
+        if: always() && steps.prep.outputs.go != 'true' && !inputs.no_upload
+        run: |
+          [ -f output/long/long_backlog_changes.json ] || { echo "Nothing to save"; exit 0; }
+          mkdir -p "$RUNNER_TEMP/long" && cp output/long/long_backlog_changes.json "$RUNNER_TEMP/long/"
+          git config user.name "gus-explains-autopilot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard "origin/$GITHUB_REF_NAME"
+            python -m autopilot.longform save "$RUNNER_TEMP/long"
+            git add topics/long_backlog.yaml
+            if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
+            git commit -qm "Long-form topics updated"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Saved"; exit 0; fi
+            echo "Push rejected (attempt $attempt), retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not save topics/long_backlog.yaml"
+          exit 1
+
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: ${{ fromJSON(needs.prepare.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-prep
+          path: output/long
+
+      - name: Render chunk ${{ matrix.chunk }}
+        env:
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          read -r from to < <(python -m autopilot.longform range output/long "$CHUNK")
+          name=$(printf "chunk_%02d.mp4" "$CHUNK")
+          echo "Frames $from-$to → $name"
+          node studio/render.js output/long/story.json --timeline output/long/timeline.json --out output/long \
+            --landscape --from "$from" --to "$to" --name "$name"
+          if [ "$CHUNK" = "0" ]; then   # the thumbnail's frame, without subtitles
+            t=$(python -m autopilot.longform thumbtime output/long)
+            node studio/render.js output/long/story.json --timeline output/long/timeline.json --out output/long/thumb \
+              --landscape --no-captions --stills "$t"
+            mv output/long/thumb/still_*.jpg output/long/thumb_still.jpg
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-chunk-${{ matrix.chunk }}
+          path: |
+            output/long/chunk_*.mp4
+            output/long/thumb_still.jpg
+          retention-days: 3
+          if-no-files-found: error
+
+  finish:
+    needs: [prepare, render]
+    if: needs.prepare.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages and ffmpeg
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-prep
+          path: output/long
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: long-chunk-*
+          path: output/long
+          merge-multiple: true
+
+      - name: Join, mux, thumbnail and upload
+        env:
+          PYTHONUNBUFFERED: "1"
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SCHEDULED: ${{ github.event_name == 'schedule' && 'true' || '' }}
+          NO_UPLOAD: ${{ inputs.no_upload && 'true' || '' }}
+        run: |
+          args=(finish --dir output/long)
+          [ -n "$SCHEDULED" ] && args+=(--scheduled)
+          [ -n "$NO_UPLOAD" ] && args+=(--no-upload)
+          python -m autopilot.longform "${args[@]}"
+
+      - name: Save history
+        if: always()
+        env:
+          NO_UPLOAD: ${{ inputs.no_upload && 'true' || '' }}
+        run: |
+          if [ ! -f output/long/history_entry.json ] && [ ! -f output/long/long_backlog_changes.json ]; then
+            echo "Nothing published, nothing to log"; exit 0
+          fi
+          if [ ! -f output/long/history_entry.json ] && [ -n "$NO_UPLOAD" ]; then
+            echo "Test run (no upload): topics unchanged"; exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/long"
+          cp output/long/history_entry.json output/long/story.json output/long/long_backlog_changes.json \
+            "$RUNNER_TEMP/long/" 2>/dev/null || true
+          git config user.name "gus-explains-autopilot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard "origin/$GITHUB_REF_NAME"
+            python -m autopilot.longform save "$RUNNER_TEMP/long"
+            git add data/history.json topics/long_backlog.yaml
+            if [ -d stories/long ]; then git add stories/long/; fi
+            if git diff --cached --quiet; then echo "History already up to date"; exit 0; fi
+            git commit -qm "Log published long video"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "History saved"; exit 0; fi
+            echo "Push rejected (attempt $attempt), retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not save data/history.json"
+          exit 1
+
+      - name: Keep the video for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-video-${{ github.run_number }}
+          path: |
+            output/long/long.mp4
+            output/long/thumbnail.jpg
+            output/long/metadata.json
+            output/long/story.json
+            output/long/history_entry.json
+          retention-days: 7
+          if-no-files-found: ignore

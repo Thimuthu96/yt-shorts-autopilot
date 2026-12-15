@@ -6,3 +6,4 @@ google-auth-oauthlib>=1.2
 requests>=2.32
 pyyaml>=6.0
 numpy>=1.26
+pillow>=10.0                # long-form thumbnails (title text over a frame)

@@ -58,10 +58,10 @@ def load(path) -> list[dict]:
     return list(yaml.safe_load(p.read_text(encoding="utf-8")) or [])
 
 
-def save(path, backlog: list[dict]) -> None:
+def save(path, backlog: list[dict], head: str | None = None) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    head = "# Gus Explains topic queue (autopilot/topics.py). The daily run takes the next queued topic;\n" \
+    head = head or "# Gus Explains topic queue (autopilot/topics.py). The daily run takes the next queued topic;\n" \
            "# status: queued | stocked | used | failed. Refilled by Gemini when fewer than gus.min_backlog are queued.\n"
     p.write_text(head + yaml.safe_dump(backlog, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
 

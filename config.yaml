@@ -83,3 +83,16 @@ upload:
   first_comment: true         # post the story's "comment" (a question) under each new Short; needs youtube.force-ssl
   set_thumbnail: true         # frame 0; YouTube refuses custom Shorts thumbnails for most channels (ignored)
   disclaimer: "Narrated with a synthetic voice."
+
+# Long-form series (autopilot/longform.py, .github/workflows/longform.yml): one 16:9 video of ~7-10 min a week,
+# written chapter by chapter (format "long"), rendered in parallel chunks. OFF until the owner has watched a test
+# video (Actions → "Gus Explains long video" → Run workflow, no_upload ticked) and approves it.
+longform:
+  enabled: false
+  max_seconds: 720          # narration over this, even re-recorded faster → the topic fails
+  frames_per_chunk: 2400    # 80 s of video per render job (~30 min on a runner at ~0.75 s / frame)
+  max_chunks: 10            # the matrix width; longer videos get bigger chunks
+  max_topics: 2             # topics tried per run before giving up
+  min_days_between: 5       # a timed run skips when a long video went up this recently
+  min_backlog: 3            # fewer queued long topics → Gemini proposes refill_count more
+  refill_count: 6

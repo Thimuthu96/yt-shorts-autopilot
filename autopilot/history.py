@@ -34,14 +34,18 @@ class History:
         return [v for v in self.data["videos"] if any(v.get(k) for k in ID_KEYS)]
 
     def stories(self) -> list[dict]:
-        """Uploaded Gus Explains entries, oldest first."""
-        return [v for v in self.uploaded() if v.get("slug")]
+        """Uploaded Gus Explains Shorts, oldest first (long videos: long_stories)."""
+        return [v for v in self.uploaded() if v.get("slug") and v.get("kind") != "long"]
+
+    def long_stories(self) -> list[dict]:
+        """Uploaded long-form videos (kind "long"), oldest first."""
+        return [v for v in self.uploaded() if v.get("slug") and v.get("kind") == "long"]
 
     def titles(self) -> list[str]:
         return [v["title"] for v in self.stories() if v.get("title")]
 
     def slugs(self) -> set[str]:
-        return {v["slug"] for v in self.stories()}
+        return {v["slug"] for v in self.stories() + self.long_stories()}
 
     def last_category(self) -> str | None:
         s = self.stories()
