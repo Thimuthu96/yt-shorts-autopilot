@@ -55,11 +55,11 @@ def test_stock_workflow_writes_ahead_and_saves():
 
 def test_backup_crons_match_edition_and_concurrency(wf, sessions):
     crons = [c["cron"] for c in _on(wf)["schedule"]]
-    assert crons == ["42 16 * * *", "42 22 * * *"]
+    assert crons == ["42 19 * * *", "42 22 * * *"]
     job = wf["jobs"]["make-and-upload"]
     edition = _mapping(next(s for s in job["steps"] if s.get("name") == "Make and publish")["env"]["EDITION"])
     group = _mapping(job["concurrency"]["group"])
-    assert edition == group == {"42 16 * * *": "short_a", "42 22 * * *": "short_b"}
+    assert edition == group == {"42 19 * * *": "short_a", "42 22 * * *": "short_b"}
     for cron, key in edition.items():  # backup = start_utc + 17 min, every day
         m, h, *rest = cron.split()
         sh, sm = (int(x) for x in sessions[key]["start_utc"].split(":"))
@@ -108,7 +108,7 @@ def test_cronjobs_dry_run_no_network(monkeypatch, capsys, sessions):
     monkeypatch.setattr(C.getpass, "getpass", boom)
     assert C.main(["--dry-run", "--delete-retired"]) == 0
     out = capsys.readouterr().out
-    assert "Gus Explains · short_a     16:25 UTC, every day" in out
+    assert "Gus Explains · short_a     19:25 UTC, every day" in out
     assert "Gus Explains · short_b     22:25 UTC, every day" in out
     assert "CryptoFX · news_morning" in out and "Dry run: nothing changed." in out
 
@@ -116,7 +116,7 @@ def test_cronjobs_dry_run_no_network(monkeypatch, capsys, sessions):
 def test_cronjobs_jobs_and_retired(sessions):
     job = C.job_for("short_a", sessions["short_a"], "tok", enabled=True)
     assert job["title"] == "Gus Explains · short_a"
-    assert job["schedule"]["hours"] == [16] and job["schedule"]["minutes"] == [25] and job["schedule"]["wdays"] == [-1]
+    assert job["schedule"]["hours"] == [19] and job["schedule"]["minutes"] == [25] and job["schedule"]["wdays"] == [-1]
     assert '"session": "short_a"' in job["extendedData"]["body"] and '"scheduled": "true"' in job["extendedData"]["body"]
     existing = {"CryptoFX · short_a": 1, "CryptoFX · gold": 2, "Gus Explains · short_a": 3, "Other job": 4}
     assert C.retired(existing, sessions) == ["CryptoFX · gold", "CryptoFX · short_a"]

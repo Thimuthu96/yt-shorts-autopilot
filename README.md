@@ -8,7 +8,7 @@ checked; the sources go in the description.
 
 | Edition | Run starts (UTC) | Publishes (UTC) | Sri Lanka | New York | Where |
 |---|---|---|---|---|---|
-| Short A (`short_a`) | 16:25 daily | ~17:00 | ~22:30 | ~12 pm (1 pm in summer) | YouTube Short + Facebook Reel |
+| Short A (`short_a`) | 19:25 daily | ~20:00 | ~01:30 | ~3 pm (4 pm in summer) | YouTube Short + Facebook Reel |
 | Short B (`short_b`) | 22:25 daily | ~23:00 | ~04:30 | ~6 pm (7 pm in summer) | YouTube Short + Facebook Reel |
 
 **How a video is made:** the next topic in `topics/backlog.yaml` (Gemini refills it) → Gemini researches it with
@@ -55,7 +55,7 @@ kept 7 days under the run's **Artifacts**.
    `GEMINI_API_KEY` secret): download the artifact and watch `short.mp4`, read `metadata.json` and the sources. Do this
    real `--no-upload` run with GEMINI_API_KEY and review it before setting `gus.enabled` true.
 10. Set `gus.enabled: true` in `config.yaml`, `git pull`, commit, push.
-11. Watch the first day's two runs (Actions → "Timer · short_a" ~16:25 UTC and "Timer · short_b" ~22:25 UTC): each
+11. Watch the first day's two runs (Actions → "Timer · short_a" ~19:25 UTC and "Timer · short_b" ~22:25 UTC): each
     should end with the YouTube and Facebook ids in the log and a "Log published edition" commit.
 
 ## Setup (once)
@@ -115,7 +115,7 @@ Settings → Secrets and variables → Actions → **New repository secret**: `G
 
 ### 6. Outside timer (cron-job.org)
 
-**Shortcut:** `python setup_cronjobs.py` creates or fixes the two jobs ("Gus Explains · short_a" at 16:25 UTC and
+**Shortcut:** `python setup_cronjobs.py` creates or fixes the two jobs ("Gus Explains · short_a" at 19:25 UTC and
 "Gus Explains · short_b" at 22:25 UTC, every day) from `config.yaml`. It asks for a cron-job.org API key
 (Settings → API) and the GitHub token below, with hidden input, and stores neither. `--dry-run` shows the plan without
 any key; `--delete-retired` deletes every old "CryptoFX · …" job; `--disable short_a,short_b` makes them paused.
@@ -126,7 +126,7 @@ By hand:
    and write** (nothing else). Expiry: 1 year.
 2. **cron-job.org** → Create cronjob: URL
    `https://api.github.com/repos/Thimuthu96/yt-shorts-autopilot/actions/workflows/autopilot.yml/dispatches`, schedule
-   every day **16:25**, time zone **UTC**; Advanced → method **POST**, headers `Authorization: Bearer <token>`,
+   every day **19:25**, time zone **UTC**; Advanced → method **POST**, headers `Authorization: Bearer <token>`,
    `Accept: application/vnd.github+json`, `Content-Type: application/json`; body
    `{"ref":"main","inputs":{"session":"short_a","scheduled":"true"}}`. **Test run** → `204` = a "Timer · short_a"
    run appears in Actions (it stops at once while `gus.enabled` is false).

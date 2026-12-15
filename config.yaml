@@ -28,8 +28,8 @@ llm:
 sessions:
   short_a:
     label: Short A
-    start_utc: "16:25"
-    publish_note: "~17:00 UTC"
+    start_utc: "19:25"
+    publish_note: "~20:00 UTC"
     platforms: [youtube, facebook]
   short_b:
     label: Short B

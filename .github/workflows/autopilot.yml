@@ -8,7 +8,7 @@ on:
   # If you change a cron line, change the same string in EDITION below and in concurrency.group
   # (tests/test_workflow.py checks the three places agree with config.yaml).
   schedule:
-    - cron: "42 16 * * *"   # Short A (due 16:25 UTC, publishes ~17:00 UTC → 22:30 Sri Lanka)
+    - cron: "42 19 * * *"   # Short A (due 19:25 UTC, publishes ~20:00 UTC → 01:30 Sri Lanka)
     - cron: "42 22 * * *"   # Short B (due 22:25 UTC, publishes ~23:00 UTC → 04:30 Sri Lanka)
   workflow_dispatch:          # the "Run workflow" button (manual runs make and publish unless no_upload)
     inputs:
@@ -54,7 +54,7 @@ jobs:
     # Timed runs of the same edition (timer + backup) queue one after the other, so the second sees the first's
     # upload and stops. Manual runs get their own group: they never wait for or cancel anything.
     concurrency:
-      group: "${{ (github.event_name == 'schedule' || github.event.inputs.scheduled == 'true') && format('timed-{0}', github.event_name == 'schedule' && (github.event.schedule == '42 16 * * *' && 'short_a' || github.event.schedule == '42 22 * * *' && 'short_b' || '') || inputs.session) || format('manual-{0}', github.run_id) }}"
+      group: "${{ (github.event_name == 'schedule' || github.event.inputs.scheduled == 'true') && format('timed-{0}', github.event_name == 'schedule' && (github.event.schedule == '42 19 * * *' && 'short_a' || github.event.schedule == '42 22 * * *' && 'short_b' || '') || inputs.session) || format('manual-{0}', github.run_id) }}"
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -72,7 +72,7 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           # which edition: from the backup cron that fired, or from the timer's / manual run's choice
-          EDITION: "${{ github.event_name == 'schedule' && (github.event.schedule == '42 16 * * *' && 'short_a' || github.event.schedule == '42 22 * * *' && 'short_b' || '') || inputs.session || '' }}"
+          EDITION: "${{ github.event_name == 'schedule' && (github.event.schedule == '42 19 * * *' && 'short_a' || github.event.schedule == '42 22 * * *' && 'short_b' || '') || inputs.session || '' }}"
           SCHEDULED: ${{ (github.event_name == 'schedule' || github.event.inputs.scheduled == 'true') && 'true' || '' }}
           AS_EDITION: ${{ inputs.as_edition && 'true' || '' }}
           NO_UPLOAD: ${{ inputs.no_upload && 'true' || '' }}

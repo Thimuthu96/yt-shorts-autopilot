@@ -39,7 +39,7 @@ PUBLISHED = ROOT / "stories" / "published"  # every published story, so a re-run
 STOCK = ROOT / "stories" / "stock"  # stories written ahead of time (python main.py --stock), oldest used first
 
 DEFAULT_SESSIONS = {
-    "short_a": {"label": "Short A", "start_utc": "16:25", "publish_note": "~17:00 UTC", "platforms": ["youtube", "facebook"]},
+    "short_a": {"label": "Short A", "start_utc": "19:25", "publish_note": "~20:00 UTC", "platforms": ["youtube", "facebook"]},
     "short_b": {"label": "Short B", "start_utc": "22:25", "publish_note": "~23:00 UTC", "platforms": ["youtube", "facebook"]},
 }
 PLATFORMS = ("youtube", "facebook")

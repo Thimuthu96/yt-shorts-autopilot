@@ -16,7 +16,7 @@ from autopilot import timeline, topics, writer  # noqa: E402
 from autopilot.history import History  # noqa: E402
 
 SAMPLE = json.loads((ROOT / "stories/sample/lighthouse.json").read_text())
-DUE = datetime(2026, 11, 20, 16, 30, tzinfo=timezone.utc)  # 5 min after short_a's start_utc
+DUE = datetime(2026, 11, 20, 19, 30, tzinfo=timezone.utc)  # 5 min after short_a's start_utc
 TODAY = "2026-11-20"
 REAL_MAKE = M.make_short
 
