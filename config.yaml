@@ -73,5 +73,6 @@ upload:
   # generic synthetic narrator that doesn't imitate a real person. Gus Explains is a code-animated cartoon with a
   # stock TTS voice, so false; the description still says "Narrated with a synthetic voice." (owner's rule).
   contains_synthetic_media: false
+  first_comment: true         # post the story's "comment" (a question) under each new Short; needs youtube.force-ssl
   set_thumbnail: true         # frame 0; YouTube refuses custom Shorts thumbnails for most channels (ignored)
   disclaimer: "Narrated with a synthetic voice."

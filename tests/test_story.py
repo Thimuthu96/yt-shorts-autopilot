@@ -212,3 +212,12 @@ def test_sources_of_the_wrong_type_are_a_problem_not_a_crash(sources):
     s["sources"] = sources
     assert "sources must be a list" in S._shape(s)
     assert "sources must be a list" in S.validate(s, CAT)
+
+
+def test_comment_rules():
+    assert mut(lambda s: s.update(comment="Would you have trusted a blinking lighthouse?")) == []
+    has(mut(lambda s: s.update(comment="Lighthouses are great.")), "comment: must ask viewers a question")
+    has(mut(lambda s: s.update(comment="Subscribe for more, ok?")), "comment: no links")
+    has(mut(lambda s: s.update(comment="See https://x.org ?")), "comment: no links")
+    has(mut(lambda s: s.update(comment="x" * 151 + "?")), "comment: 152 chars")
+    has(mut(lambda s: s.update(comment=7)), "comment: must be a non-empty string")

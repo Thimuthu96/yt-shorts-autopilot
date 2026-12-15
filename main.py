@@ -266,6 +266,11 @@ def publish(made: dict, pending: list[str], cfg: dict) -> tuple[dict, list[str]]
             entry["video_id"] = youtube.upload(made["video"], made["meta"], cfg, log=log)
             if cfg["upload"].get("set_thumbnail", True):
                 youtube.set_thumbnail(entry["video_id"], made["thumbnail"], log=log)
+            comment = str((made.get("story") or {}).get("comment") or "").strip()
+            if cfg["upload"].get("first_comment", True) and comment:
+                cid = youtube.post_comment(entry["video_id"], comment, log=log)
+                if cid:
+                    entry["comment_id"] = cid
         except Exception as e:
             log(f"YouTube upload failed: {e}")
             failed.append("youtube")

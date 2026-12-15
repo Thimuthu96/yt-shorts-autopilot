@@ -291,6 +291,10 @@ nothing the DISPUTED part calls false or uncertain may be stated as fact):
    change; put "level": 1, 2, 3... on the shot that opens each level (ints from 1, strictly increasing).
 9. summary: 1-3 sentences, <= 400 chars, the facts of the video for the description. music_mood: curious | tense |
    upbeat | epic.
+10. comment: the channel's first comment under the video, <= 150 chars: one specific, easy question about the
+   topic that viewers can answer from their own life or opinion (e.g. "Would you have trusted a copper-wrapped ship
+   or a plain wooden one?"). No links, no hashtags, no "subscribe" / "follow" / "like", no facts the notes don't
+   support.
 
 ## Shots
 - {shots_min}-{shots_max} shots; each shot's text is 2-8 words (shot 0 up to 10) and is both the caption and the
@@ -338,7 +342,7 @@ nothing the DISPUTED part calls false or uncertain may be stated as fact):
 ## Story JSON (top level)
 {{"slug": "[a-z0-9-] <= 48 chars", "title": "...", "version": 2, "category": "{category_hint}", "format": "{fmt}",
  "music_mood": "...", "cast": {{"id": {{"look": "gus" | {{look keys}}}}}}, "beats": [ shots ], "summary": "...",
- "hashtags": ["#..." 3-5, never #Shorts], "sources": []}}
+ "comment": "...?", "hashtags": ["#..." 3-5, never #Shorts], "sources": []}}
 Each shot: {{"text", "say"?, "level"?, "set": {{"type", "mood"}}, "keep", "remove": [], "props": [{{"id", "type",
 "pos": [x,y,z], "rot"?: [deg,deg,deg], "scale"?, "anim"?, "delay"?}}], "chars": [{{"id", "pos", "facing", "pose",
 "expr", "talk", "enter"?, "motion"?}}], "signs": [{{"text", "pos", "style", "rot"?: [x,y,z], "delay"?}}],
@@ -489,7 +493,7 @@ def hook_check(s: dict, cfg: dict, log=print) -> list[str]:
 
 FACT = """### TASK: fact_check
 You are a strict fact-checker. Check every claim in this YouTube Short (narration, title, summary and the in-world
-sign texts) against the research notes. A claim fails when the notes don't support it, contradict it, or call it
+sign texts, first comment) against the research notes. A claim fails when the notes don't support it, contradict it, or call it
 disputed; a number fails when it differs from the notes; the title fails when the video doesn't pay it off or it
 misleads. Ignore style.
 
@@ -497,6 +501,7 @@ TITLE: {title}
 NARRATION: {narration}
 SIGNS: {signs}
 SUMMARY: {summary}
+FIRST COMMENT: {comment}
 
 RESEARCH NOTES:
 {notes}
@@ -515,7 +520,7 @@ def _signs(s: dict) -> list[str]:
 def fact_check(s: dict, notes: str, cfg: dict) -> dict:
     res = llm.generate_json(FACT.format(title=s.get("title", ""), narration=" ".join(b["text"] for b in s["beats"]),
                                         signs=" | ".join(_signs(s)) or "(none)", summary=s.get("summary", ""),
-                                        notes=notes.strip()), models(cfg), temperature=0.1)
+                                        comment=s.get("comment") or "(none)", notes=notes.strip()), models(cfg), temperature=0.1)
     if not isinstance(res, dict):
         return {"ok": False, "problems": ["fact-check returned no verdict"]}
     probs = [str(x) for x in res.get("problems") or []]

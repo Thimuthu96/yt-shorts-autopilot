@@ -206,3 +206,42 @@ def test_facebook_paused_in_config_skips_facebook_only():
     assert cfg["facebook"]["enabled"] is False
     assert "facebook.enabled is false" in M.platform_off("facebook", cfg)
     assert M.platform_off("youtube", cfg) == ""
+
+
+def _with_comment(env, monkeypatch, comment, result="C1"):
+    posted = []
+    fake = env["fake_make"]
+
+    def make(*a, **k):
+        made = fake(*a, **k)
+        if comment is not None:
+            made["story"]["comment"] = comment
+        return made
+    monkeypatch.setattr(M, "make_short", make)
+    monkeypatch.setattr(autopilot.youtube, "post_comment",
+                        lambda vid, text, log=print: posted.append((vid, text)) or result, raising=False)
+    return posted
+
+
+def test_first_comment_posted_after_upload(env, monkeypatch):
+    posted = _with_comment(env, monkeypatch, "Would you trust a lighthouse that never blinked?")
+    assert M.main(["--session", "short_a", "--scheduled", "--platforms", "youtube"]) == 0
+    assert posted == [("YT1", "Would you trust a lighthouse that never blinked?")]
+    assert History(M.HISTORY).data["videos"][-1]["comment_id"] == "C1"
+
+
+def test_no_comment_when_story_has_none_or_config_off(env, monkeypatch):
+    posted = _with_comment(env, monkeypatch, None)
+    assert M.main(["--session", "short_a", "--scheduled", "--platforms", "youtube"]) == 0
+    assert posted == []
+    env["cfg"]["upload"]["first_comment"] = False
+    posted = _with_comment(env, monkeypatch, "Any question?")
+    assert M.main(["--session", "short_b", "--scheduled", "--platforms", "youtube", "--force"]) == 0
+    assert posted == []
+
+
+def test_refused_comment_keeps_the_upload(env, monkeypatch):
+    _with_comment(env, monkeypatch, "Any question?", result=None)
+    assert M.main(["--session", "short_a", "--scheduled", "--platforms", "youtube"]) == 0
+    e = History(M.HISTORY).data["videos"][-1]
+    assert e["video_id"] == "YT1" and "comment_id" not in e

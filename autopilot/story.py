@@ -43,6 +43,24 @@ def gus_narration_problems(text: str) -> list[str]:
     return [p for p in rules.narration_problems(text) if not p.startswith(tuple(f"{r}:" for r in CRYPTO_ONLY))]
 
 
+COMMENT_MAX = 150
+COMMENT_BANNED = re.compile(r"https?://|www\.|\bsubscribe|\bfollow\b|\blike and\b|\bcheck out\b|\blink\b|#", re.I)
+
+
+def comment_problems(c) -> list[str]:
+    """The first comment: one short question to viewers, no links, no hashtags, no call to subscribe / like."""
+    if not isinstance(c, str) or not c.strip():
+        return ["must be a non-empty string"]
+    p = []
+    if len(c) > COMMENT_MAX:
+        p.append(f"{len(c)} chars (max {COMMENT_MAX})")
+    if "?" not in c:
+        p.append("must ask viewers a question")
+    if COMMENT_BANNED.search(c):
+        p.append("no links, hashtags or subscribe / follow / like requests")
+    return p
+
+
 def _num(x) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
@@ -211,6 +229,8 @@ def _validate(story: dict, catalog: dict) -> list[str]:
     summ = story["summary"]
     if not 1 <= len(re.findall(r"[.!?](?:\s|$)", summ)) <= 3 or len(summ) > 400:
         p.append("summary must be 1-3 sentences and at most 400 chars")
+    if "comment" in story:  # optional: the first comment posted under the video (a question to viewers)
+        p += [f"comment: {x}" for x in comment_problems(story["comment"])]
 
     lo, hi = (15, 40) if v2 else (4, 14)
     if not lo <= len(beats) <= hi:
