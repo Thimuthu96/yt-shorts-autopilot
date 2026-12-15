@@ -14,13 +14,49 @@ from pathlib import Path
 from autopilot import rules
 
 ROOT = Path(__file__).resolve().parent.parent
-FORMATS = ("explainer", "levels")
+FORMATS = ("explainer", "levels", "long")
 CRYPTO_ONLY = ("date/time", "price target", "10x", "buy/sell call")
 HALF_V1 = 0.22  # frame half-width / dist for v1 stories (fov 42); v2 reads the catalog (fov 60)
 HOOK_MAX_WORDS = 10
 # hard limits; the writer aims shorter (writer.TARGET_WORDS: ~32-40 s, higher average % viewed, Dec 2026 analytics)
 WORDS_MIN, WORDS_MAX = 90, 170
 MAX_CUTS = 2
+# format "long" (the 16:9 long-form series, ~7-11 min): chapters become the description's YouTube chapters
+LONG = {"words": (1000, 1800), "shots": (100, 380), "cuts": 14, "chapters": (4, 8), "chapter_shots": 10,
+        "chapter_title": 40}
+
+
+def limits(story: dict) -> dict:
+    """Word, shot and cut limits for the story's format."""
+    if story.get("format") == "long":
+        return {"words": LONG["words"], "shots": LONG["shots"], "cuts": LONG["cuts"]}
+    v2 = story.get("version") == 2
+    return {"words": (WORDS_MIN, WORDS_MAX), "shots": (15, 40) if v2 else (4, 14), "cuts": MAX_CUTS}
+
+
+def chapter_problems(story: dict) -> list[str]:
+    ch, n = story.get("chapters"), len(story.get("beats") or [])
+    if not isinstance(ch, list) or not all(isinstance(c, dict) for c in ch):
+        return ["long: chapters must be a list of {title, beat}"]
+    p = []
+    lo, hi = LONG["chapters"]
+    if not lo <= len(ch) <= hi:
+        p.append(f"long: {len(ch)} chapters (need {lo}-{hi})")
+    starts = [c.get("beat") for c in ch]
+    if any(not isinstance(b, int) or isinstance(b, bool) for b in starts):
+        return p + ["long: every chapter needs an int beat (the shot it opens on)"]
+    if starts and starts[0] != 0:
+        p.append("long: the first chapter opens on beat 0")
+    if any(b <= a for a, b in zip(starts, starts[1:])) or (starts and starts[-1] >= n):
+        p.append("long: chapter beats must increase and stay inside the shots")
+    for i, (a, b) in enumerate(zip(starts, starts[1:] + [n])):
+        if b - a < LONG["chapter_shots"]:
+            p.append(f"long: chapter {i + 1} has {b - a} shots (min {LONG['chapter_shots']})")
+    for i, c in enumerate(ch):
+        t = c.get("title")
+        if not isinstance(t, str) or not t.strip() or len(t) > LONG["chapter_title"]:
+            p.append(f"long: chapter {i + 1} title must be 1-{LONG['chapter_title']} chars")
+    return p
 
 
 def log(*a):
@@ -232,7 +268,8 @@ def _validate(story: dict, catalog: dict) -> list[str]:
     if "comment" in story:  # optional: the first comment posted under the video (a question to viewers)
         p += [f"comment: {x}" for x in comment_problems(story["comment"])]
 
-    lo, hi = (15, 40) if v2 else (4, 14)
+    fl = limits(story)
+    lo, hi = fl["shots"]
     if not lo <= len(beats) <= hi:
         p.append(f"{len(beats)} shots (need {lo}-{hi})")
     if story["format"] == "levels":
@@ -249,10 +286,13 @@ def _validate(story: dict, catalog: dict) -> list[str]:
         _look(p, cid, c.get("look"), cat)
 
     n = words(story)
-    if n < WORDS_MIN:
-        p.append(f"too short: {n} words ({WORDS_MIN}-{WORDS_MAX})")
-    elif n > WORDS_MAX:
-        p.append(f"too long: {n} words ({WORDS_MIN}-{WORDS_MAX})")
+    wlo, whi = fl["words"]
+    if n < wlo:
+        p.append(f"too short: {n} words ({wlo}-{whi})")
+    elif n > whi:
+        p.append(f"too long: {n} words ({wlo}-{whi})")
+    if story["format"] == "long":
+        p += chapter_problems(story)
     bad = gus_narration_problems(" ".join(spoken(b) for b in beats if "text" in b))
     p += [f"narration: {x}" for x in bad]
 
@@ -342,8 +382,8 @@ def _validate(story: dict, catalog: dict) -> list[str]:
                 if _vec(pos, 3) and abs(pos[0] - cam["target"][0]) > lim:
                     p.append(f"{L}: {c['id']} out of frame (x {pos[0]} vs target {cam['target'][0]}, limit ±{lim:.1f})")
         prev_chars = {c.get("id") for c in chars}
-    if v2 and cuts > MAX_CUTS:
-        p.append(f"too many cuts: {cuts} (max {MAX_CUTS})")
+    if v2 and cuts > fl["cuts"]:
+        p.append(f"too many cuts: {cuts} (max {fl['cuts']})")
 
     src = story["sources"]
     if len([s for s in src if str(s.get("url", "")).startswith("https://")]) < 2:
