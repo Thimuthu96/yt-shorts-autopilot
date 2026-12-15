@@ -1,0 +1,1349 @@
+{
+  "slug": "why-you-cant-tickle-yourself",
+  "title": "Why You Can't Tickle Yourself",
+  "version": 2,
+  "category": "psychology",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "scientist": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    },
+    "friend": {
+      "look": {
+        "costume": "plain",
+        "shirt": "#FF5733",
+        "pants": "#3357FF"
+      }
+    }
+  },
+  "summary": "You cannot tickle yourself because your brain's cerebellum predicts your own hand movements and alerts the touch-processing center in advance. This removes the element of surprise, which is essential for a tickle response.",
+  "hashtags": [
+    "#tickle",
+    "#brain",
+    "#psychology",
+    "#science",
+    "#tickling"
+  ],
+  "beats": [
+    {
+      "text": "Try to tickle your own ribs right now,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "cower",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "and almost nothing happens.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "neutral"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "That's your brain being clever.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -8,
+        "roll": 3
+      },
+      "transition": null
+    },
+    {
+      "text": "Every time you move,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            1.2,
+            1.2,
+            -2.2
+          ],
+          "scale": 1.0,
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "run_to",
+          "pos": [
+            0.4,
+            0,
+            -1.4
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "a part of your brain",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -1.8
+        ],
+        "dist": 4.0,
+        "height": 0.2,
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "called the cerebellum predicts",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "Cerebellum",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "Cerebellum",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 10,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "exactly what you'll feel.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "It warns the part of your brain",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "that handles touch.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "Touch Center",
+          "pos": [
+            0,
+            3.1,
+            -2.2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "Touch Center",
+          "style": "paper",
+          "pos": [
+            0,
+            3.1,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "neutral"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -1.8
+        ],
+        "dist": 3.8,
+        "height": 0.1,
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "So your own fingers",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "bring no surprise.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "And a tickle needs surprise.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "Surprise!",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "In 1998, scientists tested this",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "robot_crate",
+          "type": "crate",
+          "pos": [
+            1.0,
+            0,
+            -2.0
+          ],
+          "scale": 0.9
+        },
+        {
+          "id": "c1",
+          "type": "chair",
+          "pos": [
+            -1.2,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            0.6,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1998 Study",
+          "pos": [
+            -0.2,
+            3.3,
+            -2.2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1998 Study",
+          "style": "metal",
+          "pos": [
+            -0.2,
+            3.3,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "scientist",
+          "act": "point_at",
+          "id": "gus"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "scientist",
+        "look_at": "gus",
+        "angle": -10
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "with a tickling robot.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            1.0,
+            0.9,
+            -2.0
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            1.0,
+            0.9,
+            -2.0
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          1.0,
+          1.0,
+          -2.0
+        ],
+        "dist": 4.0,
+        "height": 0.0,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "People steered it with a joystick",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "look_at",
+          "id": "robot_crate"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "scientist",
+          "motion": "shake"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "scientist",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "to tickle themselves.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "cower"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "They couldn't make themselves laugh.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "When someone else tickles you,",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cloud1",
+          "type": "cloud",
+          "pos": [
+            0,
+            5,
+            -15
+          ],
+          "scale": 1.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "friend",
+          "pos": [
+            0.8,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "sly",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "friend",
+          "act": "run_to",
+          "pos": [
+            -0.1,
+            0,
+            -1.4
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "scared"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "friend",
+        "roll": 6
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "your brain can't predict",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "scared"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "the next touch.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "friend",
+          "act": "point_at",
+          "id": "gus"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -1.4
+        ],
+        "dist": 3.8,
+        "height": 0.1,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "That's when you squirm.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "You can't surprise yourself.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "cross",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "No Surprise",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "neutral"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "So go ahead, try it",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "one more time.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -5,
+        "roll": 4
+      },
+      "transition": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Tickling",
+      "title": "https://en.wikipedia.org/wiki/Tickling"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Cerebellum",
+      "title": "https://en.wikipedia.org/wiki/Cerebellum"
+    }
+  ],
+  "comment": "Who in your family is the most ticklish?",
+  "_stock": {
+    "topic_id": null,
+    "title_idea": null,
+    "category": null,
+    "angle": null,
+    "written_at": "2026-12-15T17:03:02+00:00",
+    "source": "sheet:d1b-cant-tickle-yourself.csv"
+  }
+}

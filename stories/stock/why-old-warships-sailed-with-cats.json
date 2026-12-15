@@ -1,0 +1,1239 @@
+{
+  "slug": "why-old-warships-sailed-with-cats",
+  "title": "Why Old Warships Sailed With Cats",
+  "version": 2,
+  "category": "history",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "cap"
+      }
+    },
+    "captain": {
+      "look": {
+        "costume": "officer",
+        "hat": "captain",
+        "prop": "spyglass"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Ship%27s_cat",
+      "title": "https://en.wikipedia.org/wiki/Ship%27s_cat"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Simon_(cat)",
+      "title": "https://en.wikipedia.org/wiki/Simon_(cat)"
+    }
+  ],
+  "summary": "Old warships sailed with cats because rats would otherwise overrun the food stores and spread disease. A good ship's cat hunted them day and night, and legendary mousers like Simon even survived combat wounds to earn top military medals.",
+  "hashtags": [
+    "#shipscat",
+    "#navalhistory",
+    "#cats",
+    "#history",
+    "#warships"
+  ],
+  "beats": [
+    {
+      "text": "If you sailed a wooden ship without a cat,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship1",
+          "type": "ship",
+          "pos": [
+            0.0,
+            -0.35,
+            -15.0
+          ],
+          "scale": 0.9
+        },
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            1.8,
+            0.0,
+            -1.5
+          ]
+        },
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.8,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            0.0,
+            0.0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "idle",
+          "expr": "worried",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "scared"
+        },
+        {
+          "at_word": 7,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "rats could eat your food",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "sailor",
+          "act": "cower"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "before you crossed the ocean.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "scared"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "Below deck, rats got into everything.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate2",
+          "type": "crate",
+          "pos": [
+            -1.2,
+            0.0,
+            -1.8
+          ]
+        },
+        {
+          "id": "barrel2",
+          "type": "barrel",
+          "pos": [
+            1.4,
+            0.0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.2,
+            0.0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "worried",
+          "talk": true,
+          "enter": "drop"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0.0,
+            0.5,
+            -1.8
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -12
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "They raided the food stores.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Their fleas carried plague.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rope1",
+          "type": "rope_coil",
+          "pos": [
+            -1.5,
+            0.0,
+            -1.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            0.5,
+            0.0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "scared",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.5,
+            2.0,
+            -1.4
+          ],
+          "scale": 0.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": 15,
+        "roll": 8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "So crews brought cats on board.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate3",
+          "type": "crate",
+          "pos": [
+            -1.0,
+            0.0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true,
+          "enter": "pop"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "MEOW",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "A good ship's cat",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "hunted rats day and night.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Sailors also believed cats were lucky,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -1.2,
+            0.0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "look_at",
+          "id": "sailor"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "sailor",
+        "roll": -3
+      },
+      "transition": null
+    },
+    {
+      "text": "and they took good care of them.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "wave"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "One cat, named Simon,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship1",
+          "type": "ship",
+          "pos": [
+            0.0,
+            -0.35,
+            -15.0
+          ],
+          "scale": 1.0
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0.0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "SIMON",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.5,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "served on the British warship HMS Amethyst.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "HMS AMETHYST",
+          "style": "plank",
+          "pos": [
+            0.0,
+            2.6,
+            -5.0
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "In 1949, a shell hit the ship",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cannon1",
+          "type": "cannon",
+          "pos": [
+            1.5,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "captain",
+          "pos": [
+            -0.5,
+            0.0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "shocked",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "explosion",
+          "at": [
+            2.0,
+            1.5,
+            -4.0
+          ],
+          "scale": 2.0
+        },
+        {
+          "type": "splinters",
+          "at": [
+            1.8,
+            1.2,
+            -3.5
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.2
+        },
+        {
+          "type": "impact",
+          "at": 0.3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.5
+        },
+        {
+          "at_word": 6,
+          "do": "motion",
+          "who": "captain",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "captain",
+        "angle": 20,
+        "roll": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and wounded him.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "captain",
+          "expr": "pain"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "captain",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "He recovered",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "barrel3",
+          "type": "barrel",
+          "pos": [
+            0.8,
+            0.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0.0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "happy",
+          "talk": true,
+          "enter": "pop"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -5
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and went straight back to hunting rats.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "Simon was awarded the Dickin Medal,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0.0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "DICKIN MEDAL",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.6,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.0,
+            1.8,
+            -1.8
+          ],
+          "scale": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "type": "ding",
+          "at": 0.5
+        }
+      ],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0,
+        "roll": -5
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "an honor for animals in war.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "He's still the only cat",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "ever to win it.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "That's why a smart captain",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate4",
+          "type": "crate",
+          "pos": [
+            -1.5,
+            0.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "captain",
+          "pos": [
+            0.0,
+            0.0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.5,
+            0.0,
+            -1.6
+          ],
+          "facing": "left",
+          "pose": "wave",
+          "expr": "happy",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "captain",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "captain",
+        "look_at": "gus",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "never sailed without one.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "captain",
+        "angle": -10
+      },
+      "transition": null
+    }
+  ],
+  "comment": "Would you trust a cat to guard your ship's food?",
+  "_stock": {
+    "topic_id": null,
+    "title_idea": null,
+    "category": null,
+    "angle": null,
+    "written_at": "2026-12-15T16:52:45+00:00",
+    "source": "sheet:d1a-ships-cats.csv"
+  }
+}

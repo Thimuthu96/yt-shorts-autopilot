@@ -1,0 +1,1079 @@
+{
+  "slug": "what-if-you-stood-in-a-vacuum",
+  "title": "What If You Stood in a Complete Vacuum",
+  "version": 2,
+  "category": "what_if",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "scientist": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "goggles",
+        "prop": "flask"
+      }
+    },
+    "observer": {
+      "look": {
+        "costume": "suit"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Vacuum",
+      "title": "Vacuum"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Boiling_point",
+      "title": "Boiling point"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Effect_of_spaceflight_on_the_human_body",
+      "title": "Effect of spaceflight on the human body"
+    }
+  ],
+  "summary": "If you stepped into a complete vacuum without a suit, your blood would not instantly explode because elastic blood vessels keep it contained. However, environmental pressure drops instantly, causing all surface moisture on your eyes and tongue to boil away at body temperature.",
+  "hashtags": [
+    "#Space",
+    "#ScienceFacts",
+    "#Vacuum",
+    "#HumanBody",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If your space helmet",
+      "level": 1,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": 0
+        }
+      ],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "shattered right now in space,",
+      "level": 1,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "pop",
+          "at": 0
+        }
+      ],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd face a total vacuum without a suit.",
+      "level": 1,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "0 ATM",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "ding",
+          "at": 4
+        }
+      ],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "NO MATTER",
+          "style": "metal",
+          "pos": [
+            0,
+            2.4,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -2
+        ],
+        "dist": 4,
+        "height": 0,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "A vacuum is defined",
+      "level": 2,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "scientist",
+          "act": "point_at",
+          "id": "jar1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scientist",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "as space entirely devoid of matter today.",
+      "level": 2,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "DEVOID OF MATTER",
+          "style": "chalk",
+          "pos": [
+            0,
+            3.5,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0,
+            1.2,
+            -2.2
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": 5
+        }
+      ],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0,
+            1.2,
+            -2.2
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -2.2
+        ],
+        "dist": 5,
+        "height": 0.5,
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Pressure drops far below normal levels here,",
+      "level": 3,
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            -0.8,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "observer",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "worried",
+          "talk": true,
+          "enter": "left",
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "LOW PRESSURE",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": 4
+        }
+      ],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "observer",
+          "act": "grab",
+          "prop": "lever1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "observer",
+        "angle": 12
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "changing how liquids boil away fast.",
+      "level": 3,
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0,
+            1.5,
+            -2
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "type": "crackle",
+          "at": 3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0,
+            1.5,
+            -2
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1,
+          -2
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": -20
+      },
+      "transition": null
+    },
+    {
+      "text": "Research into human spaceflight",
+      "level": 4,
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": "drop",
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "SPACEFLIGHT",
+          "style": "paper",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "pop",
+          "at": 3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "shows the human body reacts",
+      "level": 4,
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "HEALTH DATA",
+          "style": "chalk",
+          "pos": [
+            0,
+            3.5,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "in unexpected ways right now.",
+      "level": 4,
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "ding",
+          "at": 2
+        }
+      ],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -1.5
+        ],
+        "dist": 3.5,
+        "height": 0.3,
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "Your blood stays contained",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "scientist",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "pop",
+          "at": 3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "scientist",
+        "angle": 0
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "inside elastic blood vessels safely,",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "ELASTIC VESSELS",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "ding",
+          "at": 3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "scientist",
+          "motion": "bob"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "scientist",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "so it won't instantly explode here.",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "NO EXPLOSION",
+          "style": "chalk",
+          "pos": [
+            0,
+            3.2,
+            -2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "pop",
+          "at": 3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "scientist",
+          "expr": "smug"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -1.5
+        ],
+        "dist": 4,
+        "height": 0.2,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Saliva on your tongue",
+      "level": 6,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": false,
+          "enter": "left",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": 3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "cower"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "scientist",
+        "look_at": "gus",
+        "angle": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "and tears on your eyes today",
+      "level": 6,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            -0.8,
+            1.9,
+            -1.4
+          ],
+          "scale": 0.5
+        },
+        {
+          "type": "steam",
+          "at": [
+            -0.9,
+            2.1,
+            -1.4
+          ],
+          "scale": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "type": "crackle",
+          "at": 4
+        }
+      ],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.8,
+          1.8,
+          -1.4
+        ],
+        "dist": 3,
+        "height": 0.4,
+        "angle": -20
+      },
+      "transition": null
+    },
+    {
+      "text": "will immediately turn to gas",
+      "level": 7,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "GAS STATE",
+          "style": "metal",
+          "pos": [
+            -0.8,
+            3.2,
+            -1.4
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            -0.8,
+            2.2,
+            -1.4
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": 4
+        }
+      ],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "and boil away at body temperature!",
+      "level": 7,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "BOILS INSTANTLY",
+          "style": "chalk",
+          "pos": [
+            -0.8,
+            3.5,
+            -1.4
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            -0.8,
+            1.8,
+            -1.4
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 5
+        }
+      ],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0,
+        "roll": 10
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "what-if-you-stood-in-a-complete-vacuum",
+    "title_idea": "What If You Stood in a Complete Vacuum",
+    "category": "what_if",
+    "angle": "If you stepped into a complete vacuum without a suit, your blood wouldn't instantly explode, but all surface moisture on your tongue and eyes would boil away instantly.",
+    "written_at": "2026-12-15T17:25:16+00:00",
+    "source": "writer"
+  }
+}

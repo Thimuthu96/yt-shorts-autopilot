@@ -1,5 +1,5 @@
 # Gus Explains topic queue (autopilot/topics.py). The daily run takes the next queued topic;
-# status: queued | used | failed. Refilled by Gemini when fewer than gus.min_backlog are queued.
+# status: queued | stocked | used | failed. Refilled by Gemini when fewer than gus.min_backlog are queued.
 - id: navy-daily-rum
   title_idea: Why Navies Handed Out Rum Every Day
   category: history
@@ -908,9 +908,9 @@
   format: explainer
   angle: If you swapped all your daily drinking water with heavy water, the extra neutron in its hydrogen atoms
     would slow down your body's cell division until key organs failed.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-15'
+  reason: 'invalid story: 14 shots (need 15-40); too short: 79 words (90-170)'
 - id: why-train-tracks-sit-on-loose-gravel
   title_idea: Why Train Tracks Sit on Loose Gravel
   category: engineering
@@ -971,6 +971,6 @@
   format: explainer
   angle: If you stepped into a complete vacuum without a suit, your blood wouldn't instantly explode, but all surface
     moisture on your tongue and eyes would boil away instantly.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-15'
   reason: null
