@@ -61,12 +61,13 @@ async function main() {
     await page.evaluate(([s, t]) => window.setup(s, t), [story, tl]);
     const CLIP = { x: 0, y: 0, width: W, height: H };
     const at = (t) => page.evaluate((x) => window.renderAt(x), t);
+    const step = (t) => page.evaluate((x) => window.renderAt(x, false), t);
 
     if (stills) {
       // renderAt is stateful (beat changes), so walk forward through time at a coarse step
       let cur = 0;
       for (const T of stills.split(",").map(Number).sort((a, b) => a - b)) {
-        for (; cur < T; cur += 5 / tl.fps) { frame = Math.round(cur * tl.fps); await at(cur); }
+        for (; cur < T; cur += 5 / tl.fps) { frame = Math.round(cur * tl.fps); await step(cur); }
         frame = Math.round(T * tl.fps); await at(T); cur = T;
         await page.screenshot({ clip: CLIP, path: path.join(out, `still_${T.toFixed(1)}.jpg`), type: "jpeg", quality: 90, timeout: 180000 });
         console.log("still", T);
@@ -78,7 +79,7 @@ async function main() {
     const first = Math.max(0, parseInt(arg("from") || "0", 10)), n = Math.min(total, parseInt(arg("to") || String(total), 10));
     const name = arg("name") || "video.mp4";
     // the engine is stateful at shot changes: walk it up to the chunk's first frame (no screenshots)
-    for (frame = 0; frame < first; frame += 5) await at(frame / fps);
+    for (frame = 0; frame < first; frame += 5) await step(frame / fps);
     const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
       "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "60", "-pix_fmt", "yuv420p", path.join(out, name)], { stdio: ["pipe", "inherit", "inherit"] });
     const closed = new Promise((r) => ff.on("close", r));

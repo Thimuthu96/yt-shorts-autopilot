@@ -309,7 +309,8 @@ window.setup = async (story, timeline) => {
   return true;
 };
 
-window.renderAt = (t) => {
+// draw = false: advance the state only (render.js walks a chunk's start this way: same state, no WebGL frame)
+window.renderAt = (t, draw = true) => {
   let i = TL.beats.findIndex((b, k) => t < (k + 1 < TL.beats.length ? TL.beats[k + 1].start : Infinity));
   if (i < 0) i = TL.beats.length - 1;
   if (i !== beatIdx) { beatIdx = i; applyBeat(i); }
@@ -336,6 +337,7 @@ window.renderAt = (t) => {
   }
   const mouth = (TL.mouth || [])[Math.round(t * (TL.fps || 30))] || 0;
   chars.forEach(({ c }, id) => { c.frame(now.chars.get(id), t, mouth); c.faceCamera(camera); });
+  if (!draw) return true;
   renderer.render(scene, camera);
   drawBlur(whip);
   return true;
