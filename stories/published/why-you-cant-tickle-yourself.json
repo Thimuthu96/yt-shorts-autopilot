@@ -1337,13 +1337,5 @@
       "title": "https://en.wikipedia.org/wiki/Cerebellum"
     }
   ],
-  "comment": "Who in your family is the most ticklish?",
-  "_stock": {
-    "topic_id": null,
-    "title_idea": null,
-    "category": null,
-    "angle": null,
-    "written_at": "2026-12-15T17:03:02+00:00",
-    "source": "sheet:d1b-cant-tickle-yourself.csv"
-  }
+  "comment": "Who in your family is the most ticklish?"
 }

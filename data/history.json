@@ -705,6 +705,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "brief_date": "2026-12-15",
+      "published_at": "2026-12-15T22:42:48+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-you-cant-tickle-yourself",
+      "title": "Why You Can't Tickle Yourself",
+      "category": "psychology",
+      "format": "explainer",
+      "topic_id": null,
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 32.5,
+      "source": "stock",
+      "video_id": "IDwVPb8np-k",
+      "comment_id": "Ugyrnvci9dlqgeXfm214AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
