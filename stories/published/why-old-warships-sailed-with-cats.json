@@ -1227,13 +1227,5 @@
       "transition": null
     }
   ],
-  "comment": "Would you trust a cat to guard your ship's food?",
-  "_stock": {
-    "topic_id": null,
-    "title_idea": null,
-    "category": null,
-    "angle": null,
-    "written_at": "2026-12-15T16:52:45+00:00",
-    "source": "sheet:d1a-ships-cats.csv"
-  }
+  "comment": "Would you trust a cat to guard your ship's food?"
 }
