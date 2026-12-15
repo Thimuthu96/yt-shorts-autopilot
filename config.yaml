@@ -89,6 +89,7 @@ upload:
 # video (Actions → "Gus Explains long video" → Run workflow, no_upload ticked) and approves it.
 longform:
   enabled: false
+  publish_utc: "16:30"      # timed runs write at 08:15 UTC (fresh Gemini quota) and go public at this time
   max_seconds: 720          # narration over this, even re-recorded faster → the topic fails
   frames_per_chunk: 2400    # 80 s of video per render job (~30 min on a runner at ~0.75 s / frame)
   max_chunks: 10            # the matrix width; longer videos get bigger chunks

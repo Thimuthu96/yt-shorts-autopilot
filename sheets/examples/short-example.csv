@@ -1,0 +1,28 @@
+field,text
+format,short
+title,Why Lighthouses Flash in Patterns
+category,engineering
+source,https://en.wikipedia.org/wiki/Light_characteristic
+source,https://en.wikipedia.org/wiki/Fresnel_lens
+source,https://en.wikipedia.org/wiki/Lighthouse
+source,https://nauticalcharts.noaa.gov/publications/us-chart-1.html
+comment,Which flash pattern would you give your own lighthouse?
+hashtag,#lighthouse
+hashtag,#sailing
+hashtag,#engineering
+line,"If your captain mixed up two lighthouses at night, you'd hit the rocks before morning."
+line,"From the sea, every lighthouse is just one dot of light."
+line,So each one blinks its own code.
+line,"This one flashes twice, goes dark, and repeats every ten seconds."
+line,"It's printed right on the chart: two flashes, ten seconds."
+line,The next one flashes once.
+line,Another flashes three times.
+line,"Count the flashes, time the dark, and you know exactly where you are."
+line,But a bare lamp fades out at sea.
+line,"So in 1823, Augustin Fresnel's lens wrapped the lamp in rings of glass."
+line,Every ring bends the light into one tight beam that ships could see over twenty miles out.
+line,Then the keeper made it spin.
+line,"He wound the clockwork, sometimes every two hours, and falling weights turned the lens."
+line,Each sweep of the beam is one flash to the ship.
+line,"Mix up two lighthouses, and the rocks are waiting."
+line,"Count the code, and you're home by morning."
