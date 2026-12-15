@@ -53,7 +53,8 @@ jobs:
           shopt -s nullglob
           new=(output/*/stock/*.json)
           changes=(output/*/backlog_changes.json)
-          if [ ${#new[@]} -eq 0 ] && [ ${#changes[@]} -eq 0 ]; then echo "Nothing written, nothing to save"; exit 0; fi
+          sheets_done=(output/*/sheets_done.json)      # owner sheets staged (→ sheets/done/) or rejected (→ sheets/failed/)
+          if [ ${#new[@]} -eq 0 ] && [ ${#changes[@]} -eq 0 ] && [ ${#sheets_done[@]} -eq 0 ]; then echo "Nothing written, nothing to save"; exit 0; fi
           git config user.name "gus-explains-autopilot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
@@ -61,7 +62,9 @@ jobs:
             git reset -q --hard "origin/$GITHUB_REF_NAME"
             if [ ${#new[@]} -gt 0 ]; then python -m autopilot.stock add "${new[@]}"; fi
             if [ ${#changes[@]} -gt 0 ]; then python -m autopilot.topics apply "${changes[@]}"; fi
+            if [ ${#sheets_done[@]} -gt 0 ]; then python -m autopilot.sheets done "${sheets_done[@]}"; fi
             git add topics/backlog.yaml
+            if [ -d sheets ]; then git add -A sheets/; fi
             if [ -d stories/stock ]; then git add -A stories/stock/; fi
             if git diff --cached --quiet; then echo "Stock already up to date"; exit 0; fi
             git commit -qm "Stock stories written ahead"

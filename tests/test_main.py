@@ -32,6 +32,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(M, "OUTPUT", tmp_path / "output")
     monkeypatch.setattr(M, "PUBLISHED", tmp_path / "published")
     monkeypatch.setattr(M, "STOCK", tmp_path / "stock")
+    monkeypatch.setattr(M, "SHEETS", tmp_path / "sheets")
     monkeypatch.setattr(M, "now_utc", lambda: DUE)
     monkeypatch.setattr(M, "platform_off", lambda plat, cfg: "")
 

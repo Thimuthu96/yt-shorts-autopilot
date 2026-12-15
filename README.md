@@ -179,6 +179,11 @@ units, so a run deletes at most `--max` (default 150 ≈ 7,500 units) YouTube it
 it reports nothing left. **Finish the deletion before you set `gus.enabled: true`**, so it never takes the quota the
 day's uploads need.
 
+## Your own scripts (Excel)
+
+Write a Short's or a long video's words yourself in Excel and the autopilot only stages, voices, renders and
+uploads them: a fraction of the Gemini quota, and your angle. Steps, row names and templates: `sheets/README.md`.
+
 ## Long-form series (weekly 16:9 video, off until you approve it)
 
 One 7-10 minute landscape video a week, for watch hours (YouTube Partner Program counts long-form hours, not
@@ -189,8 +194,8 @@ stitched Shorts), rendered by parallel jobs and uploaded with a custom thumbnail
    about 1.5 hours.
 2. Download the `long-video-<n>` artifact: watch `long.mp4` all the way, look at `thumbnail.jpg`, read
    `metadata.json` (chapters, sources).
-3. Happy: set `longform.enabled: true` in `config.yaml`, commit, push. The weekly run (Saturdays 15:00 UTC, up
-   ~16:30 UTC) then uploads; a manual run with `no_upload` unticked uploads at once.
+3. Happy: set `longform.enabled: true` in `config.yaml`, commit, push. The weekly run (Saturdays 08:15 UTC, right after Gemini's
+   daily quota reset; retry 11:15) uploads it private and it goes public at 16:30 UTC then uploads; a manual run with `no_upload` unticked uploads at once.
 4. After a few weeks, check the long videos' average view duration in YouTube Studio (under ~35 %: ask for shorter
    chapters). Topics: `topics/long_backlog.yaml` (Gemini refills it).
 

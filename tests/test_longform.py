@@ -221,6 +221,14 @@ def test_timed_run_stops_while_disabled(tmp_path):
     assert "longform.enabled is false" in msgs[0]
 
 
+def test_timed_upload_goes_public_at_publish_time():
+    cfg = {**CFG, "upload": {**CFG["upload"], "privacy_status": "public", "review_window_hours": 0}}
+    morning = datetime(2026, 12, 19, 9, 30, tzinfo=timezone.utc)
+    assert L.publish_cfg(cfg, morning, log=lambda m: None)["upload"]["review_window_hours"] == 7.0
+    late = datetime(2026, 12, 19, 16, 20, tzinfo=timezone.utc)
+    assert L.publish_cfg(cfg, late, log=lambda m: None) is cfg  # too close: public at once
+
+
 def test_recent_long_video_blocks_the_week(tmp_path):
     from autopilot.history import History
     p = tmp_path / "h.json"
