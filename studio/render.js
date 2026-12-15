@@ -1,6 +1,6 @@
 // Usage:
 //   node studio/render.js <story.json> --timeline <timeline.json> --out <dir> [--stills t1,t2] [--scale 0.5]
-//        [--landscape] [--from N --to M --name chunk_00.mp4]
+//        [--landscape] [--from N --to M --name chunk_00.mp4] [--no-captions]
 // Writes <dir>/video.mp4 (silent), or <dir>/still_<t>.jpg per requested time.
 // --landscape: the 16:9 long-form frame (1920 x 1080, subtitles). --from / --to: only frames [N, M) (a chunk of a long
 // video rendered in parallel; the engine is first walked up to N, as for stills), written to --name.
@@ -15,6 +15,7 @@ const STUDIO = __dirname;
 const REPO = path.resolve(STUDIO, "..");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".ttf": "font/ttf", ".woff2": "font/woff2", ".json": "application/json" };
 const LAND = process.argv.includes("--landscape");
+const NOCAP = process.argv.includes("--no-captions"); // stills without captions (the long video's thumbnail)
 const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920;
 
 function arg(name) {
@@ -56,7 +57,7 @@ async function main() {
       if ((m.type() === "error" || m.type() === "warning") && !m.text().includes("GL Driver Message")) console.error("[page]", m.text());
     });
     page.on("pageerror", (e) => console.error("[pageerror]", e.message));
-    await page.goto(`http://127.0.0.1:${srv.address().port}/engine/index.html?aa=1&scale=${scale}${LAND ? "&orient=landscape" : ""}`);
+    await page.goto(`http://127.0.0.1:${srv.address().port}/engine/index.html?aa=1&scale=${scale}${LAND ? "&orient=landscape" : ""}${NOCAP ? "&cap=0" : ""}`);
     await page.waitForFunction(() => window.ENGINE_READY === true, null, { timeout: 30000 });
     await page.evaluate(([s, t]) => window.setup(s, t), [story, tl]);
     const CLIP = { x: 0, y: 0, width: W, height: H };

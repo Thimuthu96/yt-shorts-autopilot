@@ -15,6 +15,7 @@ const Q = Object.fromEntries(new URLSearchParams(location.search));
 // orient=landscape: the 16:9 long-form frame (1920 x 1080) with a narrower lens (LAND_FOV x the story's fov, so the
 // presets, sized for 9:16, frame people about as tall in the frame) and one-line subtitles instead of word captions
 const LAND = Q.orient === "landscape";
+const CAPS = Q.cap !== "0"; // cap=0: no captions / subtitles (the long video's thumbnail frame)
 const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920;
 export const LAND_FOV = 0.72;
 for (const el of document.querySelectorAll("#stage, #c, #blur, #cap")) { el.style.width = W + "px"; el.style.height = H + "px"; }
@@ -328,7 +329,9 @@ window.renderAt = (t, draw = true) => {
   const pose = poseAt(i, t);
   placeCamera(camera, LAND ? { ...pose, fov: pose.fov * LAND_FOV } : pose, { shake: now.shake, whip });
   applyIris(irisAt(t));
-  if (LAND) {
+  if (!CAPS) {
+    // no caption layer
+  } else if (LAND) {
     const line = captionLine(TL, t);
     if (line !== capWord) { capWord = line; drawSubtitle(capCtx, line, W, H); }
   } else {
