@@ -18,6 +18,7 @@ from googleapiclient.http import MediaFileUpload
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 MANAGE_SCOPES = SCOPES + ["https://www.googleapis.com/auth/youtube",  # delete videos (scripts/delete_old_content.py)
+                          "https://www.googleapis.com/auth/youtube.force-ssl",  # post a comment (commentThreads)
                           "https://www.googleapis.com/auth/yt-analytics.readonly"]
 PUBLISH_AT = "%Y-%m-%dT%H:%M:%S.000Z"
 QUOTA_MESSAGE = ("YouTube upload limit reached for today (the API allows about 6 uploads a day: 1,600 of "
