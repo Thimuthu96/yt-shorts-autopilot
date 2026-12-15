@@ -101,7 +101,7 @@ def _edge(scenes: list[dict], voice: str, rate: str, workdir: Path, log, pauses:
     """edge-tts for every scene, or None when a scene still fails after all EDGE_WAITS or the retries would pass
     EDGE_BUDGET."""
     out, started = [], time.monotonic()
-    budget = EDGE_BUDGET + 2 * max(0, len(scenes) - 40)  # a long video's own synthesis time (2 s a shot) on top
+    budget = EDGE_BUDGET + 5 * max(0, len(scenes) - 40)  # a long video's own synthesis time (~4-5 s a shot) on top
     for i, scene in enumerate(scenes):
         text = _spoken(scene, pauses)
         mp3 = workdir / f"voice_{i:02d}.mp3"
