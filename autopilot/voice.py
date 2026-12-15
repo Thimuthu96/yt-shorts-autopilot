@@ -23,7 +23,10 @@ import edge_tts
 
 from .media import probe_duration, run
 
-EDGE_WAITS = (0, 10, 30, 60)  # seconds before each edge-tts attempt (~100 s per scene before falling back)
+EDGE_WAITS = (0, 4, 15, 45)  # seconds before each edge-tts attempt (~65 s per scene before falling back)
+# all of edge-tts for one video: past this, the rest is voiced by Piper (one run lost 18 min to close-code-1006
+# retries on 2026-12-13 and the job ran out of time mid-render)
+EDGE_BUDGET = 10 * 60
 PIPER_DIR = Path(os.environ.get("PIPER_VOICES", Path.home() / ".cache" / "piper"))
 _edge_down = False  # set once edge-tts failed in this run: later calls (e.g. a faster re-record) use Piper
 
@@ -95,14 +98,18 @@ def _spoken(scene: dict, pauses: bool) -> str:
 
 
 def _edge(scenes: list[dict], voice: str, rate: str, workdir: Path, log, pauses: bool = False) -> list[dict] | None:
-    """edge-tts for every scene, or None when a scene still fails after all EDGE_WAITS."""
-    out = []
+    """edge-tts for every scene, or None when a scene still fails after all EDGE_WAITS or the retries would pass
+    EDGE_BUDGET."""
+    out, started = [], time.monotonic()
     for i, scene in enumerate(scenes):
         text = _spoken(scene, pauses)
         mp3 = workdir / f"voice_{i:02d}.mp3"
         wav = workdir / f"voice_{i:02d}.wav"
         for attempt, wait in enumerate(EDGE_WAITS):
             if wait:
+                if time.monotonic() - started + wait > EDGE_BUDGET:
+                    log(f"TTS: edge-tts retries passed {EDGE_BUDGET // 60} min, using the fallback voice")
+                    return None
                 time.sleep(wait)
             try:
                 words = asyncio.run(_speak(text, voice, rate, mp3))
