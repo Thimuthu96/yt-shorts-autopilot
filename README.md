@@ -179,6 +179,21 @@ units, so a run deletes at most `--max` (default 150 ≈ 7,500 units) YouTube it
 it reports nothing left. **Finish the deletion before you set `gus.enabled: true`**, so it never takes the quota the
 day's uploads need.
 
+## Long-form series (weekly 16:9 video, off until you approve it)
+
+One 7-10 minute landscape video a week, for watch hours (YouTube Partner Program counts long-form hours, not
+Shorts). Design: `docs/superpowers/specs/2026-12-15-long-form-series.md`. It is written fresh in chapters (not
+stitched Shorts), rendered by parallel jobs and uploaded with a custom thumbnail and YouTube chapters.
+
+1. Actions → **Gus Explains long video** → Run workflow (leave `no_upload` ticked; optionally a `topic`). It takes
+   about 1.5 hours.
+2. Download the `long-video-<n>` artifact: watch `long.mp4` all the way, look at `thumbnail.jpg`, read
+   `metadata.json` (chapters, sources).
+3. Happy: set `longform.enabled: true` in `config.yaml`, commit, push. The weekly run (Saturdays 15:00 UTC, up
+   ~16:30 UTC) then uploads; a manual run with `no_upload` unticked uploads at once.
+4. After a few weeks, check the long videos' average view duration in YouTube Studio (under ~35 %: ask for shorter
+   chapters). Topics: `topics/long_backlog.yaml` (Gemini refills it).
+
 ## Settings you'll likely change (`config.yaml`)
 
 | Setting | What it does |
@@ -189,6 +204,7 @@ day's uploads need.
 | `video.music_db` | music level under the voice |
 | `upload.review_window_hours` | `0` = public at once; e.g. `6` = private for 6 h so you can check it, then public |
 | `facebook.enabled` | Facebook on / off |
+| `longform.enabled` | the weekly long video on / off (after you approved a test video) |
 | Posting times | change all of: `start_utc`, the cron-job.org job (`setup_cronjobs.py`), the backup `cron` line in `.github/workflows/autopilot.yml` and the matching string in its `EDITION:` line and `concurrency.group` |
 | Topics | add your own to `topics/backlog.yaml` (status `queued`), or use the `topic` input of a manual run |
 
