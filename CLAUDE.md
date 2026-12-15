@@ -40,7 +40,8 @@ topics/backlog.yaml → topics.next_topic()   first queued topic whose category 
                         → short.mp4 (YouTube mix) + short_fb.mp4 (Facebook mix); thumbnail.jpg = frame 0
 → metadata.build()      title, description (hook line → summary → Sources → music attribution → disclosure once →
                         3-5 hashtags, #Shorts last), tags, category 27; reel_caption: no links, no #Shorts
-→ main.publish()        youtube.upload + set_thumbnail (refusal ignored) · facebook.publish_reel; one platform's failure
+→ main.publish()        youtube.upload + set_thumbnail (refusal ignored) + post_comment (the story's "comment"
+                        question, upload.first_comment; refusal logged) · facebook.publish_reel; one platform's failure
                         never blocks the other (the run exits 1 if any failed)
 → output/<stamp>-<session>/  history_entry.json, backlog_changes.json, story.json → the workflow's Save step merges
                         them into data/history.json, topics/backlog.yaml and stories/published/<slug>.json
@@ -89,7 +90,9 @@ Backlog refill: after a publish, fewer than `gus.min_backlog` (10) queued topics
 - **History saving** is safe with parallel runs: the Save step (always) resets to `origin/main`, runs
   `python -m autopilot.history add`, `python -m autopilot.history stories`, `python -m autopilot.topics apply`, commits
   `data/history.json topics/backlog.yaml stories/published/` and retries the push 5×. Run artifacts are kept 7 days.
-- Quotas: YouTube 2 uploads/day ≈ 3,200 of 10,000 units; Facebook 2 of 30 API Reels / Page / 24 h.
+- OAuth: YT_REFRESH_TOKEN was re-made 2026-12-15 with `get_token.py --manage-scopes` (upload, youtube,
+  youtube.force-ssl for comments, yt-analytics.readonly). stock.yml gets the YT secrets only to read analytics.
+- Quotas: YouTube 2 uploads/day ≈ 3,200 of 10,000 units (+ 50 per first comment); Facebook 2 of 30 API Reels / Page / 24 h.
 
 ## Story format v2 (`stories/*.json`; validated by `autopilot/story.py` against `studio/catalog.json`)
 
@@ -116,6 +119,8 @@ main.py                   orchestration + CLI: --session short_a|short_b, --plat
                           --no-upload, --story PATH, --topic TEXT; make_short, publish, refill, save_backlog
 config.yaml               channel, gus (gate, backlog sizes), llm, sessions, voice, video, facebook, upload
 autopilot/topics.py       backlog queue (queued | stocked | used | failed), rotation, mark, add (refill), changes / apply
+autopilot/analytics.py    category weights from each Short's views (YouTube Analytics, yt-analytics.readonly); None
+                          on any failure → backlog order. topics.next_topic gives the most under-served category first
 autopilot/stock.py        stories written ahead: items, pick (valid, not published, rotation), put, add / done CLI
 autopilot/writer.py       Gemini research → story → validate → hook check → fact-check; check_url; propose_topics
 autopilot/llm.py          Gemini REST client: generate_json, generate_text (grounding), model fallback; 429 by quotaId

@@ -26,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from autopilot import metadata, soundtrack, stock, studio, timeline, topics, writer
+from autopilot import analytics, metadata, soundtrack, stock, studio, timeline, topics, writer
 from autopilot import story as story_mod
 from autopilot.history import ID_KEYS, PLATFORM_IDS, History
 
@@ -127,17 +127,18 @@ def _write_story(cfg, history, date, catalog, topic_text, workdir, log, persist=
     vcfg, max_s = cfg["voice"], float((cfg.get("video") or {}).get("max_seconds", 60))
     backlog = None if topic_text else topics.load(BACKLOG)
     before = None if backlog is None else [dict(e) for e in backlog]
+    weights = None if topic_text else analytics.category_weights(history, cfg, log)
     refilled, tried = False, 0
     for tried in range(1, int(gus.get("max_topics", 3)) + 1):
         if topic_text:
             topic = _manual_topic(topic_text)
         else:
-            topic = topics.next_topic(backlog, history.titles(), history.stories(), log=log)
+            topic = topics.next_topic(backlog, history.titles(), history.stories(), log=log, weights=weights)
             if topic is None and not refilled:
                 log("The topic backlog has no usable queued topic; asking Gemini for more.")
                 refill(cfg, history, backlog, log, persist, before, workdir)
                 refilled = True
-                topic = topics.next_topic(backlog, history.titles(), history.stories(), log=log)
+                topic = topics.next_topic(backlog, history.titles(), history.stories(), log=log, weights=weights)
             if topic is None:
                 raise RuntimeError("the topic backlog has no usable queued topic")
         log(f"Topic {tried}: {topic.title_idea} ({topic.category or 'any category'}, {topic.format})")
@@ -327,12 +328,13 @@ def stock_run(cfg: dict, history: History, log=log) -> int:
     taken = {s.get("slug") for _, s in have}
     written = failed = 0
     refilled = False
+    weights = analytics.category_weights(history, cfg, log)
     while written < need and failed < max_failed:
-        topic = topics.next_topic(backlog, titles, recent, log=log)
+        topic = topics.next_topic(backlog, titles, recent, log=log, weights=weights)
         if topic is None and not refilled:
             refill(cfg, history, backlog, log, True, before, workdir)
             refilled = True
-            topic = topics.next_topic(backlog, titles, recent, log=log)
+            topic = topics.next_topic(backlog, titles, recent, log=log, weights=weights)
         if topic is None:
             log("Stock: no usable queued topic left")
             break

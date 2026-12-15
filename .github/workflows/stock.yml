@@ -37,6 +37,10 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # read-only use: the channel's views for the topic order (analytics.py asks only for yt-analytics.readonly)
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           SCHEDULED: ${{ github.event_name == 'schedule' && 'true' || '' }}
         run: |
           args=(--stock)

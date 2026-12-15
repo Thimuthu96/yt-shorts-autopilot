@@ -4,11 +4,12 @@
     Topic(id, title_idea, category, format, angle)
     load(path) -> list[dict]                     the backlog entries ([] when the file is missing)
     save(path, backlog)
-    next_topic(backlog, history_titles, recent) -> Topic | None
+    next_topic(backlog, history_titles, recent, weights=None) -> Topic | None
                                                  first queued topic that differs in category from the last
                                                  published video, isn't a second `levels` in a row, and whose
                                                  title isn't a near-copy (token Jaccard >= 0.6) of a past title;
-                                                 none passes rotation → the first non-duplicate (logged)
+                                                 none passes rotation → the first non-duplicate (logged);
+                                                 with analytics weights, the most under-served category first
     mark(backlog, id, status, reason=None, date=None)   status queued | stocked | used | failed
     needs_refill(backlog, minimum=10) -> bool    fewer than `minimum` queued
     add(backlog, proposals, history_titles, log) -> int   append writer.propose_topics results as queued
@@ -32,6 +33,7 @@ CATEGORIES = ("history", "engineering", "science", "psychology", "laws_jobs_cust
 FORMATS = ("explainer", "levels")
 STATUSES = ("queued", "stocked", "used", "failed")  # stocked = written ahead, waiting in stories/stock/
 SIMILAR = 0.6
+RECENT_N = 20  # videos the weighted category shares are measured over
 MARK_FIELDS = ("status", "reason", "used_on")
 BACKLOG = Path(__file__).resolve().parents[1] / "topics" / "backlog.yaml"
 
@@ -90,7 +92,18 @@ def _topic(e: dict) -> Topic:
                  str(e.get("angle", "")))
 
 
-def next_topic(backlog: list[dict], history_titles: list[str], recent: list[dict], log=log) -> Topic | None:
+def deficits(weights: dict, recent: list[dict], n: int = RECENT_N) -> dict[str, float]:
+    """How far each category is below its weighted share of the last `n` videos (positive = owed a video)."""
+    window = [r.get("category") for r in recent[-n:]]
+    total = sum(weights.values()) or 1
+    size = max(len(window), 1)
+    return {c: w / total * size - window.count(c) for c, w in weights.items()}
+
+
+def next_topic(backlog: list[dict], history_titles: list[str], recent: list[dict], log=log,
+               weights: dict | None = None) -> Topic | None:
+    """`weights` (analytics.category_weights): among the topics that keep the rotation, the one whose category is
+    furthest below its weighted share of the recent videos goes first (backlog order breaks ties)."""
     last = recent[-1] if recent else {}
     last_cat, last_fmt = last.get("category"), last.get("format")
     fresh = []
@@ -102,12 +115,18 @@ def next_topic(backlog: list[dict], history_titles: list[str], recent: list[dict
             log(f"topics: {e['id']} skipped, too close to the published title {dup!r}")
             continue
         fresh.append(e)
-    for e in fresh:
-        if last_cat and e.get("category") == last_cat:
-            continue
-        if last_fmt == "levels" and e.get("format") == "levels":
-            continue
+    ok = [e for e in fresh if not (last_cat and e.get("category") == last_cat)
+          and not (last_fmt == "levels" and e.get("format") == "levels")]
+    if ok and weights:
+        d = deficits(weights, recent)
+        best = max(range(len(ok)), key=lambda i: (round(d.get(ok[i].get("category"), 0.0), 6), -i))
+        e = ok[best]
+        if best:
+            log(f"topics: {e['id']} first: {e.get('category')} is owed {d.get(e.get('category'), 0):.1f} videos "
+                "by the analytics weights")
         return _topic(e)
+    if ok:
+        return _topic(ok[0])
     if fresh:
         log(f"topics: rotation relaxed, every queued topic follows a {last_cat} / {last_fmt} video")
         return _topic(fresh[0])

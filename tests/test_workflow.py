@@ -46,7 +46,8 @@ def test_stock_workflow_writes_ahead_and_saves():
     steps = st["jobs"]["write-ahead"]["steps"]
     write = next(s for s in steps if s.get("name") == "Write stories ahead")
     assert "python main.py" in write["run"] and "--stock" in write["run"] and "${{" not in write["run"]
-    assert set(write["env"]) >= {"GEMINI_API_KEY"} and "YT_REFRESH_TOKEN" not in write["env"]  # no upload rights
+    assert set(write["env"]) >= {"GEMINI_API_KEY", "YT_REFRESH_TOKEN"}  # YouTube: analytics read only
+    assert "FB_PAGE_TOKEN" not in write["env"]
     save = next(s for s in steps if s.get("name") == "Save the stock")
     for part in ("python -m autopilot.stock add", "python -m autopilot.topics apply", "stories/stock/",
                  'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
