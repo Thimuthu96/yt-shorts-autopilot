@@ -114,6 +114,10 @@ def test_events():
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "expr", "who": "gus"})), "expr needs 'expr'")
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "expr", "who": "zed", "expr": "happy"})), "unknown id 'zed'")
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "act", "who": "gus", "act": "run_to"})), "act run_to needs 'pos'")
+    # the engine throws "unknown impact" at render time (2026-12-10 run): the validator must catch it first
+    has(mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "impact": "sparks"})), "unknown impact 'sparks'")
+    has(mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "surface": "lava"})), "unknown surface 'lava'")
+    assert mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "impact": "splash"})) == []
 
 
 def test_cam_rules():

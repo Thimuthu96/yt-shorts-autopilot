@@ -99,6 +99,11 @@ def _event(p, label, ev, nwords, ids, cat) -> None:
             p.append(f"{label}: {do} needs {k!r}")
     if "who" in ev and ev["who"] not in ids:
         p.append(f"{label}: unknown id {ev['who']!r}")
+    if do in ("fire", "launch", "impact"):  # the engine refuses unknown landing names at render time
+        if "surface" in ev:
+            _in(p, "surface", ev["surface"], cat.get("surfaces", []), label)
+        if "impact" in ev and cat.get("impacts"):
+            _in(p, "impact", ev["impact"], cat["impacts"], label)
     if do == "expr":
         _in(p, "expr", ev.get("expr"), cat["exprs"], label)
     elif do == "pose":

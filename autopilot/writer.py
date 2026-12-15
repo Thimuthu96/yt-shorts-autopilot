@@ -255,7 +255,7 @@ Return only the JSON object."""
 
 def vocabulary(cat: dict) -> str:
     lines = []
-    for k in ("sets", "moods", "props", "poses", "exprs", "motions", "enters", "anims", "fx", "sfx", "events", "acts",
+    for k in ("sets", "moods", "props", "poses", "exprs", "motions", "enters", "anims", "fx", "sfx", "events", "acts", "impacts",
               "surfaces", "cam_frames", "cam_moves", "transitions", "sign_styles", "looks", "costume_keys",
               "costumes", "hats", "glasses", "held_props"):
         if k in cat:
