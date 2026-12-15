@@ -46,6 +46,11 @@ DEFAULT_TAGS = ("#didyouknow", "#explained", "#facts")
 FILLER = ("subscribe", "follow for more", "thanks for watching", "like and share", "let me", "today we")
 FILLER_RX = [(f, re.compile(r"\b" + re.escape(f) + r"\b", re.I)) for f in FILLER]
 VALIDATE_REDRAFTS = 2
+# The narration the writer aims for: ~32-40 s at the voice's +8 %. Shorts that held 65 % of ~50 s (Dec 2026) stalled
+# at ~1.2k views; a shorter video is watched to the end (and loops) more often. Over TARGET_MAX → one more redraft
+# asking for cuts; still over (but valid) → kept, with a log line.
+TARGET_WORDS = (90, 115)
+TARGET_MAX = 125
 
 
 class WriteFailed(Exception):
@@ -250,7 +255,7 @@ def research(topic, cfg: dict, log=print) -> tuple[str, list[dict], list[str]]:
 
 # ─── the draft ─────────────────────────────────────────────────────────────
 DRAFT = """### TASK: draft_story
-You write one YouTube Short for "Gus Explains": a fast cartoon explainer of an odd, TRUE fact (45-60 s). An unseen
+You write one YouTube Short for "Gus Explains": a fast cartoon explainer of an odd, TRUE fact (30-40 s). An unseen
 narrator speaks; round-headed cartoon characters act it out in a bright toon-shaded 3D world rendered by code. You
 output the complete story JSON (format v2): the narration split into SHOTS, and the staging of every shot.
 
@@ -267,11 +272,15 @@ nothing the DISPUTED part calls false or uncertain may be stated as fact):
 1. HOOK (shots 0-1, at most {hook_max} words together): a second-person scenario with a twist or high stakes, or a
    surprising number. Pattern (structure only, never reuse it): "If your ship got hit by a cannonball, you'd actually
    be one of the lucky ones." Other shapes: "If you..., you'd actually...", "This X could Y", "One X once Y".
-   Characters are already on screen and moving in shot 0.
+   Characters are already on screen and moving in shot 0, and shot 0 SHOWS the stake (the danger, the odd object,
+   or an in-world sign with the key number): it is also the video's thumbnail. No setup before the hook.
 2. SETUP: the situation or problem. 3. TURN(S): the surprising mechanism or story, escalating with concrete facts
-   and numbers from the notes; a visible event every 3-6 spoken words. 4. PAYOFF: answers the hook; the last line
-   ties back to the opening (so the video loops).
-5. 130-170 words in total (count the words of every shot's text). Fast, plain, vivid spoken English.
+   and numbers from the notes; a visible event every 3-6 spoken words. One idea only: cut every fact the payoff
+   doesn't need. 4. PAYOFF: answers the hook with the most surprising detail, then STOP. LOOP: the last shot's words
+   lead straight back into shot 0's words when the video restarts (e.g. last line "...which is exactly why" →
+   first line "you'd want a copper ship"), so a viewer who keeps watching hears one sentence.
+5. {words_min}-{words_max} words in total (count the words of every shot's text; never more than {words_cap}).
+   Fast, plain, vivid spoken English.
 6. No outro, no sign-off, no "subscribe" / "follow" / "thanks for watching", no question to the audience at the end.
    No first person ("I", "my", "me", "we") except inside a quote from a named source. No hype words ("guaranteed",
    "to the moon"), no predictions. Years are fine.
@@ -379,7 +388,8 @@ def draft(topic, notes: str, catalog: dict, cfg: dict, problems: list[str] | Non
         title=topic.title_idea, category=cat or f"choose one of {', '.join(topics.CATEGORIES)}",
         category_hint=cat or "one of the categories", fmt=topic.format or "explainer",
         angle=topic.angle or "(find the most surprising true angle in the notes)", notes=notes.strip(),
-        hook_max=HOOK_MAX_WORDS, shots_min=25, shots_max=35, half=catalog.get("frame_half_width", 0.325),
+        hook_max=HOOK_MAX_WORDS, shots_min=18, shots_max=28, half=catalog.get("frame_half_width", 0.325),
+        words_min=TARGET_WORDS[0], words_max=TARGET_WORDS[1], words_cap=TARGET_MAX,
         vocab=vocabulary(catalog), example=example_text(), previous=prev, problems=probs)
     out = llm.generate_json(prompt, models(cfg), temperature=0.8)
     if isinstance(out, dict) and set(out) == {"story"} and isinstance(out["story"], dict):
@@ -411,12 +421,23 @@ def _problems(s, catalog: dict) -> list[str]:
     return p
 
 
+def length_problems(s: dict) -> list[str]:
+    """The writer's own target (soft: a valid story over it is redrafted, but kept if the redrafts can't cut it)."""
+    n = story_mod.words(s)
+    return [f"too long for a Short: {n} words; cut to {TARGET_WORDS[0]}-{TARGET_WORDS[1]} (max {TARGET_MAX}): drop "
+            "the least surprising facts and merge shots"] if n > TARGET_MAX else []
+
+
 def _valid_draft(topic, notes, catalog, cfg, sources, tags, log, problems=None, previous=None) -> dict:
     s = _finish(draft(topic, notes, catalog, cfg, problems, previous), topic, sources, tags)
     for k in range(VALIDATE_REDRAFTS + 1):
         p = _problems(s, catalog)
-        if not p:
+        soft = [] if p else length_problems(s)
+        if not p and (not soft or k == VALIDATE_REDRAFTS):
+            if soft:
+                log(f"writer: {soft[0].split(';')[0]}, kept (the redrafts didn't shorten it)")
             return s
+        p = p or soft
         if k == VALIDATE_REDRAFTS:
             break
         log(f"writer: draft invalid ({len(p)} problem(s)): {'; '.join(p[:6])}; redraft {k + 1}/{VALIDATE_REDRAFTS}")
@@ -534,7 +555,7 @@ def write(topic, cfg: dict, catalog: dict, log=print) -> dict:
 
 # ─── backlog refill ────────────────────────────────────────────────────────
 PROPOSE = """### TASK: propose_topics
-Propose {n} new topics for "Gus Explains", YouTube Shorts that explain an odd, TRUE, checkable fact in 50 seconds
+Propose {n} new topics for "Gus Explains", YouTube Shorts that explain an odd, TRUE, checkable fact in 35 seconds
 with cartoon characters.
 Categories: {cats}. Formats: explainer, or levels (only for category levels: "Levels of X", 4-7 escalating levels).
 Each topic needs a "wait, really?" angle with stakes a viewer can picture, written as the hook would open:

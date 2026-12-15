@@ -48,7 +48,7 @@ voice:
 
 # ─── Video ──────────────────────────────────────────────────────────────────────────────────────────────────
 video:
-  max_seconds: 60             # Shorts limit we keep under (45-60 s target)
+  max_seconds: 60             # hard limit (TooLong); the writer aims for 90-115 words ≈ 32-40 s (writer.TARGET_WORDS)
   music_db: -20               # music level under the voice (ducked); tracks in music/tracks.yaml
   render_scale: 1.0           # studio render scale (1.0 = 1080x1920); lower only for local previews
   render_timeout_minutes: 45  # a render still running after this is killed (RenderError, the run fails)

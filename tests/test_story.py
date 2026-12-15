@@ -47,7 +47,7 @@ def test_levels():
 
 def test_word_counts():
     def short(s):
-        for b in s["beats"][10:]:
+        for b in s["beats"][1:]:
             b["text"] = "Short text."
     has(mut(short), "too short")
     def long(s):

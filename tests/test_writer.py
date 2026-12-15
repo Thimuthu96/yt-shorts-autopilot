@@ -69,6 +69,7 @@ def fake(monkeypatch):
         monkeypatch.setattr(llm, "generate_text", f.text)
         monkeypatch.setattr(llm, "generate_json", f.json)
         monkeypatch.setattr(writer, "_grounding_down", False)
+        monkeypatch.setattr(writer, "TARGET_MAX", 999)  # the 162-word sample: length has its own tests
         monkeypatch.setattr(writer, "wiki_refs", lambda t, c, log=print: [])
         monkeypatch.setattr(writer, "check_url", lambda u: {"https://redirect/1": "https://en.wikipedia.org/wiki/X",
                                                             "https://redirect/2": "https://www.noaa.gov/y"}.get(u, u))
@@ -308,3 +309,34 @@ def test_wiki_refs_never_raise(monkeypatch):
     monkeypatch.setattr(writer.time, "sleep", lambda s: None)
     monkeypatch.setattr(writer.requests, "get", lambda *a, **k: WikiR({}, 429))
     assert writer.wiki_refs(TOPIC, CFG, log=lambda *a: None) == []
+
+
+def test_long_draft_is_redrafted_shorter(fake, monkeypatch):
+    long_, short = good_draft(), good_draft()
+    for b in short["beats"][1:]:
+        b["text"] = " ".join(b["text"].split()[:3]) if len(b["text"].split()) > 3 else b["text"]
+        b.pop("say", None)
+        for ev in b.get("events") or []:
+            ev["at_word"] = min(ev["at_word"], len(b["text"].split()) - 1)
+    assert story.words(short) <= 125 and story.validate({**short, "sources": SAMPLE["sources"]}, CAT) == []
+    f = fake(drafts=[long_, short])
+    monkeypatch.setattr(writer, "TARGET_MAX", 125)
+    s = writer.write(TOPIC, CFG, CAT, log=lambda *a: None)
+    assert story.words(s) <= 125 and len(f.prompts["draft_story"]) == 2
+    assert "too long for a Short: 162 words" in f.prompts["draft_story"][1]
+
+
+def test_long_draft_kept_when_redrafts_cannot_cut_it(fake, monkeypatch):
+    f = fake()
+    monkeypatch.setattr(writer, "TARGET_MAX", 125)
+    logs = []
+    s = writer.write(TOPIC, CFG, CAT, log=logs.append)
+    assert story.words(s) == 162 and len(f.prompts["draft_story"]) == 1 + writer.VALIDATE_REDRAFTS
+    assert any("kept (the redrafts didn't shorten it)" in x for x in logs)
+
+
+def test_draft_prompt_asks_for_a_short_looping_script(fake):
+    f = fake()
+    writer.write(TOPIC, CFG, CAT, log=lambda *a: None)
+    p = f.prompts["draft_story"][0]
+    assert "90-115 words in total" in p and "LOOP" in p and "thumbnail" in p and "18-28 shots" in p

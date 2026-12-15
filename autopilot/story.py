@@ -18,6 +18,8 @@ FORMATS = ("explainer", "levels")
 CRYPTO_ONLY = ("date/time", "price target", "10x", "buy/sell call")
 HALF_V1 = 0.22  # frame half-width / dist for v1 stories (fov 42); v2 reads the catalog (fov 60)
 HOOK_MAX_WORDS = 10
+# hard limits; the writer aims shorter (writer.TARGET_WORDS: ~32-40 s, higher average % viewed, Dec 2026 analytics)
+WORDS_MIN, WORDS_MAX = 90, 170
 MAX_CUTS = 2
 
 
@@ -227,10 +229,10 @@ def _validate(story: dict, catalog: dict) -> list[str]:
         _look(p, cid, c.get("look"), cat)
 
     n = words(story)
-    if n < 130:
-        p.append(f"too short: {n} words (130-170)")
-    elif n > 170:
-        p.append(f"too long: {n} words (130-170)")
+    if n < WORDS_MIN:
+        p.append(f"too short: {n} words ({WORDS_MIN}-{WORDS_MAX})")
+    elif n > WORDS_MAX:
+        p.append(f"too long: {n} words ({WORDS_MIN}-{WORDS_MAX})")
     bad = gus_narration_problems(" ".join(spoken(b) for b in beats if "text" in b))
     p += [f"narration: {x}" for x in bad]
 
