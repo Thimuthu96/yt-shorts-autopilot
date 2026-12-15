@@ -9,7 +9,10 @@ run-name: "${{ github.event_name == 'schedule' && 'Long · weekly' || (inputs.no
 # the video, thumbnail and description are kept as the run's artifacts for the owner to watch first.
 on:
   schedule:
-    - cron: "0 15 * * 6"      # Saturdays 15:00 UTC → up ~16:30 UTC (11:30 am New York, 10 pm Sri Lanka)
+    # Saturdays, right after Gemini's daily quota reset (08:00 UTC) and before the stock run (09:20), when the free
+    # quota is untouched; the video is uploaded private and goes public at longform.publish_utc (16:30 UTC).
+    - cron: "15 8 * * 6"
+    - cron: "15 11 * * 6"     # retry: skips when the 08:15 run already uploaded (it queues behind it)
   workflow_dispatch:
     inputs:
       topic:

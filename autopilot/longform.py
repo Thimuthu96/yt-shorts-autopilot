@@ -43,7 +43,7 @@ LONG_HEAD = ("# Gus Explains long-form topic queue (autopilot/longform.py). Each
              "topic;\n# status: queued | used | failed. Refilled by Gemini when fewer than longform.min_backlog are "
              "queued.\n")
 FONT = ROOT / "studio" / "fonts" / "Fredoka.ttf"
-DEFAULTS = {"enabled": False, "max_seconds": 720, "frames_per_chunk": 2400, "max_chunks": 10, "max_topics": 2,
+DEFAULTS = {"enabled": False, "publish_utc": "16:30", "max_seconds": 720, "frames_per_chunk": 2400, "max_chunks": 10, "max_topics": 2,
             "min_days_between": 5, "min_backlog": 3, "refill_count": 6}
 SESSION = "long"
 
@@ -204,6 +204,21 @@ def _changes(out: Path, before, backlog) -> None:
         json.dumps(topics.changes(before, backlog), indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def publish_cfg(cfg: dict, now: datetime, log=log) -> dict:
+    """A timed run uploads in the morning (fresh Gemini quota) but goes public at longform.publish_utc: the upload
+    config's review_window_hours (youtube.upload: private + publishAt) is set to the hours until then. Unchanged
+    when the time has passed (< 20 min away) or uploads aren't public."""
+    t = settings(cfg).get("publish_utc")
+    if not t or cfg["upload"].get("privacy_status") != "public":
+        return cfg
+    hh, mm = (int(x) for x in str(t).split(":"))
+    wait = (now.replace(hour=hh, minute=mm, second=0, microsecond=0) - now).total_seconds() / 3600
+    if wait < 1 / 3:
+        return cfg
+    log(f"longform: goes public at {t} UTC ({wait:.1f} h from now)")
+    return {**cfg, "upload": {**cfg["upload"], "review_window_hours": round(wait, 3)}}
+
+
 # ─── finish ────────────────────────────────────────────────────────────────
 def join(chunks: list[Path], out: Path) -> Path:
     lst = out.parent / "chunks.txt"
@@ -284,7 +299,7 @@ def finish(cfg: dict, d: Path, upload: bool, scheduled: bool = False, log=log) -
         log("No upload (no_upload, or a test run): the video, thumbnail and metadata are in the run's artifacts.")
         return 0
     from autopilot import youtube
-    vid = youtube.upload(final, meta, cfg, log=log)
+    vid = youtube.upload(final, meta, publish_cfg(cfg, datetime.now(timezone.utc), log) if scheduled else cfg, log=log)
     youtube._set_thumbnail(None, vid, thumb, log, "YouTube keeps its own frame")
     entry = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "published_at":
              datetime.now(timezone.utc).isoformat(timespec="seconds"), "session": SESSION, "kind": "long",

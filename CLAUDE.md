@@ -54,7 +54,8 @@ the catalog, already published, too long or fails to render is dropped (`stock_d
 step removes published / dropped ones (`python -m autopilot.stock done`). `gus.use_stock: false` turns it off.
 
 Long-form series (`autopilot/longform.py`, `.github/workflows/longform.yml`, design
-`docs/superpowers/specs/2026-12-15-long-form-series.md`): one 16:9 video of ~7-10 min a week (Saturday 15:00 UTC),
+`docs/superpowers/specs/2026-12-15-long-form-series.md`): one 16:9 video of ~7-10 min a week (written Saturday 08:15 UTC on fresh Gemini quota, retry 11:15;
+uploaded private, public at `longform.publish_utc` 16:30 UTC),
 story format `long` written chapter by chapter by `autopilot/longwriter.py` (outline → one Gemini call per chapter,
 each validated alone → fact-check per chapter → assembled, validated, hook rules). Jobs: prepare (write, voice, mix,
 `plan.json`) → render matrix (`render.js --landscape --from A --to B --name chunk_NN.mp4`, ≤ 2,400 frames each; chunk

@@ -189,8 +189,8 @@ stitched Shorts), rendered by parallel jobs and uploaded with a custom thumbnail
    about 1.5 hours.
 2. Download the `long-video-<n>` artifact: watch `long.mp4` all the way, look at `thumbnail.jpg`, read
    `metadata.json` (chapters, sources).
-3. Happy: set `longform.enabled: true` in `config.yaml`, commit, push. The weekly run (Saturdays 15:00 UTC, up
-   ~16:30 UTC) then uploads; a manual run with `no_upload` unticked uploads at once.
+3. Happy: set `longform.enabled: true` in `config.yaml`, commit, push. The weekly run (Saturdays 08:15 UTC, right after Gemini's
+   daily quota reset; retry 11:15) uploads it private and it goes public at 16:30 UTC then uploads; a manual run with `no_upload` unticked uploads at once.
 4. After a few weeks, check the long videos' average view duration in YouTube Studio (under ~35 %: ask for shorter
    chapters). Topics: `topics/long_backlog.yaml` (Gemini refills it).
 

@@ -10,7 +10,9 @@ search-friendly topics. The Shorts keep running unchanged.
 
 ## What
 
-- **One video a week.** Saturday 15:00 UTC; it goes up around 16:30 UTC, 11:30 am New York.
+- **One video a week.** Written Saturday 08:15 UTC, right after Gemini's daily quota reset and before the stock run (retry
+  11:15 UTC); uploaded private, public at 16:30 UTC, 11:30 am New York. (A first test at 14:37 UTC failed: Gemini was
+  overloaded (503) and the day's free quota was already spent by the Shorts and the stock.)
 - **Length:** 7–10 minutes, 1,000–1,800 words, 16:9 at 1920 × 1080.
 - **Same look as the Shorts:** the world, the cast and Gus as guide.
 - **Captions:** the shot's line as a one-line subtitle at 87 % height, instead of the one-word Shorts caption.

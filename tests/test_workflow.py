@@ -41,7 +41,9 @@ def test_only_the_gus_workflows_are_left():
 def test_longform_workflow_prepares_renders_in_chunks_and_saves():
     lf = yaml.safe_load((WF.parent / "longform.yml").read_text(encoding="utf-8"))
     on = _on(lf)
-    assert len(on["schedule"]) == 1 and on["schedule"][0]["cron"].split()[4] == "6"  # weekly
+    crons = [c["cron"].split() for c in on["schedule"]]
+    assert all(c[4] == "6" for c in crons)  # weekly, Saturdays
+    assert int(crons[0][1]) == 8  # right after Gemini's 08:00 UTC reset, before the stock run
     assert on["workflow_dispatch"]["inputs"]["no_upload"]["default"] is True  # manual = test video by default
     assert lf["concurrency"]["group"] == "longform"
     jobs = lf["jobs"]
