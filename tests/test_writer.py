@@ -68,6 +68,8 @@ def fake(monkeypatch):
         f = Fake(**kw)
         monkeypatch.setattr(llm, "generate_text", f.text)
         monkeypatch.setattr(llm, "generate_json", f.json)
+        monkeypatch.setattr(writer, "_grounding_down", False)
+        monkeypatch.setattr(writer, "wiki_refs", lambda t, c, log=print: [])
         monkeypatch.setattr(writer, "check_url", lambda u: {"https://redirect/1": "https://en.wikipedia.org/wiki/X",
                                                             "https://redirect/2": "https://www.noaa.gov/y"}.get(u, u))
         return f
@@ -243,3 +245,66 @@ def test_generate_text_parses_grounding(monkeypatch):
     assert text == "hello" and g == GROUNDING
     assert sent["body"]["tools"] == [{"google_search": {}}]
     assert "responseMimeType" not in sent["body"]["generationConfig"]
+
+
+def test_grounding_failure_is_remembered_for_the_run(fake):
+    f = fake(grounded_error="All Gemini models failed — m1: daily quota used up")
+    writer.research(TOPIC, CFG, log=lambda *a: None)
+    writer.research(TOPIC, CFG, log=lambda *a: None)
+    assert f.tools == [[{"google_search": {}}], None, None]  # the second topic doesn't ask for grounding again
+
+
+def test_wikipedia_texts_reach_the_research_prompt(fake, monkeypatch):
+    f = fake()
+    refs = [{"url": "https://en.wikipedia.org/wiki/Lighthouse", "title": "Lighthouse", "text": "A lighthouse is..."}]
+    monkeypatch.setattr(writer, "wiki_refs", lambda t, c, log=print: refs)
+    writer.research(TOPIC, CFG, log=lambda *a: None)
+    assert "[W1] Lighthouse - https://en.wikipedia.org/wiki/Lighthouse" in f.prompts["research"][0]
+    assert "A lighthouse is..." in f.prompts["research"][0]
+
+
+class WikiR:
+    def __init__(self, data, code=200):
+        self.data, self.status_code = data, code
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise writer.requests.HTTPError(str(self.status_code))
+
+    def json(self):
+        return self.data
+
+
+def test_wiki_query():
+    assert writer.wiki_query("Why Ships Were Wrapped in Sheet Copper") == "Ships Wrapped Sheet Copper"
+
+
+def test_wiki_refs_titles_from_gemini_then_search(monkeypatch):
+    monkeypatch.setattr(llm, "generate_json", lambda *a, **k: {"titles": ["Copper sheathing", "Nope", "Copper"]})
+    pages = {"Copper sheathing": {"1": {"title": "Copper sheathing", "fullurl": "https://en.wikipedia.org/wiki/C",
+                                        "extract": "copper"}},
+             "Nope": {"-1": {"title": "Nope", "missing": ""}},
+             "Copper": {"1": {"title": "Copper sheathing", "fullurl": "https://en.wikipedia.org/wiki/C",
+                              "extract": "copper"}}}  # a redirect to the same page: kept once
+    calls = []
+    monkeypatch.setattr(writer.requests, "get", lambda url, headers=None, timeout=None, params=None:
+                        calls.append(params["titles"]) or WikiR({"query": {"pages": pages[params["titles"]]}}))
+    refs = writer.wiki_refs(TOPIC, CFG, log=lambda *a: None)
+    assert [r["title"] for r in refs] == ["Copper sheathing"] and calls == ["Copper sheathing", "Nope", "Copper"]
+
+    # no titles resolve → keyword search, then those pages
+    monkeypatch.setattr(llm, "generate_json", lambda *a, **k: {"titles": []})
+    answers = [WikiR({"query": {"search": [{"title": "Knocker-up"}]}}),
+               WikiR({"query": {"pages": {"2": {"title": "Knocker-up", "fullurl": "https://en.wikipedia.org/wiki/K",
+                                                "extract": "peas"}}}})]
+    monkeypatch.setattr(writer.requests, "get", lambda *a, **k: answers.pop(0))
+    assert [r["title"] for r in writer.wiki_refs(TOPIC, CFG, log=lambda *a: None)] == ["Knocker-up"]
+
+
+def test_wiki_refs_never_raise(monkeypatch):
+    def gemini_down(*a, **k):
+        raise RuntimeError("All Gemini models failed")
+    monkeypatch.setattr(llm, "generate_json", gemini_down)
+    monkeypatch.setattr(writer.time, "sleep", lambda s: None)
+    monkeypatch.setattr(writer.requests, "get", lambda *a, **k: WikiR({}, 429))
+    assert writer.wiki_refs(TOPIC, CFG, log=lambda *a: None) == []

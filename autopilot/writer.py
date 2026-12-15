@@ -1,7 +1,7 @@
 """Gemini story writer: research (Google Search grounding) → story JSON v2 → validate → hook check → fact-check.
 
     write(topic, cfg, catalog, log=print) -> dict      a valid story, or raises WriteFailed(reason)
-    research(topic, cfg, log) -> (notes, sources, hashtags)
+    research(topic, cfg, log) -> (notes, sources, hashtags)   Wikipedia reference texts + Google Search grounding
     draft(topic, notes, catalog, cfg, problems=None, previous=None) -> dict
     hook_problems(story) -> list[str]                  the deterministic hook rules (spec §11.1)
     hook_check(story, cfg, log) -> list[str]           rules + Gemini self-score (< HOOK_MIN_SCORE fails)
@@ -17,6 +17,7 @@ caller stops instead of burning topics.
 """
 import json
 import re
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -28,6 +29,11 @@ ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "stories" / "sample" / "lighthouse.json"
 GROUNDING = [{"google_search": {}}]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; source-check/1.0)"}
+WIKI_API = "https://en.wikipedia.org/w/api.php"
+WIKI_UA = {"User-Agent": "fact-research-bot/1.0 (python-requests; automated, low volume)"}
+WIKI_REFS = 3          # Wikipedia articles given to the researcher as reference texts
+WIKI_CHARS = 3000      # of each article's plain text
+QUERY_STOP = re.compile(r"^(?:why|how|what if|what|the|levels of|this|a|an)\s+", re.I)
 HOOK_MIN_SCORE = 7
 HOOK_MAX_WORDS = 18
 MAX_SOURCES = 5
@@ -71,7 +77,13 @@ SOURCES:
 [1] Page title - full URL
 [2] ...
 HASHTAGS: 3 to 5 specific hashtags for the topic (no #Shorts)
-List 3-6 sources you actually used. Never invent a URL."""
+List 3-6 sources you actually used. Never invent a URL.{refs}"""
+
+REFS = """
+
+REFERENCE TEXTS (Wikipedia, fetched just now; use them, and list each one you rely on in SOURCES with its exact URL;
+an article that isn't about this topic is to be ignored):
+{texts}"""
 
 
 def check_url(url: str) -> str | None:
@@ -121,14 +133,94 @@ def clean_hashtags(tags) -> list[str]:
     return out[:5]
 
 
-def research(topic, cfg: dict, log=print) -> tuple[str, list[dict], list[str]]:
-    prompt = RESEARCH.format(title=topic.title_idea, angle=topic.angle or "(none given)")
-    ms = models(cfg)
+_grounding_down = False  # set once grounded research failed this run: later topics skip straight to ungrounded
+
+
+WIKI_TITLES = """### TASK: wiki_titles
+Name the {n} English Wikipedia articles most useful for checking the facts of this topic, as their exact article
+titles (e.g. "Copper sheathing", "Knocker-up", "Spiral stairs"). Only articles you are sure exist.
+
+TOPIC: {title}
+ANGLE: {angle}
+
+Return JSON: {{"titles": ["...", "..."]}}"""
+STOP_WORDS = set("always never ever were was is are be been in of the a an to for with your you do does did up into "
+                 "at on from that this it its why how what if levels our their used use made make".split())
+
+
+def wiki_query(title: str) -> str:
+    """The search words of a title idea ("Why Ships Were Wrapped in Sheet Copper" → "Ships Wrapped Sheet Copper")."""
+    words = [w for w in re.findall(r"[A-Za-z0-9']+", title) if w.lower() not in STOP_WORDS]
+    return " ".join(words) or title
+
+
+def _wiki_get(params: dict) -> dict:
+    """One Wikipedia API call; a 429 (throttled) is retried once after a short wait."""
+    for wait in (0, 5):
+        if wait:
+            time.sleep(wait)
+        r = requests.get(WIKI_API, headers=WIKI_UA, timeout=20, params={**params, "format": "json"})
+        if r.status_code != 429:
+            break
+    r.raise_for_status()
+    return r.json()
+
+
+def wiki_pages(titles: list[str], chars: int = WIKI_CHARS) -> list[dict]:
+    """[{url, title, text}] for the articles that exist, in the order asked (redirects followed, duplicates dropped).
+    One request per title: Wikipedia gives a full-text extract for only one page per request."""
+    out, seen = [], set()
+    for title in titles:
+        data = _wiki_get({"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": 1,
+                          "titles": title, "redirects": 1})
+        for p in data.get("query", {}).get("pages", {}).values():
+            text = (p.get("extract") or "").strip()
+            if p.get("fullurl") and text and p["fullurl"] not in seen:
+                seen.add(p["fullurl"])
+                out.append({"url": p["fullurl"], "title": p["title"], "text": text[:chars]})
+    return out
+
+
+def wiki_refs(topic, cfg: dict, log=print, n: int = WIKI_REFS) -> list[dict]:
+    """Reference texts for the research: the Wikipedia articles Gemini names for the topic (one cheap call), else
+    a keyword search. Real pages with real text, so research without Google Search still has true, checkable
+    sources. [] when Wikipedia (or Gemini) can't help: the research goes on without them."""
+    titles = []
     try:
-        text, grounding = llm.generate_text(prompt, ms, tools=GROUNDING, temperature=0.3, rounds=1)
-        log(f"writer: research grounded ({len(grounding.get('groundingChunks') or [])} search results)")
+        res = llm.generate_json(WIKI_TITLES.format(n=n, title=topic.title_idea, angle=topic.angle or "(none)"),
+                                models(cfg), temperature=0.2)
+        titles = [str(t) for t in (res.get("titles") or []) if str(t).strip()][:n] if isinstance(res, dict) else []
     except RuntimeError as e:
-        log(f"writer: grounding unavailable ({str(e)[:160]}); researching without Google Search")
+        log(f"writer: no Wikipedia titles from Gemini ({str(e)[:80]})")
+    try:
+        refs = wiki_pages(titles)
+        if not refs:
+            hits = _wiki_get({"action": "query", "list": "search", "srsearch": wiki_query(topic.title_idea),
+                              "srlimit": n}).get("query", {}).get("search", [])
+            refs = wiki_pages([h["title"] for h in hits])
+    except (requests.RequestException, ValueError, KeyError) as e:
+        log(f"writer: Wikipedia unavailable ({str(e)[:100]})")
+        return []
+    return refs[:n]
+
+
+def research(topic, cfg: dict, log=print) -> tuple[str, list[dict], list[str]]:
+    global _grounding_down
+    refs = wiki_refs(topic, cfg, log)
+    log(f"writer: {len(refs)} Wikipedia reference(s): {', '.join(r['title'] for r in refs) or '-'}")
+    texts = "\n\n".join(f"[W{i + 1}] {r['title']} - {r['url']}\n{r['text']}" for i, r in enumerate(refs))
+    prompt = RESEARCH.format(title=topic.title_idea, angle=topic.angle or "(none given)",
+                             refs=REFS.format(texts=texts) if refs else "")
+    ms = models(cfg)
+    grounding = None
+    if not _grounding_down:
+        try:
+            text, grounding = llm.generate_text(prompt, ms, tools=GROUNDING, temperature=0.3, rounds=1)
+            log(f"writer: research grounded ({len(grounding.get('groundingChunks') or [])} search results)")
+        except RuntimeError as e:
+            _grounding_down = True
+            log(f"writer: grounding unavailable ({str(e)[:160]}); researching without Google Search")
+    if grounding is None:
         text, grounding = llm.generate_text(prompt, ms, temperature=0.3)
     if re.search(r"^VERDICT:\s*MYTH", text, re.M | re.I):
         raise WriteFailed("research: the topic is a myth")
