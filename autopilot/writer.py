@@ -1,7 +1,7 @@
 """Gemini story writer: research (Google Search grounding) → story JSON v2 → validate → hook check → fact-check.
 
     write(topic, cfg, catalog, log=print) -> dict      a valid story, or raises WriteFailed(reason)
-    research(topic, cfg, log) -> (notes, sources, hashtags)
+    research(topic, cfg, log) -> (notes, sources, hashtags)   Wikipedia reference texts + Google Search grounding
     draft(topic, notes, catalog, cfg, problems=None, previous=None) -> dict
     hook_problems(story) -> list[str]                  the deterministic hook rules (spec §11.1)
     hook_check(story, cfg, log) -> list[str]           rules + Gemini self-score (< HOOK_MIN_SCORE fails)
@@ -17,6 +17,7 @@ caller stops instead of burning topics.
 """
 import json
 import re
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -28,6 +29,11 @@ ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "stories" / "sample" / "lighthouse.json"
 GROUNDING = [{"google_search": {}}]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; source-check/1.0)"}
+WIKI_API = "https://en.wikipedia.org/w/api.php"
+WIKI_UA = {"User-Agent": "fact-research-bot/1.0 (python-requests; automated, low volume)"}
+WIKI_REFS = 3          # Wikipedia articles given to the researcher as reference texts
+WIKI_CHARS = 3000      # of each article's plain text
+QUERY_STOP = re.compile(r"^(?:why|how|what if|what|the|levels of|this|a|an)\s+", re.I)
 HOOK_MIN_SCORE = 7
 HOOK_MAX_WORDS = 18
 MAX_SOURCES = 5
@@ -40,6 +46,11 @@ DEFAULT_TAGS = ("#didyouknow", "#explained", "#facts")
 FILLER = ("subscribe", "follow for more", "thanks for watching", "like and share", "let me", "today we")
 FILLER_RX = [(f, re.compile(r"\b" + re.escape(f) + r"\b", re.I)) for f in FILLER]
 VALIDATE_REDRAFTS = 2
+# The narration the writer aims for: ~32-40 s at the voice's +8 %. Shorts that held 65 % of ~50 s (Dec 2026) stalled
+# at ~1.2k views; a shorter video is watched to the end (and loops) more often. Over TARGET_MAX → one more redraft
+# asking for cuts; still over (but valid) → kept, with a log line.
+TARGET_WORDS = (90, 115)
+TARGET_MAX = 125
 
 
 class WriteFailed(Exception):
@@ -71,7 +82,13 @@ SOURCES:
 [1] Page title - full URL
 [2] ...
 HASHTAGS: 3 to 5 specific hashtags for the topic (no #Shorts)
-List 3-6 sources you actually used. Never invent a URL."""
+List 3-6 sources you actually used. Never invent a URL.{refs}"""
+
+REFS = """
+
+REFERENCE TEXTS (Wikipedia, fetched just now; use them, and list each one you rely on in SOURCES with its exact URL;
+an article that isn't about this topic is to be ignored):
+{texts}"""
 
 
 def check_url(url: str) -> str | None:
@@ -121,14 +138,94 @@ def clean_hashtags(tags) -> list[str]:
     return out[:5]
 
 
-def research(topic, cfg: dict, log=print) -> tuple[str, list[dict], list[str]]:
-    prompt = RESEARCH.format(title=topic.title_idea, angle=topic.angle or "(none given)")
-    ms = models(cfg)
+_grounding_down = False  # set once grounded research failed this run: later topics skip straight to ungrounded
+
+
+WIKI_TITLES = """### TASK: wiki_titles
+Name the {n} English Wikipedia articles most useful for checking the facts of this topic, as their exact article
+titles (e.g. "Copper sheathing", "Knocker-up", "Spiral stairs"). Only articles you are sure exist.
+
+TOPIC: {title}
+ANGLE: {angle}
+
+Return JSON: {{"titles": ["...", "..."]}}"""
+STOP_WORDS = set("always never ever were was is are be been in of the a an to for with your you do does did up into "
+                 "at on from that this it its why how what if levels our their used use made make".split())
+
+
+def wiki_query(title: str) -> str:
+    """The search words of a title idea ("Why Ships Were Wrapped in Sheet Copper" → "Ships Wrapped Sheet Copper")."""
+    words = [w for w in re.findall(r"[A-Za-z0-9']+", title) if w.lower() not in STOP_WORDS]
+    return " ".join(words) or title
+
+
+def _wiki_get(params: dict) -> dict:
+    """One Wikipedia API call; a 429 (throttled) is retried once after a short wait."""
+    for wait in (0, 5):
+        if wait:
+            time.sleep(wait)
+        r = requests.get(WIKI_API, headers=WIKI_UA, timeout=20, params={**params, "format": "json"})
+        if r.status_code != 429:
+            break
+    r.raise_for_status()
+    return r.json()
+
+
+def wiki_pages(titles: list[str], chars: int = WIKI_CHARS) -> list[dict]:
+    """[{url, title, text}] for the articles that exist, in the order asked (redirects followed, duplicates dropped).
+    One request per title: Wikipedia gives a full-text extract for only one page per request."""
+    out, seen = [], set()
+    for title in titles:
+        data = _wiki_get({"action": "query", "prop": "extracts|info", "inprop": "url", "explaintext": 1,
+                          "titles": title, "redirects": 1})
+        for p in data.get("query", {}).get("pages", {}).values():
+            text = (p.get("extract") or "").strip()
+            if p.get("fullurl") and text and p["fullurl"] not in seen:
+                seen.add(p["fullurl"])
+                out.append({"url": p["fullurl"], "title": p["title"], "text": text[:chars]})
+    return out
+
+
+def wiki_refs(topic, cfg: dict, log=print, n: int = WIKI_REFS) -> list[dict]:
+    """Reference texts for the research: the Wikipedia articles Gemini names for the topic (one cheap call), else
+    a keyword search. Real pages with real text, so research without Google Search still has true, checkable
+    sources. [] when Wikipedia (or Gemini) can't help: the research goes on without them."""
+    titles = []
     try:
-        text, grounding = llm.generate_text(prompt, ms, tools=GROUNDING, temperature=0.3, rounds=1)
-        log(f"writer: research grounded ({len(grounding.get('groundingChunks') or [])} search results)")
+        res = llm.generate_json(WIKI_TITLES.format(n=n, title=topic.title_idea, angle=topic.angle or "(none)"),
+                                models(cfg), temperature=0.2)
+        titles = [str(t) for t in (res.get("titles") or []) if str(t).strip()][:n] if isinstance(res, dict) else []
     except RuntimeError as e:
-        log(f"writer: grounding unavailable ({str(e)[:160]}); researching without Google Search")
+        log(f"writer: no Wikipedia titles from Gemini ({str(e)[:80]})")
+    try:
+        refs = wiki_pages(titles)
+        if not refs:
+            hits = _wiki_get({"action": "query", "list": "search", "srsearch": wiki_query(topic.title_idea),
+                              "srlimit": n}).get("query", {}).get("search", [])
+            refs = wiki_pages([h["title"] for h in hits])
+    except (requests.RequestException, ValueError, KeyError) as e:
+        log(f"writer: Wikipedia unavailable ({str(e)[:100]})")
+        return []
+    return refs[:n]
+
+
+def research(topic, cfg: dict, log=print) -> tuple[str, list[dict], list[str]]:
+    global _grounding_down
+    refs = wiki_refs(topic, cfg, log)
+    log(f"writer: {len(refs)} Wikipedia reference(s): {', '.join(r['title'] for r in refs) or '-'}")
+    texts = "\n\n".join(f"[W{i + 1}] {r['title']} - {r['url']}\n{r['text']}" for i, r in enumerate(refs))
+    prompt = RESEARCH.format(title=topic.title_idea, angle=topic.angle or "(none given)",
+                             refs=REFS.format(texts=texts) if refs else "")
+    ms = models(cfg)
+    grounding = None
+    if not _grounding_down:
+        try:
+            text, grounding = llm.generate_text(prompt, ms, tools=GROUNDING, temperature=0.3, rounds=1)
+            log(f"writer: research grounded ({len(grounding.get('groundingChunks') or [])} search results)")
+        except RuntimeError as e:
+            _grounding_down = True
+            log(f"writer: grounding unavailable ({str(e)[:160]}); researching without Google Search")
+    if grounding is None:
         text, grounding = llm.generate_text(prompt, ms, temperature=0.3)
     if re.search(r"^VERDICT:\s*MYTH", text, re.M | re.I):
         raise WriteFailed("research: the topic is a myth")
@@ -158,7 +255,7 @@ def research(topic, cfg: dict, log=print) -> tuple[str, list[dict], list[str]]:
 
 # ─── the draft ─────────────────────────────────────────────────────────────
 DRAFT = """### TASK: draft_story
-You write one YouTube Short for "Gus Explains": a fast cartoon explainer of an odd, TRUE fact (45-60 s). An unseen
+You write one YouTube Short for "Gus Explains": a fast cartoon explainer of an odd, TRUE fact (30-40 s). An unseen
 narrator speaks; round-headed cartoon characters act it out in a bright toon-shaded 3D world rendered by code. You
 output the complete story JSON (format v2): the narration split into SHOTS, and the staging of every shot.
 
@@ -175,11 +272,15 @@ nothing the DISPUTED part calls false or uncertain may be stated as fact):
 1. HOOK (shots 0-1, at most {hook_max} words together): a second-person scenario with a twist or high stakes, or a
    surprising number. Pattern (structure only, never reuse it): "If your ship got hit by a cannonball, you'd actually
    be one of the lucky ones." Other shapes: "If you..., you'd actually...", "This X could Y", "One X once Y".
-   Characters are already on screen and moving in shot 0.
+   Characters are already on screen and moving in shot 0, and shot 0 SHOWS the stake (the danger, the odd object,
+   or an in-world sign with the key number): it is also the video's thumbnail. No setup before the hook.
 2. SETUP: the situation or problem. 3. TURN(S): the surprising mechanism or story, escalating with concrete facts
-   and numbers from the notes; a visible event every 3-6 spoken words. 4. PAYOFF: answers the hook; the last line
-   ties back to the opening (so the video loops).
-5. 130-170 words in total (count the words of every shot's text). Fast, plain, vivid spoken English.
+   and numbers from the notes; a visible event every 3-6 spoken words. One idea only: cut every fact the payoff
+   doesn't need. 4. PAYOFF: answers the hook with the most surprising detail, then STOP. LOOP: the last shot's words
+   lead straight back into shot 0's words when the video restarts (e.g. last line "...which is exactly why" →
+   first line "you'd want a copper ship"), so a viewer who keeps watching hears one sentence.
+5. {words_min}-{words_max} words in total (count the words of every shot's text; never more than {words_cap}).
+   Fast, plain, vivid spoken English.
 6. No outro, no sign-off, no "subscribe" / "follow" / "thanks for watching", no question to the audience at the end.
    No first person ("I", "my", "me", "we") except inside a quote from a named source. No hype words ("guaranteed",
    "to the moon"), no predictions. Years are fine.
@@ -190,6 +291,10 @@ nothing the DISPUTED part calls false or uncertain may be stated as fact):
    change; put "level": 1, 2, 3... on the shot that opens each level (ints from 1, strictly increasing).
 9. summary: 1-3 sentences, <= 400 chars, the facts of the video for the description. music_mood: curious | tense |
    upbeat | epic.
+10. comment: the channel's first comment under the video, <= 150 chars: one specific, easy question about the
+   topic that viewers can answer from their own life or opinion (e.g. "Would you have trusted a copper-wrapped ship
+   or a plain wooden one?"). No links, no hashtags, no "subscribe" / "follow" / "like", no facts the notes don't
+   support.
 
 ## Shots
 - {shots_min}-{shots_max} shots; each shot's text is 2-8 words (shot 0 up to 10) and is both the caption and the
@@ -237,7 +342,7 @@ nothing the DISPUTED part calls false or uncertain may be stated as fact):
 ## Story JSON (top level)
 {{"slug": "[a-z0-9-] <= 48 chars", "title": "...", "version": 2, "category": "{category_hint}", "format": "{fmt}",
  "music_mood": "...", "cast": {{"id": {{"look": "gus" | {{look keys}}}}}}, "beats": [ shots ], "summary": "...",
- "hashtags": ["#..." 3-5, never #Shorts], "sources": []}}
+ "comment": "...?", "hashtags": ["#..." 3-5, never #Shorts], "sources": []}}
 Each shot: {{"text", "say"?, "level"?, "set": {{"type", "mood"}}, "keep", "remove": [], "props": [{{"id", "type",
 "pos": [x,y,z], "rot"?: [deg,deg,deg], "scale"?, "anim"?, "delay"?}}], "chars": [{{"id", "pos", "facing", "pose",
 "expr", "talk", "enter"?, "motion"?}}], "signs": [{{"text", "pos", "style", "rot"?: [x,y,z], "delay"?}}],
@@ -255,7 +360,7 @@ Return only the JSON object."""
 
 def vocabulary(cat: dict) -> str:
     lines = []
-    for k in ("sets", "moods", "props", "poses", "exprs", "motions", "enters", "anims", "fx", "sfx", "events", "acts",
+    for k in ("sets", "moods", "props", "poses", "exprs", "motions", "enters", "anims", "fx", "sfx", "events", "acts", "impacts",
               "surfaces", "cam_frames", "cam_moves", "transitions", "sign_styles", "looks", "costume_keys",
               "costumes", "hats", "glasses", "held_props"):
         if k in cat:
@@ -287,7 +392,8 @@ def draft(topic, notes: str, catalog: dict, cfg: dict, problems: list[str] | Non
         title=topic.title_idea, category=cat or f"choose one of {', '.join(topics.CATEGORIES)}",
         category_hint=cat or "one of the categories", fmt=topic.format or "explainer",
         angle=topic.angle or "(find the most surprising true angle in the notes)", notes=notes.strip(),
-        hook_max=HOOK_MAX_WORDS, shots_min=25, shots_max=35, half=catalog.get("frame_half_width", 0.325),
+        hook_max=HOOK_MAX_WORDS, shots_min=18, shots_max=28, half=catalog.get("frame_half_width", 0.325),
+        words_min=TARGET_WORDS[0], words_max=TARGET_WORDS[1], words_cap=TARGET_MAX,
         vocab=vocabulary(catalog), example=example_text(), previous=prev, problems=probs)
     out = llm.generate_json(prompt, models(cfg), temperature=0.8)
     if isinstance(out, dict) and set(out) == {"story"} and isinstance(out["story"], dict):
@@ -319,12 +425,23 @@ def _problems(s, catalog: dict) -> list[str]:
     return p
 
 
+def length_problems(s: dict) -> list[str]:
+    """The writer's own target (soft: a valid story over it is redrafted, but kept if the redrafts can't cut it)."""
+    n = story_mod.words(s)
+    return [f"too long for a Short: {n} words; cut to {TARGET_WORDS[0]}-{TARGET_WORDS[1]} (max {TARGET_MAX}): drop "
+            "the least surprising facts and merge shots"] if n > TARGET_MAX else []
+
+
 def _valid_draft(topic, notes, catalog, cfg, sources, tags, log, problems=None, previous=None) -> dict:
     s = _finish(draft(topic, notes, catalog, cfg, problems, previous), topic, sources, tags)
     for k in range(VALIDATE_REDRAFTS + 1):
         p = _problems(s, catalog)
-        if not p:
+        soft = [] if p else length_problems(s)
+        if not p and (not soft or k == VALIDATE_REDRAFTS):
+            if soft:
+                log(f"writer: {soft[0].split(';')[0]}, kept (the redrafts didn't shorten it)")
             return s
+        p = p or soft
         if k == VALIDATE_REDRAFTS:
             break
         log(f"writer: draft invalid ({len(p)} problem(s)): {'; '.join(p[:6])}; redraft {k + 1}/{VALIDATE_REDRAFTS}")
@@ -376,7 +493,7 @@ def hook_check(s: dict, cfg: dict, log=print) -> list[str]:
 
 FACT = """### TASK: fact_check
 You are a strict fact-checker. Check every claim in this YouTube Short (narration, title, summary and the in-world
-sign texts) against the research notes. A claim fails when the notes don't support it, contradict it, or call it
+sign texts, first comment) against the research notes. A claim fails when the notes don't support it, contradict it, or call it
 disputed; a number fails when it differs from the notes; the title fails when the video doesn't pay it off or it
 misleads. Ignore style.
 
@@ -384,6 +501,7 @@ TITLE: {title}
 NARRATION: {narration}
 SIGNS: {signs}
 SUMMARY: {summary}
+FIRST COMMENT: {comment}
 
 RESEARCH NOTES:
 {notes}
@@ -402,7 +520,7 @@ def _signs(s: dict) -> list[str]:
 def fact_check(s: dict, notes: str, cfg: dict) -> dict:
     res = llm.generate_json(FACT.format(title=s.get("title", ""), narration=" ".join(b["text"] for b in s["beats"]),
                                         signs=" | ".join(_signs(s)) or "(none)", summary=s.get("summary", ""),
-                                        notes=notes.strip()), models(cfg), temperature=0.1)
+                                        comment=s.get("comment") or "(none)", notes=notes.strip()), models(cfg), temperature=0.1)
     if not isinstance(res, dict):
         return {"ok": False, "problems": ["fact-check returned no verdict"]}
     probs = [str(x) for x in res.get("problems") or []]
@@ -442,7 +560,7 @@ def write(topic, cfg: dict, catalog: dict, log=print) -> dict:
 
 # ─── backlog refill ────────────────────────────────────────────────────────
 PROPOSE = """### TASK: propose_topics
-Propose {n} new topics for "Gus Explains", YouTube Shorts that explain an odd, TRUE, checkable fact in 50 seconds
+Propose {n} new topics for "Gus Explains", YouTube Shorts that explain an odd, TRUE, checkable fact in 35 seconds
 with cartoon characters.
 Categories: {cats}. Formats: explainer, or levels (only for category levels: "Levels of X", 4-7 escalating levels).
 Each topic needs a "wait, really?" angle with stakes a viewer can picture, written as the hook would open:

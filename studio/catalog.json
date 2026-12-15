@@ -402,6 +402,13 @@
     "ground",
     "powder"
   ],
+  "impacts": [
+    "splinters",
+    "splash",
+    "debris",
+    "explosion",
+    "none"
+  ],
   "sfx": [
     "whoosh",
     "boom",

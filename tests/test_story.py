@@ -47,7 +47,7 @@ def test_levels():
 
 def test_word_counts():
     def short(s):
-        for b in s["beats"][10:]:
+        for b in s["beats"][1:]:
             b["text"] = "Short text."
     has(mut(short), "too short")
     def long(s):
@@ -114,6 +114,10 @@ def test_events():
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "expr", "who": "gus"})), "expr needs 'expr'")
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "expr", "who": "zed", "expr": "happy"})), "unknown id 'zed'")
     has(mut(lambda s: ev(s, {"at_word": 0, "do": "act", "who": "gus", "act": "run_to"})), "act run_to needs 'pos'")
+    # the engine throws "unknown impact" at render time (2026-12-10 run): the validator must catch it first
+    has(mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "impact": "sparks"})), "unknown impact 'sparks'")
+    has(mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "surface": "lava"})), "unknown surface 'lava'")
+    assert mut(lambda s: ev(s, {"at_word": 0, "do": "impact", "at": [0, 0, 0], "impact": "splash"})) == []
 
 
 def test_cam_rules():
@@ -208,3 +212,12 @@ def test_sources_of_the_wrong_type_are_a_problem_not_a_crash(sources):
     s["sources"] = sources
     assert "sources must be a list" in S._shape(s)
     assert "sources must be a list" in S.validate(s, CAT)
+
+
+def test_comment_rules():
+    assert mut(lambda s: s.update(comment="Would you have trusted a blinking lighthouse?")) == []
+    has(mut(lambda s: s.update(comment="Lighthouses are great.")), "comment: must ask viewers a question")
+    has(mut(lambda s: s.update(comment="Subscribe for more, ok?")), "comment: no links")
+    has(mut(lambda s: s.update(comment="See https://x.org ?")), "comment: no links")
+    has(mut(lambda s: s.update(comment="x" * 151 + "?")), "comment: 152 chars")
+    has(mut(lambda s: s.update(comment=7)), "comment: must be a non-empty string")

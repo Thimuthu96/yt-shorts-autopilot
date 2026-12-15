@@ -34,17 +34,33 @@ def _mapping(expr: str) -> dict:
     return dict(re.findall(r"github\.event\.schedule == '([^']+)' && '([a-z_]+)'", expr))
 
 
-def test_only_the_gus_workflow_is_left():
-    assert sorted(p.name for p in WF.parent.iterdir()) == ["autopilot.yml"]
+def test_only_the_gus_workflows_are_left():
+    assert sorted(p.name for p in WF.parent.iterdir()) == ["autopilot.yml", "stock.yml"]
+
+
+def test_stock_workflow_writes_ahead_and_saves():
+    st = yaml.safe_load((WF.parent / "stock.yml").read_text(encoding="utf-8"))
+    crons = [c["cron"] for c in _on(st)["schedule"]]
+    assert all(int(c.split()[1]) >= 8 for c in crons)  # after Gemini's daily reset (08:00 UTC)
+    assert st["concurrency"]["group"] == "stock"
+    steps = st["jobs"]["write-ahead"]["steps"]
+    write = next(s for s in steps if s.get("name") == "Write stories ahead")
+    assert "python main.py" in write["run"] and "--stock" in write["run"] and "${{" not in write["run"]
+    assert set(write["env"]) >= {"GEMINI_API_KEY", "YT_REFRESH_TOKEN"}  # YouTube: analytics read only
+    assert "FB_PAGE_TOKEN" not in write["env"]
+    save = next(s for s in steps if s.get("name") == "Save the stock")
+    for part in ("python -m autopilot.stock add", "python -m autopilot.topics apply", "stories/stock/",
+                 'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
+        assert part in save["run"], part
 
 
 def test_backup_crons_match_edition_and_concurrency(wf, sessions):
     crons = [c["cron"] for c in _on(wf)["schedule"]]
-    assert crons == ["42 16 * * *", "42 22 * * *"]
+    assert crons == ["42 19 * * *", "42 22 * * *"]
     job = wf["jobs"]["make-and-upload"]
     edition = _mapping(next(s for s in job["steps"] if s.get("name") == "Make and publish")["env"]["EDITION"])
     group = _mapping(job["concurrency"]["group"])
-    assert edition == group == {"42 16 * * *": "short_a", "42 22 * * *": "short_b"}
+    assert edition == group == {"42 19 * * *": "short_a", "42 22 * * *": "short_b"}
     for cron, key in edition.items():  # backup = start_utc + 17 min, every day
         m, h, *rest = cron.split()
         sh, sm = (int(x) for x in sessions[key]["start_utc"].split(":"))
@@ -72,7 +88,8 @@ def test_save_step_commits_history_backlog_and_stories(wf):
     assert save["if"] == "always()"
     for part in ("python -m autopilot.history add", "python -m autopilot.history stories",
                  "python -m autopilot.topics apply", "git add data/history.json topics/backlog.yaml",
-                 "stories/published/", 'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
+                 "stories/published/", "python -m autopilot.stock done", "stories/stock/",
+                 'git reset -q --hard "origin/$GITHUB_REF_NAME"'):
         assert part in run, part
 
 
@@ -92,7 +109,7 @@ def test_cronjobs_dry_run_no_network(monkeypatch, capsys, sessions):
     monkeypatch.setattr(C.getpass, "getpass", boom)
     assert C.main(["--dry-run", "--delete-retired"]) == 0
     out = capsys.readouterr().out
-    assert "Gus Explains · short_a     16:25 UTC, every day" in out
+    assert "Gus Explains · short_a     19:25 UTC, every day" in out
     assert "Gus Explains · short_b     22:25 UTC, every day" in out
     assert "CryptoFX · news_morning" in out and "Dry run: nothing changed." in out
 
@@ -100,7 +117,7 @@ def test_cronjobs_dry_run_no_network(monkeypatch, capsys, sessions):
 def test_cronjobs_jobs_and_retired(sessions):
     job = C.job_for("short_a", sessions["short_a"], "tok", enabled=True)
     assert job["title"] == "Gus Explains · short_a"
-    assert job["schedule"]["hours"] == [16] and job["schedule"]["minutes"] == [25] and job["schedule"]["wdays"] == [-1]
+    assert job["schedule"]["hours"] == [19] and job["schedule"]["minutes"] == [25] and job["schedule"]["wdays"] == [-1]
     assert '"session": "short_a"' in job["extendedData"]["body"] and '"scheduled": "true"' in job["extendedData"]["body"]
     existing = {"CryptoFX · short_a": 1, "CryptoFX · gold": 2, "Gus Explains · short_a": 3, "Other job": 4}
     assert C.retired(existing, sessions) == ["CryptoFX · gold", "CryptoFX · short_a"]

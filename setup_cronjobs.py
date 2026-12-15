@@ -1,7 +1,7 @@
 """Create or fix the cron-job.org timers (the "outside timer") for every edition in config.yaml.
 
 Each edition gets one job titled "Gus Explains · <edition>" that POSTs workflow_dispatch to GitHub at its
-start_utc on the edition's `days` (none = every day): short_a 16:25 and short_b 22:25 UTC. Jobs with that title are
+start_utc on the edition's `days` (none = every day): short_a 19:25 and short_b 22:25 UTC. Jobs with that title are
 updated, missing ones are created, so running it again after changing a time in config.yaml is safe. Other jobs
 are left alone; the crypto channel's jobs (titled "CryptoFX · …") are listed and deleted only with
 --delete-retired (every CryptoFX job, since no edition of config.yaml has that title any more).

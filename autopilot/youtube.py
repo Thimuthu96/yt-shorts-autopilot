@@ -1,7 +1,8 @@
 """Upload to YouTube (YouTube Data API v3). The title / description / tags come from autopilot/metadata.py.
 
-upload() / set_thumbnail() request only SCOPES (youtube.upload). delete_video() needs MANAGE_SCOPES (adds the
-`youtube` scope): a refresh token made by `python get_token.py --manage-scopes`.
+upload() / set_thumbnail() request only SCOPES (youtube.upload). post_comment() needs COMMENT_SCOPES
+(youtube.force-ssl) and delete_video() MANAGE_SCOPES: a refresh token made by `python get_token.py --manage-scopes`
+(owner re-login, 2026-12-15).
 """
 import os
 import re
@@ -18,7 +19,9 @@ from googleapiclient.http import MediaFileUpload
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 MANAGE_SCOPES = SCOPES + ["https://www.googleapis.com/auth/youtube",  # delete videos (scripts/delete_old_content.py)
+                          "https://www.googleapis.com/auth/youtube.force-ssl",  # post a comment (commentThreads)
                           "https://www.googleapis.com/auth/yt-analytics.readonly"]
+COMMENT_SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
 PUBLISH_AT = "%Y-%m-%dT%H:%M:%S.000Z"
 QUOTA_MESSAGE = ("YouTube upload limit reached for today (the API allows about 6 uploads a day: 1,600 of "
                  "10,000 quota units each; it resets at midnight Pacific time). The video is saved in the "
@@ -119,3 +122,20 @@ def delete_video(video_id: str, log=print) -> None:
     """Delete a video; needs MANAGE_SCOPES."""
     _client(MANAGE_SCOPES).videos().delete(id=video_id).execute()
     log(f"Deleted video {video_id}")
+
+
+def post_comment(video_id: str, text: str, log=print) -> str | None:
+    """Post the channel's first comment (a question to viewers) under the video. Returns the comment id, or None:
+    a refusal (token without youtube.force-ssl, comments off, video still processing) is logged, never raised."""
+    try:
+        yt = _client(COMMENT_SCOPES)
+        res = yt.commentThreads().insert(part="snippet", body={"snippet": {
+            "videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}}).execute()
+        log(f"First comment posted: {text}")
+        return res.get("id")
+    except HttpError as e:
+        reason = getattr(e, "reason", "") or str(e)[:200]
+        log(f"First comment not posted ({e.resp.status}: {reason})")
+    except Exception as e:  # e.g. invalid_scope: the refresh token predates the re-login
+        log(f"First comment skipped: {str(e)[:200]}")
+    return None

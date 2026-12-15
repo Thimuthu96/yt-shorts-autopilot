@@ -13,6 +13,15 @@ gus:
   min_backlog: 10             # fewer queued topics in topics/backlog.yaml → Gemini proposes refill_count more after a publish
   refill_count: 15
   max_topics: 3               # topics tried per run (a writer / too-long failure marks the topic failed, next one)
+  stock_target: 4             # stories kept written ahead in stories/stock/ (python main.py --stock, stock.yml)
+  use_stock: true             # publishing runs take the oldest suitable stocked story first (the writer if empty)
+  analytics:                  # topic order from the channel's views (YouTube Analytics; needs yt-analytics.readonly)
+    enabled: true             # false → backlog order with category rotation only
+    window_days: 90           # Shorts published in this window count…
+    settle_days: 3            # …once they are this old (views settle in the first days)
+    min_videos: 2             # a category with fewer Shorts stays at weight 1.0 (keeps being tried)
+    min_weight: 0.5           # weights = category mean views / channel mean views, clamped to these
+    max_weight: 2.0
 
 # ─── Gemini (free tier; never enable billing on the AI Studio project) ──────────────────────────────────────
 llm:
@@ -26,8 +35,8 @@ llm:
 sessions:
   short_a:
     label: Short A
-    start_utc: "16:25"
-    publish_note: "~17:00 UTC"
+    start_utc: "19:25"
+    publish_note: "~20:00 UTC"
     platforms: [youtube, facebook]
   short_b:
     label: Short B
@@ -46,7 +55,7 @@ voice:
 
 # ─── Video ──────────────────────────────────────────────────────────────────────────────────────────────────
 video:
-  max_seconds: 60             # Shorts limit we keep under (45-60 s target)
+  max_seconds: 60             # hard limit (TooLong); the writer aims for 90-115 words ≈ 32-40 s (writer.TARGET_WORDS)
   music_db: -20               # music level under the voice (ducked); tracks in music/tracks.yaml
   render_scale: 1.0           # studio render scale (1.0 = 1080x1920); lower only for local previews
   render_timeout_minutes: 45  # a render still running after this is killed (RenderError, the run fails)
@@ -71,5 +80,6 @@ upload:
   # generic synthetic narrator that doesn't imitate a real person. Gus Explains is a code-animated cartoon with a
   # stock TTS voice, so false; the description still says "Narrated with a synthetic voice." (owner's rule).
   contains_synthetic_media: false
+  first_comment: true         # post the story's "comment" (a question) under each new Short; needs youtube.force-ssl
   set_thumbnail: true         # frame 0; YouTube refuses custom Shorts thumbnails for most channels (ignored)
   disclaimer: "Narrated with a synthetic voice."

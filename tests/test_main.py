@@ -16,7 +16,7 @@ from autopilot import timeline, topics, writer  # noqa: E402
 from autopilot.history import History  # noqa: E402
 
 SAMPLE = json.loads((ROOT / "stories/sample/lighthouse.json").read_text())
-DUE = datetime(2026, 11, 20, 16, 30, tzinfo=timezone.utc)  # 5 min after short_a's start_utc
+DUE = datetime(2026, 11, 20, 19, 30, tzinfo=timezone.utc)  # 5 min after short_a's start_utc
 TODAY = "2026-11-20"
 REAL_MAKE = M.make_short
 
@@ -31,12 +31,13 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(M, "BACKLOG", tmp_path / "backlog.yaml")
     monkeypatch.setattr(M, "OUTPUT", tmp_path / "output")
     monkeypatch.setattr(M, "PUBLISHED", tmp_path / "published")
+    monkeypatch.setattr(M, "STOCK", tmp_path / "stock")
     monkeypatch.setattr(M, "now_utc", lambda: DUE)
     monkeypatch.setattr(M, "platform_off", lambda plat, cfg: "")
 
     def fake_make(cfg, history, session, date, story_path=None, topic_text=None, log=M.log, persist=True,
-                  reuse=False):
-        state["persist"], state["reuse"] = persist, reuse
+                  reuse=False, use_stock=False):
+        state["persist"], state["reuse"], state["use_stock"] = persist, reuse, use_stock
         state["made"] += 1
         state["story_path"] = story_path
         wd = tmp_path / "output" / f"run{state['made']}"
@@ -205,3 +206,42 @@ def test_facebook_paused_in_config_skips_facebook_only():
     assert cfg["facebook"]["enabled"] is False
     assert "facebook.enabled is false" in M.platform_off("facebook", cfg)
     assert M.platform_off("youtube", cfg) == ""
+
+
+def _with_comment(env, monkeypatch, comment, result="C1"):
+    posted = []
+    fake = env["fake_make"]
+
+    def make(*a, **k):
+        made = fake(*a, **k)
+        if comment is not None:
+            made["story"]["comment"] = comment
+        return made
+    monkeypatch.setattr(M, "make_short", make)
+    monkeypatch.setattr(autopilot.youtube, "post_comment",
+                        lambda vid, text, log=print: posted.append((vid, text)) or result, raising=False)
+    return posted
+
+
+def test_first_comment_posted_after_upload(env, monkeypatch):
+    posted = _with_comment(env, monkeypatch, "Would you trust a lighthouse that never blinked?")
+    assert M.main(["--session", "short_a", "--scheduled", "--platforms", "youtube"]) == 0
+    assert posted == [("YT1", "Would you trust a lighthouse that never blinked?")]
+    assert History(M.HISTORY).data["videos"][-1]["comment_id"] == "C1"
+
+
+def test_no_comment_when_story_has_none_or_config_off(env, monkeypatch):
+    posted = _with_comment(env, monkeypatch, None)
+    assert M.main(["--session", "short_a", "--scheduled", "--platforms", "youtube"]) == 0
+    assert posted == []
+    env["cfg"]["upload"]["first_comment"] = False
+    posted = _with_comment(env, monkeypatch, "Any question?")
+    assert M.main(["--session", "short_b", "--scheduled", "--platforms", "youtube", "--force"]) == 0
+    assert posted == []
+
+
+def test_refused_comment_keeps_the_upload(env, monkeypatch):
+    _with_comment(env, monkeypatch, "Any question?", result=None)
+    assert M.main(["--session", "short_a", "--scheduled", "--platforms", "youtube"]) == 0
+    e = History(M.HISTORY).data["videos"][-1]
+    assert e["video_id"] == "YT1" and "comment_id" not in e

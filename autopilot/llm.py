@@ -1,7 +1,7 @@
 """Minimal Gemini client (REST).
 
     generate_json(prompt, models, temperature=0.9) -> dict
-    generate_text(prompt, models, tools=None, temperature=0.7, rounds=2) -> (text, groundingMetadata)
+    generate_text(prompt, models, tools=None, temperature=0.7, rounds=3) -> (text, groundingMetadata)
         tools=[{"google_search": {}}] grounds the answer with Google Search (free tier); no JSON mime type then.
 """
 import json
@@ -12,17 +12,23 @@ import requests
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
+BUSY_WAITS = (10, 30)  # waits after a 500/503 before retrying the same model (then the next model)
+ROUND_WAITS = (60, 180)  # waits before the second and third rounds when every model failed
+
 # Models that returned 404 this run (retired / not available to this key) are skipped next time.
 _unavailable: set[str] = set()
+# (model, grounded) pairs whose daily quota is used up this run: not asked again (a grounded call has its own quota)
+_exhausted: set[tuple[str, bool]] = set()
 
 
 def generate_json(prompt: str, models, temperature: float = 0.9, retries: int = 4) -> dict:
     """models: a model name or a list tried in order.
 
     404 (retired) → skip that model for the rest of the run.
-    500/503 (overloaded) → one quick retry, then the next model.
-    429 (rate limit) → wait and retry the same model.
-    If every model fails, wait a minute and go round the list once more.
+    500/503 (overloaded) → retried after BUSY_WAITS, then the next model.
+    429 per-minute rate limit → wait (retryDelay, at most 60 s) and retry the same model, up to 3 tries.
+    429 daily / missing quota (no per-minute quota id) → the next model at once.
+    If every model fails, wait (ROUND_WAITS) and go round the list again, up to `rounds` times.
     """
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
@@ -37,13 +43,13 @@ def generate_json(prompt: str, models, temperature: float = 0.9, retries: int = 
             "responseMimeType": "application/json",
         },
     }
-    return _run(models, key, body, retries, _parse_json, 2)
+    return _run(models, key, body, retries, _parse_json, 3)
 
 
 def generate_text(prompt: str, models, tools=None, temperature: float = 0.7, retries: int = 4,
-                  rounds: int = 2) -> tuple[str, dict]:
+                  rounds: int = 3) -> tuple[str, dict]:
     """Plain text + the candidate's groundingMetadata ({} when not grounded). Same retry / fallback rules as
-    generate_json; `rounds=1` skips the 60 s wait and second round (e.g. a grounded call that has a fallback)."""
+    generate_json; `rounds=1` skips the waits and later rounds (e.g. a grounded call that has a fallback)."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set")
@@ -58,14 +64,21 @@ def generate_text(prompt: str, models, tools=None, temperature: float = 0.7, ret
 
 def _run(models, key, body, retries, parse, rounds):
     errors = []
+    grounded = bool(body.get("tools"))
+    usable = lambda: [m for m in models if m not in _unavailable and (m, grounded) not in _exhausted]
     for round_no in range(rounds):
+        if not usable():
+            break  # every model is retired or out of quota: waiting won't help
         if round_no:
-            print("All Gemini models busy, waiting 60s before one more round", flush=True)
-            time.sleep(60)
-        for model in [m for m in models if m not in _unavailable]:
+            wait = ROUND_WAITS[min(round_no, len(ROUND_WAITS)) - 1]
+            print(f"All Gemini models busy, waiting {wait}s before one more round", flush=True)
+            time.sleep(wait)
+        for model in usable():
             result, error = _try_model(model, key, body, retries, parse)
             if result is not None:
                 return result
+            if error == "daily quota used up":
+                _exhausted.add((model, grounded))
             errors.append(f"{model}: {error}")
     raise RuntimeError("All Gemini models failed — " + " | ".join(errors[-6:] or ["no models left to try"]))
 
@@ -114,19 +127,26 @@ def _try_model(model: str, key: str, body: dict, retries: int, parse=_parse_json
             return None, "404 not found"
         if r.status_code in (500, 502, 503, 504):
             last_error = f"{r.status_code} busy"
-            if attempt >= 1:
+            if attempt >= len(BUSY_WAITS):
                 print(f"Gemini model '{model}' busy ({r.status_code}), trying the next one", flush=True)
                 return None, last_error
-            time.sleep(10)
+            _log(f"{model} busy, waiting {BUSY_WAITS[attempt]}s")
+            time.sleep(BUSY_WAITS[attempt])  # 503s on the free tier usually clear within a minute
             continue
         if r.status_code == 429:
-            last_error = f"429 rate limit: {r.text[:200]}"
-            if "PerDay" in r.text or "per day" in r.text.lower():
-                _log(f"{model} daily free quota used up, trying the next model")
+            quota_id, delay = quota_info(r.text)
+            last_error = f"429 {quota_id or 'rate limit'}: {r.text[:200]}"
+            if not per_minute(r.text, quota_id):
+                # a daily quota, or a quota this key doesn't have at all (Google Search grounding on the free tier
+                # answered 429 to every request in Dec 2026): waiting doesn't help, the next model might
+                _log(f"{model} quota used up ({quota_id or 'no quota id'}), trying the next model")
                 return None, "daily quota used up"
-            wait = 20 * (attempt + 1)
-            _log(f"{model} rate limit hit, waiting {wait}s")
-            time.sleep(wait)  # free tier is rate-limited per minute
+            if attempt >= 2:
+                _log(f"{model} still rate limited, trying the next model")
+                return None, last_error
+            wait = min(60, delay or 20 * (attempt + 1))
+            _log(f"{model} per-minute rate limit ({quota_id or '?'}), waiting {wait:.0f}s")
+            time.sleep(wait)
             continue
         if r.status_code >= 400:
             raise RuntimeError(f"Gemini error {r.status_code} for {model}: {r.text[:500]}")
@@ -145,6 +165,35 @@ def _try_model(model: str, key: str, body: dict, retries: int, parse=_parse_json
             last_error = str(e)
             continue
     return None, last_error
+
+
+def quota_info(body: str) -> tuple[str, float | None]:
+    """(quotaId, retryDelay seconds) from a 429 error body; ("", None) when it carries none."""
+    try:
+        details = json.loads(body).get("error", {}).get("details") or []
+    except (ValueError, AttributeError):
+        return "", None
+    quota_id, delay = "", None
+    for d in details:
+        for v in d.get("violations") or []:
+            quota_id = quota_id or str(v.get("quotaId") or "")
+        rd = d.get("retryDelay")
+        if isinstance(rd, str) and rd.endswith("s"):
+            try:
+                delay = float(rd[:-1])
+            except ValueError:
+                pass
+    return quota_id, delay
+
+
+def per_minute(body: str, quota_id: str) -> bool:
+    """True for a per-minute rate limit (worth a short wait), False for a daily or missing quota."""
+    if "PerDay" in quota_id or "PerDay" in body or "per day" in body.lower():
+        return False
+    if "PerMinute" in quota_id:
+        return True
+    # no quota id: "exceeded your current quota" without a per-minute id is a quota this key can't use now
+    return "exceeded your current quota" not in body.lower()
 
 
 def _strip_fences(text: str) -> str:
