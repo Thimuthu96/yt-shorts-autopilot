@@ -1561,13 +1561,5 @@
       "title": "https://en.wikipedia.org/wiki/BOAC_Flight_781"
     }
   ],
-  "comment": "Window seat or aisle seat?",
-  "_stock": {
-    "topic_id": null,
-    "title_idea": null,
-    "category": null,
-    "angle": null,
-    "written_at": "2026-12-15T17:04:21+00:00",
-    "source": "sheet:d2a-round-airplane-windows.csv"
-  }
+  "comment": "Window seat or aisle seat?"
 }
