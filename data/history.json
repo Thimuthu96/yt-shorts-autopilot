@@ -753,6 +753,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "brief_date": "2026-12-16",
+      "published_at": "2026-12-16T22:39:38+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "cigar-factory-lectors",
+      "title": "The Job of Reading Novels to Cigar Rollers",
+      "category": "laws_jobs_customs",
+      "format": "explainer",
+      "topic_id": null,
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 38.9,
+      "source": "stock",
+      "video_id": "wo1g1Jl1b7I",
+      "comment_id": "UgxEKluPFhV5bQGWeb94AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

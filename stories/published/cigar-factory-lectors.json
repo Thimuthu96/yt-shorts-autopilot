@@ -1886,13 +1886,5 @@
       "title": "https://en.wikipedia.org/wiki/Montecristo_(cigar)"
     }
   ],
-  "comment": "If someone read to you all day at work, what book would you pick?",
-  "_stock": {
-    "topic_id": null,
-    "title_idea": null,
-    "category": null,
-    "angle": null,
-    "written_at": "2026-12-16T19:32:38+00:00",
-    "source": "sheet:d2b-cigar-factory-readers.csv"
-  }
+  "comment": "If someone read to you all day at work, what book would you pick?"
 }
