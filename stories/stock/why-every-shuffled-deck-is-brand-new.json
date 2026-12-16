@@ -1,0 +1,1057 @@
+{
+  "slug": "why-every-shuffled-deck-is-brand-new",
+  "title": "Why Every Shuffled Deck Is Brand New",
+  "version": 2,
+  "category": "luck_games",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "dealer": {
+      "look": {
+        "costume": "suit",
+        "hat": "bowler",
+        "shirt": "#1A2B4C"
+      }
+    },
+    "math": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    }
+  },
+  "summary": "Shuffling a deck of 52 cards creates one of 68-digit possible orders, meaning a good shuffle almost certainly yields an arrangement never seen before in human history. Mathematicians proved that about seven riffle shuffles are required to completely randomize a deck.",
+  "hashtags": [
+    "#cards",
+    "#math",
+    "#shuffling",
+    "#probability",
+    "#science"
+  ],
+  "beats": [
+    {
+      "text": "Shuffle a deck of cards well,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        },
+        {
+          "id": "dealer",
+          "pos": [
+            0.8,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "dealer",
+          "act": "jump"
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "and you've almost certainly made an order",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "dealer",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "dealer"
+      },
+      "transition": null
+    },
+    {
+      "text": "no one has ever held before.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.8,
+            1.5,
+            -1.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "dealer",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "dealer"
+      },
+      "transition": null
+    },
+    {
+      "text": "A deck has fifty two cards.",
+      "say": "A deck has 52 cards.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "52 CARDS",
+          "pos": [
+            0,
+            2.8,
+            -1.8
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "The first card can be",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "any of fifty two.",
+      "say": "any of 52.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "CARD 1: 52",
+          "pos": [
+            -0.8,
+            3.0,
+            -1.0
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "static",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "The second, any of the fifty one left.",
+      "say": "The second, any of the 51 left.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "CARD 2: 51",
+          "pos": [
+            0.8,
+            3.0,
+            -1.0
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "dealer",
+          "act": "point_at",
+          "id": "tbl"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "dealer"
+      },
+      "transition": null
+    },
+    {
+      "text": "Then fifty, then forty nine,",
+      "say": "Then 50, then 49,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "50 x 49...",
+          "pos": [
+            0,
+            3.2,
+            -1.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "all the way down to one.",
+      "say": "all the way down to 1.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "...x 3 x 2 x 1",
+          "pos": [
+            0,
+            3.2,
+            -1.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Multiply all of that,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "52!",
+          "pos": [
+            0,
+            3.0,
+            -1.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and you get a number",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "sixty eight digits long.",
+      "say": "68 digits long.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "68 DIGITS",
+          "pos": [
+            0,
+            3.2,
+            -1.0
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0,
+            2.0,
+            -1.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Every person who ever lived",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        },
+        {
+          "id": "dealer",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "dealer",
+          "motion": "run_across"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "frame": "wide",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "could shuffle all their life",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "dealer",
+          "act": "jump"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "dealer"
+      },
+      "transition": null
+    },
+    {
+      "text": "and never get close to repeating one.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "0 MATCHES",
+          "pos": [
+            0.8,
+            3.0,
+            -1.2
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "dealer",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "dealer"
+      },
+      "transition": null
+    },
+    {
+      "text": "But it has to be a real shuffle.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "cross",
+          "expr": "neutral",
+          "talk": true
+        },
+        {
+          "id": "math",
+          "pos": [
+            0.8,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Mathematicians worked out that",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "math",
+          "act": "point_at",
+          "id": "tbl2"
+        },
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "math",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "medium",
+        "subject": "math"
+      },
+      "transition": null
+    },
+    {
+      "text": "about seven riffle shuffles",
+      "say": "about 7 riffle shuffles",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "7 SHUFFLES",
+          "pos": [
+            0,
+            3.0,
+            -1.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "math",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "math"
+      },
+      "transition": null
+    },
+    {
+      "text": "are enough to truly mix a deck.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0,
+            2.0,
+            -1.5
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "math"
+      },
+      "transition": null
+    },
+    {
+      "text": "Fewer, and the old order",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "worried",
+          "talk": true
+        },
+        {
+          "id": "dealer",
+          "pos": [
+            0.8,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "sad",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "still shows through.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "question",
+          "at": [
+            0.8,
+            2.5,
+            -1.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "dealer",
+          "pose": "facepalm"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "dealer"
+      },
+      "transition": null
+    },
+    {
+      "text": "So shuffle seven times.",
+      "say": "So shuffle 7 times.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "SHUFFLE 7X",
+          "pos": [
+            0,
+            3.0,
+            -1.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "dealer",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "dealer"
+      },
+      "transition": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Shuffling",
+      "title": "https://en.wikipedia.org/wiki/Shuffling"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Factorial",
+      "title": "https://en.wikipedia.org/wiki/Factorial"
+    }
+  ],
+  "comment": "How many times do you shuffle before you deal?",
+  "_stock": {
+    "topic_id": null,
+    "title_idea": null,
+    "category": null,
+    "angle": null,
+    "written_at": "2026-12-16T19:39:33+00:00",
+    "source": "sheet:d3b-every-shuffle-is-new.csv"
+  }
+}

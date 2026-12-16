@@ -1,0 +1,1898 @@
+{
+  "slug": "cigar-factory-lectors",
+  "title": "The Job of Reading Novels to Cigar Rollers",
+  "version": 2,
+  "category": "laws_jobs_customs",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "lector": {
+      "look": {
+        "costume": "suit",
+        "hat": "bowler",
+        "prop": "book",
+        "mustache": true
+      }
+    },
+    "roller1": {
+      "look": {
+        "costume": "worker",
+        "shirt": "#E8D8B8",
+        "hat": "straw"
+      }
+    },
+    "roller2": {
+      "look": {
+        "costume": "worker",
+        "shirt": "#C2B280",
+        "apron": "#5C4033"
+      }
+    },
+    "boss": {
+      "look": {
+        "costume": "suit",
+        "hat": "top",
+        "coat": "#2B2B2B",
+        "mustache": true
+      }
+    }
+  },
+  "summary": "In nineteenth-century Cuba, cigar rollers hired a lector to read newspapers and classic novels from an elevated platform while they worked. The tradition spread to Tampa before owners replaced lectors with radios in 1931, but Cuba kept the practice alive.",
+  "hashtags": [
+    "#cigars",
+    "#history",
+    "#oddjobs",
+    "#cuba",
+    "#books"
+  ],
+  "beats": [
+    {
+      "text": "If you rolled cigars in Cuba in 1865,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "work_tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        },
+        {
+          "id": "crate_pile",
+          "type": "crate",
+          "pos": [
+            -2.2,
+            0.0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "roller1",
+          "pos": [
+            -0.8,
+            0.0,
+            -1.3
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "Cuba 1865",
+          "pos": [
+            0.0,
+            3.1,
+            -2.0
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "1865",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.4,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "roller1",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "a coworker might read you novels",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [
+        "gus"
+      ],
+      "props": [
+        {
+          "id": "stage_crate",
+          "type": "crate",
+          "pos": [
+            1.6,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "lector",
+          "pos": [
+            1.6,
+            0.9,
+            -2.0
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "excited",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "lector",
+          "pose": "present"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "roller1",
+          "expr": "happy"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "lector",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "all day long.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "motion",
+          "who": "roller1",
+          "motion": "bob"
+        },
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "lector",
+          "pose": "hold"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "roller1",
+        "look_at": "lector",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "That person was called the lector,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [
+        "roller1"
+      ],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "EL LECTOR",
+          "pos": [
+            1.6,
+            3.6,
+            -2.0
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "lector",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "lector",
+        "angle": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "the reader.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "THE READER",
+          "pos": [
+            1.6,
+            3.0,
+            -2.0
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "lector",
+          "pose": "present"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "lector",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "The workers chose",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "roll_bench",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "roller1",
+          "pos": [
+            -1.1,
+            0.0,
+            -1.3
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "roller2",
+          "pos": [
+            0.6,
+            0.0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "cheer",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "VOTE",
+          "pos": [
+            -0.2,
+            3.0,
+            -2.0
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "roller1",
+          "act": "jump"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "roller1",
+        "look_at": "roller2",
+        "roll": -5
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "the reader themselves.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "lector",
+          "pos": [
+            2.0,
+            0.0,
+            -1.6
+          ],
+          "facing": "left",
+          "pose": "wave",
+          "expr": "happy",
+          "talk": false,
+          "enter": "right",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "lector",
+          "expr": "smug"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "roller2",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "roller2",
+        "look_at": "lector"
+      },
+      "transition": null
+    },
+    {
+      "text": "And they paid for it,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "pay_tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        },
+        {
+          "id": "coin1",
+          "type": "coin",
+          "pos": [
+            -0.2,
+            1.05,
+            -1.6
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "coin2",
+          "type": "coin",
+          "pos": [
+            0.1,
+            1.05,
+            -1.6
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "roller1",
+          "pos": [
+            -1.0,
+            0.0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "roller1",
+          "act": "point_at",
+          "id": "coin1"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "roller1",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "giving up to fifty cents",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "coin3",
+          "type": "coin",
+          "pos": [
+            0.35,
+            1.05,
+            -1.6
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "50 CENTS",
+          "pos": [
+            0.1,
+            2.7,
+            -1.8
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.1,
+            1.15,
+            -1.6
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "50c",
+          "style": "chalk",
+          "pos": [
+            0.1,
+            2.1,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "closeUp",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "of their weekly pay.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "WEEKLY PAY",
+          "pos": [
+            -0.9,
+            3.0,
+            -1.6
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "roller1",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "roller1",
+        "look_at": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "The reader sat on a platform",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "base_crate1",
+          "type": "crate",
+          "pos": [
+            0.0,
+            0.0,
+            -2.4
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "base_crate2",
+          "type": "crate",
+          "pos": [
+            -1.0,
+            0.0,
+            -2.4
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "base_crate3",
+          "type": "crate",
+          "pos": [
+            1.0,
+            0.0,
+            -2.4
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "chair_top",
+          "type": "chair",
+          "pos": [
+            0.0,
+            1.1,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "lector",
+          "pos": [
+            0.0,
+            1.1,
+            -2.2
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "PLATFORM",
+          "pos": [
+            0.0,
+            4.3,
+            -2.4
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "lector",
+          "pose": "present"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "lector",
+        "angle": -8,
+        "roll": -4
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "in the middle of the factory.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl_side",
+          "type": "table",
+          "pos": [
+            -2.2,
+            0.0,
+            -1.5
+          ]
+        },
+        {
+          "id": "tbl_side2",
+          "type": "table",
+          "pos": [
+            2.2,
+            0.0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "roller1",
+          "pos": [
+            -2.2,
+            0.0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "roller2",
+          "pos": [
+            2.2,
+            0.0,
+            -1.1
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "roller1",
+          "act": "look_at",
+          "id": "lector"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "roller2",
+          "act": "look_at",
+          "id": "lector"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "lector"
+      },
+      "transition": null
+    },
+    {
+      "text": "Newspapers first.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [
+        "roller1",
+        "roller2",
+        "tbl_side",
+        "tbl_side2"
+      ],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "NEWS",
+          "pos": [
+            0.0,
+            4.0,
+            -2.4
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "lector",
+          "pose": "hold"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "lector",
+        "angle": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Novels later,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "NOVELS",
+          "pos": [
+            0.0,
+            4.0,
+            -2.4
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "lector",
+          "expr": "excited"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "lector",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "acted out like a play.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "lector",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "lector",
+          "motion": "bob"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "lector",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "One favorite was",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "book_tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "think",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "The Count of Monte Cristo.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "MONTE CRISTO",
+          "pos": [
+            0.0,
+            3.2,
+            -1.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0.0,
+            2.0,
+            -1.4
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "A famous cigar brand, Montecristo,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cigar_box",
+          "type": "crate",
+          "pos": [
+            0.0,
+            0.0,
+            -1.6
+          ],
+          "scale": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0.0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "MONTECRISTO",
+          "pos": [
+            0.0,
+            2.6,
+            -1.6
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "cigar_box"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "cigar_box",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "is named after that book.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.0,
+            1.2,
+            -1.6
+          ],
+          "scale": 0.7
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "The job spread",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "palm1",
+          "type": "palm",
+          "pos": [
+            -3.0,
+            0.0,
+            -8.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "palm2",
+          "type": "palm",
+          "pos": [
+            3.0,
+            0.0,
+            -9.0
+          ],
+          "scale": 1.1
+        }
+      ],
+      "chars": [
+        {
+          "id": "lector",
+          "pos": [
+            -1.2,
+            0.0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "carry",
+          "expr": "happy",
+          "talk": false,
+          "enter": "left",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "lector",
+          "motion": "bob"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "lector"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "to the cigar factories",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate_shop",
+          "type": "crate",
+          "pos": [
+            1.2,
+            0.0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "CIGAR FACTORY",
+          "pos": [
+            0.5,
+            3.2,
+            -3.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "lector",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "lector",
+        "look_at": "crate_shop"
+      },
+      "transition": null
+    },
+    {
+      "text": "of Tampa, Florida.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "TAMPA, FL",
+          "pos": [
+            0.0,
+            3.6,
+            -2.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "lector",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "lector",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "Then in 1931,",
+      "set": {
+        "type": "office",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "desk",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "boss",
+          "pos": [
+            0.0,
+            0.0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "cross",
+          "expr": "angry",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1931",
+          "pos": [
+            0.0,
+            3.2,
+            -1.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "boss",
+        "roll": -6
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "the owners there banned the readers",
+      "set": {
+        "type": "office",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "lector",
+          "pos": [
+            -1.6,
+            0.0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "BANNED!",
+          "pos": [
+            -0.6,
+            3.4,
+            -1.8
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "boss",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "lector",
+          "act": "cower"
+        }
+      ],
+      "cam": {
+        "move": "panL",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "boss",
+        "look_at": "lector",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "and brought in a radio instead.",
+      "set": {
+        "type": "office",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [
+        "lector"
+      ],
+      "props": [
+        {
+          "id": "radio_box",
+          "type": "crate",
+          "pos": [
+            1.4,
+            0.0,
+            -1.6
+          ],
+          "scale": 0.8
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "RADIO",
+          "pos": [
+            1.4,
+            2.4,
+            -1.6
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            1.4,
+            1.2,
+            -1.4
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "boss",
+          "expr": "smug"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "boss",
+          "pose": "present"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "boss",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "But in Cuba,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cuba_platform",
+          "type": "crate",
+          "pos": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "lector",
+          "pos": [
+            0.0,
+            1.1,
+            -2.0
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "CUBA",
+          "pos": [
+            0.0,
+            4.3,
+            -2.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "lector",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "lector",
+        "angle": -6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "the readers never stopped.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "side_tbl",
+          "type": "table",
+          "pos": [
+            -1.8,
+            0.0,
+            -1.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "roller1",
+          "pos": [
+            -1.8,
+            0.0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "cheer",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "TRADITION",
+          "pos": [
+            0.0,
+            4.2,
+            -2.2
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "roller1",
+          "act": "jump"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "lector",
+        "look_at": "roller1"
+      },
+      "transition": null
+    },
+    {
+      "text": "And the story goes on.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [
+        "cuba_platform",
+        "lector",
+        "side_tbl",
+        "roller1"
+      ],
+      "props": [
+        {
+          "id": "end_tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "wave",
+          "expr": "happy",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.0,
+            1.8,
+            -1.0
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Lector_(cigar_manufacture)",
+      "title": "https://en.wikipedia.org/wiki/Lector_(cigar_manufacture)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ybor_City_cigar_makers%27_strike_of_1931",
+      "title": "https://en.wikipedia.org/wiki/Ybor_City_cigar_makers%27_strike_of_1931"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Montecristo_(cigar)",
+      "title": "https://en.wikipedia.org/wiki/Montecristo_(cigar)"
+    }
+  ],
+  "comment": "If someone read to you all day at work, what book would you pick?",
+  "_stock": {
+    "topic_id": null,
+    "title_idea": null,
+    "category": null,
+    "angle": null,
+    "written_at": "2026-12-16T19:32:38+00:00",
+    "source": "sheet:d2b-cigar-factory-readers.csv"
+  }
+}

@@ -1,0 +1,3 @@
+Fix these, then move the sheet back into sheets/:
+
+- Gemini couldn't stage it within the checks: beat 11: 10 words (2-8); beat 15: 11 words (2-8)
