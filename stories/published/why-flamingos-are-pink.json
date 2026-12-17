@@ -1596,13 +1596,5 @@
       "title": "https://en.wikipedia.org/wiki/Carotenoid"
     }
   ],
-  "comment": "What would you look like if you were the color of your favorite food?",
-  "_stock": {
-    "topic_id": null,
-    "title_idea": null,
-    "category": null,
-    "angle": null,
-    "written_at": "2026-12-16T19:35:28+00:00",
-    "source": "sheet:d3a-why-flamingos-are-pink.csv"
-  }
+  "comment": "What would you look like if you were the color of your favorite food?"
 }
