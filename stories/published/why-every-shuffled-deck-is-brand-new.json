@@ -1045,13 +1045,5 @@
       "title": "https://en.wikipedia.org/wiki/Factorial"
     }
   ],
-  "comment": "How many times do you shuffle before you deal?",
-  "_stock": {
-    "topic_id": null,
-    "title_idea": null,
-    "category": null,
-    "angle": null,
-    "written_at": "2026-12-16T19:39:33+00:00",
-    "source": "sheet:d3b-every-shuffle-is-new.csv"
-  }
+  "comment": "How many times do you shuffle before you deal?"
 }

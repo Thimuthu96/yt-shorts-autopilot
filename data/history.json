@@ -801,6 +801,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "brief_date": "2026-12-17",
+      "published_at": "2026-12-17T22:40:02+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-every-shuffled-deck-is-brand-new",
+      "title": "Why Every Shuffled Deck Is Brand New",
+      "category": "luck_games",
+      "format": "explainer",
+      "topic_id": null,
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 34.8,
+      "source": "stock",
+      "video_id": "Xxx_D-U1aPs",
+      "comment_id": "Ugzdc4tkI9GOJjflfV94AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
