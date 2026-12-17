@@ -890,9 +890,9 @@
   format: levels
   angle: See how friction and geometry escalate holding power across 5 levels, from tying a simple shoe knot to
     securing a multi-ton ship at harbour.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-17'
+  reason: 'invalid story: too short: 84 words (90-170)'
 - id: why-roulette-numbers-always-add-up-to-66
   title_idea: Why Roulette Numbers Always Add Up to 666
   category: luck_games
@@ -944,8 +944,8 @@
   format: levels
   angle: Track how ocean depth escalates across 5 levels, from a mild squeeze at 10 feet to crushing a hollow steel
     barrel instantly at the trench floor.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-17'
   reason: null
 - id: why-doing-favors-makes-people-like-you-m
   title_idea: Why Doing Favors Makes People Like You More
@@ -973,4 +973,115 @@
     moisture on your tongue and eyes would boil away instantly.
   status: stocked
   used_on: '2026-12-15'
+  reason: null
+- id: why-sailors-kept-crickets-in-bamboo-cage
+  title_idea: Why Sailors Kept Crickets in Bamboo Cages
+  category: history
+  format: explainer
+  angle: If your clock stopped at sea, you'd rely on a live cricket's chirp speed to tell time.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-ancient-timekeeping
+  title_idea: Levels of Ancient Timekeeping
+  category: levels
+  format: levels
+  angle: From burning knot ropes to exploding incense clocks, ancient workers measured hours with fire.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-dropped-a-heavy-safe-in-deep
+  title_idea: What If You Dropped a Heavy Safe in Deep Water
+  category: what_if
+  format: explainer
+  angle: If you drop a steel safe into the ocean, it won't hit the bottom because pressure crushes it first.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-castle-doors-had-deliberately-uneven
+  title_idea: Why Castle Doors Had Deliberately Uneven Steps
+  category: history
+  format: explainer
+  angle: If you rush up a castle staircase, you'd trip because defenders built random step heights to catch invaders.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-testing-mine-air-with-canarie
+  title_idea: The Job of Testing Mine Air With Canaries
+  category: laws_jobs_customs
+  format: explainer
+  angle: Workers carried singing birds underground not just for company, but because tiny lungs reveal invisible
+    gas.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-ships-burned-sulfur-inside-cabin
+  title_idea: Why Old Ships Burned Sulfur Inside Cabins
+  category: science
+  format: explainer
+  angle: If you sailed in the 1800s, crew members would deliberately fill your sleeping quarters with toxic smoke
+    to kill rats.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-lighthousekeepers-rubbed-butter-on-w
+  title_idea: Why Lighthousekeepers Rubbed Butter on Windows
+  category: history
+  format: explainer
+  angle: If a storm hit the tower, keepers smeared greasy fats on the glass to stop crashing sea salt from sticking.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-law-that-punished-bakers-with-extra
+  title_idea: The Law That Punished Bakers With Extra Bread
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you cheated on a loaf's weight in medieval towns, the judge forced you to give away free pastries until
+    broke.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-pulled-a-lever-on-a-steam-tr
+  title_idea: What If You Pulled a Lever on a Steam Train
+  category: engineering
+  format: explainer
+  angle: If you reverse a speeding locomotive's valve, the wheels lock and slide while pistons explode.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-playing-cards-used-woodblock-stencil
+  title_idea: Why Playing Cards Used Woodblock Stencils
+  category: luck_games
+  format: explainer
+  angle: If you played cards in 1500, you could read the back of every card because the cheap ink bled through the
+    paper.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-psychological-trap-of-the-free-hotel
+  title_idea: The Psychological Trap of the Free Hotel Soap
+  category: psychology
+  format: explainer
+  angle: If you steal miniature toiletries, you are falling for a marketing trick that makes you pay double for
+    room rent.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-submarines-use-green-flares-for-dist
+  title_idea: Why Submarines Use Green Flares for Distress
+  category: science
+  format: explainer
+  angle: If your sub sank, firing a red flare would fail because red light disappears instantly under dark ocean
+    water.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-iron-cannons-had-lead-plugs
+  title_idea: Why Old Iron Cannons Had Lead Plugs
+  category: engineering
+  format: explainer
+  angle: If gunners spotted an air bubble inside a heavy cast cannon, they hammered soft lead straight into the
+    metal.
+  status: queued
+  used_on: null
   reason: null
