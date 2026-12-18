@@ -1,0 +1,1509 @@
+{
+  "slug": "why-doorways-make-you-forget",
+  "title": "Why Doorways Make You Forget",
+  "version": 2,
+  "category": "psychology",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "walker": {
+      "look": {
+        "costume": "plain",
+        "glasses": "round"
+      }
+    },
+    "radvansky": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "square",
+        "prop": "clipboard"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Event_perception",
+      "title": "Event perception"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Context-dependent_memory",
+      "title": "Context-dependent memory"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Working_memory",
+      "title": "Working memory"
+    }
+  ],
+  "summary": "In a 2011 Notre Dame study led by Gabriel Radvansky, researchers showed that walking through a doorway triggers the doorway effect. Event Segmentation Theory explains that the brain treats doors as environmental event boundaries, shifting working memory focus to process the new room.",
+  "comment": "Have you ever walked into a room and completely forgotten what you went in for?",
+  "hashtags": [
+    "#Psychology",
+    "#BrainScience",
+    "#Memory",
+    "#ScienceFacts",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If stepping through a single doorway",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "chair1",
+          "type": "chair",
+          "pos": [
+            -1.8,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            -1.2,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "walker",
+          "act": "run_to",
+          "pos": [
+            0.8,
+            0,
+            -1.4
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "wipes what you were looking for,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "question",
+          "at": [
+            0.8,
+            2.5,
+            -1.4
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "walker",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "walker",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "you haven't lost your mind.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "walker",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "walker"
+      },
+      "transition": null
+    },
+    {
+      "text": "You just crossed an event boundary.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door2",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "EVENT BOUNDARY",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "In 2011, Notre Dame researchers",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "radvansky",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "2011",
+          "style": "paper",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "radvansky",
+          "act": "point_at",
+          "id": "tbl2"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "radvansky",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "led by Gabriel Radvansky",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "G. Radvansky",
+          "style": "chalk",
+          "pos": [
+            0.5,
+            3.1,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "radvansky",
+          "pose": "present"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "radvansky",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "radvansky",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "tested people walking through doors.",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door3",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            -1.5,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "walker",
+          "act": "run_to",
+          "pos": [
+            1.2,
+            0,
+            -1.4
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Memory recall dropped immediately,",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "question",
+          "at": [
+            1.2,
+            2.5,
+            -1.4
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "walker",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "walker",
+          "expr": "worried"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "creating the doorway effect.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door4",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "DOORWAY EFFECT",
+          "style": "banner",
+          "pos": [
+            0,
+            3.3,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Event Segmentation Theory explains why.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "SEGMENTATION",
+          "style": "plank",
+          "pos": [
+            -1.5,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Your brain cuts continuous life",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crateA",
+          "type": "crate",
+          "pos": [
+            -1.5,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "crateB",
+          "type": "crate",
+          "pos": [
+            1.5,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "radvansky",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "radvansky",
+          "motion": "shake"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "radvansky"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "into discrete event chapters",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "CHAPTER 1",
+          "style": "paper",
+          "pos": [
+            -1.5,
+            3.0,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "CHAPTER 2",
+          "style": "paper",
+          "pos": [
+            1.5,
+            3.0,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "radvansky",
+          "act": "point_at",
+          "id": "crateA"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "radvansky"
+      },
+      "transition": null
+    },
+    {
+      "text": "to help plan future actions.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl3",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "chair2",
+          "type": "chair",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            -0.8,
+            0,
+            -1.3
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "walker",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Walking through just one doorway",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door5",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            -1.5,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "walker",
+          "act": "run_to",
+          "pos": [
+            1.0,
+            0,
+            -1.4
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "impairs recall as much",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "walker",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "walker",
+          "pose": "cower"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "as walking across an entire building.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "car1",
+          "type": "train_car",
+          "pos": [
+            0,
+            0,
+            -5
+          ]
+        },
+        {
+          "id": "doorA",
+          "type": "door",
+          "pos": [
+            -3,
+            0,
+            -3
+          ]
+        },
+        {
+          "id": "doorB",
+          "type": "door",
+          "pos": [
+            3,
+            0,
+            -3
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "ENTIRE BUILDING",
+          "style": "metal",
+          "pos": [
+            0,
+            3.3,
+            -4
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Your working memory shifts focus",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl4",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.4
+          ]
+        },
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0,
+            1.0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "radvansky",
+          "pos": [
+            -1.0,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "WORKING MEMORY",
+          "style": "banner",
+          "pos": [
+            0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "radvansky"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "to process the new room.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "NEW ROOM",
+          "style": "paper",
+          "pos": [
+            0.5,
+            3.0,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "radvansky",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "radvansky",
+          "expr": "neutral"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "radvansky"
+      },
+      "transition": null
+    },
+    {
+      "text": "Context-dependent memory research shows",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "CONTEXT STUDY",
+          "style": "plank",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "retrieval works best where encoded.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "chair3",
+          "type": "chair",
+          "pos": [
+            -1.5,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "tbl5",
+          "type": "table",
+          "pos": [
+            -1.5,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            -1.5,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "ENCODED HERE",
+          "style": "paper",
+          "pos": [
+            -1.5,
+            3.0,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "walker",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "walker"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Memories aren't erased or purged,",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl6",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.4
+          ]
+        },
+        {
+          "id": "jar2",
+          "type": "jar",
+          "pos": [
+            0,
+            1.0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "radvansky",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "cross",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "radvansky",
+          "motion": "shake"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "radvansky"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "just pushed out of active memory,",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "radvansky",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "radvansky",
+          "expr": "worried"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "ACTIVE BUFFER",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "radvansky"
+      },
+      "transition": null
+    },
+    {
+      "text": "which is what happens",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door6",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "walker",
+          "pos": [
+            0.5,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "shrug",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "walker",
+          "act": "cower"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "walker",
+        "roll": 6
+      },
+      "transition": "whipL"
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-you-forget-what-you-came-for-at-door",
+    "title_idea": "Why You Forget What You Came For at Doors",
+    "category": "psychology",
+    "angle": "The second you step through a doorway, your brain treats the frame as an event boundary, actively purging short-term memories from the previous room to reset.",
+    "written_at": "2026-12-18T18:34:17+00:00",
+    "source": "writer"
+  }
+}

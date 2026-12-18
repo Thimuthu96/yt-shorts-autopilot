@@ -1,0 +1,1190 @@
+{
+  "slug": "levels-of-ancient-timekeeping",
+  "title": "Levels of Ancient Timekeeping",
+  "version": 2,
+  "category": "levels",
+  "format": "levels",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "doctor": {
+      "look": {
+        "costume": "doctor"
+      }
+    },
+    "patient": {
+      "look": {
+        "costume": "plain"
+      }
+    },
+    "poet": {
+      "look": {
+        "costume": "plain",
+        "hat": "beret"
+      }
+    },
+    "king": {
+      "look": {
+        "costume": "king",
+        "crown": true
+      }
+    },
+    "polymath": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Incense_clock",
+      "title": "Incense clock"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Candle_clock",
+      "title": "Candle clock"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/History_of_timekeeping_devices",
+      "title": "History of timekeeping devices"
+    }
+  ],
+  "summary": "Before mechanical clocks, ancient societies measured time with fire. Chinese doctors used broken incense sticks to time medicine doses, 6th-century poets recorded sectioned candles, King Alfred built draft-proof lanterns for 24-hour tracking, and Al-Jazari designed counterweighted candle clocks in 1206.",
+  "comment": "Would you have trusted a burning candle to track your workday?",
+  "hashtags": [
+    "#AncientHistory",
+    "#Inventions",
+    "#Timekeeping",
+    "#HistoryFacts",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If your doctor prescribed medicine on fire,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "med_jar",
+          "type": "jar",
+          "pos": [
+            0.4,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "doctor",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "patient",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            0.4,
+            1.2,
+            -1.8
+          ],
+          "scale": 0.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "doctor",
+          "act": "point_at",
+          "id": "med_jar"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "patient",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "doctor",
+        "look_at": "patient"
+      },
+      "transition": null
+    },
+    {
+      "text": "you were timing ancient hours.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "BURNING TIME",
+          "pos": [
+            0,
+            3.1,
+            -2.5
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "patient",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "patient"
+      },
+      "transition": null
+    },
+    {
+      "text": "Level one: medical incense clocks.",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "LEVEL 1",
+          "pos": [
+            0,
+            3.3,
+            -2.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Chinese doctors made breaks in incense sticks,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "doctor",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            0.2,
+            1.1,
+            -1.8
+          ],
+          "scale": 0.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "doctor",
+          "act": "point_at",
+          "id": "tbl"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "doctor"
+      },
+      "transition": null
+    },
+    {
+      "text": "so patients timed medication as fire burned.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "patient",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "patient",
+          "expr": "excited"
+        },
+        {
+          "at_word": 5,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.2,
+            1.1,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "doctor",
+        "look_at": "patient"
+      },
+      "transition": null
+    },
+    {
+      "text": "Level two: Chinese sectioned candles.",
+      "level": 2,
+      "set": {
+        "type": "office",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "LEVEL 2",
+          "pos": [
+            0,
+            3.3,
+            -2.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "In AD 520, poet You Jiangu",
+      "say": "In A D five twenty, poet You Jiangu",
+      "set": {
+        "type": "office",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "poet",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "AD 520",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.8
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "poet",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "poet"
+      },
+      "transition": null
+    },
+    {
+      "text": "described a twelve-inch candle in twelve sections,",
+      "set": {
+        "type": "office",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "12 INCHES",
+          "pos": [
+            0.5,
+            2.8,
+            -2.5
+          ],
+          "style": "chalk"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "12 MARKS",
+          "pos": [
+            0.5,
+            2.0,
+            -2.5
+          ],
+          "style": "chalk"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "poet"
+      },
+      "transition": null
+    },
+    {
+      "text": "which burned in four hours.",
+      "set": {
+        "type": "office",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            0,
+            1.5,
+            -2.0
+          ],
+          "scale": 0.6
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "4 HOURS",
+          "pos": [
+            0,
+            3.1,
+            -2.8
+          ],
+          "style": "metal"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "poet"
+      },
+      "transition": null
+    },
+    {
+      "text": "Level three: King Alfred's lanterns.",
+      "level": 3,
+      "set": {
+        "type": "castle_yard",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "LEVEL 3",
+          "pos": [
+            0,
+            3.3,
+            -2.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "King Alfred used six wax candles,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lantern1",
+          "type": "lantern",
+          "pos": [
+            0.6,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "king",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "6 CANDLES",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.8
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "king",
+          "act": "point_at",
+          "id": "lantern1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "king"
+      },
+      "transition": null
+    },
+    {
+      "text": "marked at one-inch intervals for twenty minutes,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "1-INCH MARKS",
+          "pos": [
+            0.6,
+            2.5,
+            -2.0
+          ],
+          "style": "paper"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "20 MINS",
+          "pos": [
+            0.6,
+            3.2,
+            -2.8
+          ],
+          "style": "metal"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "king"
+      },
+      "transition": null
+    },
+    {
+      "text": "shielded in horn lanterns across twenty-four hours.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            0.6,
+            1.2,
+            -1.8
+          ],
+          "scale": 0.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "king",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "24 HOURS",
+          "pos": [
+            0,
+            3.3,
+            -2.8
+          ],
+          "style": "banner"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "king"
+      },
+      "transition": null
+    },
+    {
+      "text": "Level four: Al-Jazari's counterweight clock.",
+      "level": 4,
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "LEVEL 4",
+          "pos": [
+            0,
+            3.3,
+            -2.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "In 1206, polymath Al-Jazari designed",
+      "say": "In twelve oh six, polymath Al-Jazari designed",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            0.6,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "polymath",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "AD 1206",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "polymath",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "polymath"
+      },
+      "transition": null
+    },
+    {
+      "text": "a bayonet fitting and counterweights,",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "BAYONET FITTING",
+          "pos": [
+            0.5,
+            3.1,
+            -2.8
+          ],
+          "style": "metal"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "polymath",
+          "act": "point_at",
+          "id": "gear1"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "polymath"
+      },
+      "transition": null
+    },
+    {
+      "text": "pushing the burning candle upward constantly.",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            0.6,
+            1.8,
+            -2.0
+          ],
+          "scale": 0.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "polymath",
+          "motion": "hop"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "polymath"
+      },
+      "transition": null
+    },
+    {
+      "text": "Fire tracked your hours, which is why",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "armsUp",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    }
+  ],
+  "_stock": {
+    "topic_id": "levels-of-ancient-timekeeping",
+    "title_idea": "Levels of Ancient Timekeeping",
+    "category": "levels",
+    "angle": "From burning knot ropes to exploding incense clocks, ancient workers measured hours with fire.",
+    "written_at": "2026-12-18T18:40:30+00:00",
+    "source": "writer"
+  }
+}

@@ -872,8 +872,8 @@
   format: explainer
   angle: The second you step through a doorway, your brain treats the frame as an event boundary, actively purging
     short-term memories from the previous room to reset.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-18'
   reason: null
 - id: why-metal-feels-colder-than-wood-at-room
   title_idea: Why Metal Feels Colder Than Wood at Room Temp
@@ -987,17 +987,17 @@
   category: levels
   format: levels
   angle: From burning knot ropes to exploding incense clocks, ancient workers measured hours with fire.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-18'
   reason: null
 - id: what-if-you-dropped-a-heavy-safe-in-deep
   title_idea: What If You Dropped a Heavy Safe in Deep Water
   category: what_if
   format: explainer
   angle: If you drop a steel safe into the ocean, it won't hit the bottom because pressure crushes it first.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-18'
+  reason: 'research: the topic is a myth'
 - id: why-castle-doors-had-deliberately-uneven
   title_idea: Why Castle Doors Had Deliberately Uneven Steps
   category: history
