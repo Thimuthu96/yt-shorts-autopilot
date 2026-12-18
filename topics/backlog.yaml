@@ -944,9 +944,10 @@
   format: levels
   angle: Track how ocean depth escalates across 5 levels, from a mild squeeze at 10 feet to crushing a hollow steel
     barrel instantly at the trench floor.
-  status: stocked
-  used_on: '2026-12-17'
-  reason: null
+  status: failed
+  used_on: '2026-12-18'
+  reason: 'render failed: render timed out after 45 min (last: render failed at frame 499: page.evaluate: Error:
+    beat 8: act: no character barrel2 on stage)'
 - id: why-doing-favors-makes-people-like-you-m
   title_idea: Why Doing Favors Makes People Like You More
   category: psychology
