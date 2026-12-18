@@ -979,9 +979,9 @@
   category: history
   format: explainer
   angle: If your clock stopped at sea, you'd rely on a live cricket's chirp speed to tell time.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-18'
+  reason: 'research: the topic is a myth'
 - id: levels-of-ancient-timekeeping
   title_idea: Levels of Ancient Timekeeping
   category: levels
@@ -1003,9 +1003,9 @@
   category: history
   format: explainer
   angle: If you rush up a castle staircase, you'd trip because defenders built random step heights to catch invaders.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-18'
+  reason: 'research: the topic is a myth'
 - id: the-job-of-testing-mine-air-with-canarie
   title_idea: The Job of Testing Mine Air With Canaries
   category: laws_jobs_customs
@@ -1029,9 +1029,9 @@
   category: history
   format: explainer
   angle: If a storm hit the tower, keepers smeared greasy fats on the glass to stop crashing sea salt from sticking.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-18'
+  reason: 'research: the topic is a myth'
 - id: the-law-that-punished-bakers-with-extra
   title_idea: The Law That Punished Bakers With Extra Bread
   category: laws_jobs_customs
