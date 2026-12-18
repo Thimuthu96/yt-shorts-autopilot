@@ -971,8 +971,8 @@
   format: explainer
   angle: If you stepped into a complete vacuum without a suit, your blood wouldn't instantly explode, but all surface
     moisture on your tongue and eyes would boil away instantly.
-  status: stocked
-  used_on: '2026-12-15'
+  status: used
+  used_on: '2026-12-18'
   reason: null
 - id: why-sailors-kept-crickets-in-bamboo-cage
   title_idea: Why Sailors Kept Crickets in Bamboo Cages
