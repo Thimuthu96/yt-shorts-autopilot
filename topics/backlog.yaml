@@ -990,8 +990,8 @@
   category: levels
   format: levels
   angle: From burning knot ropes to exploding incense clocks, ancient workers measured hours with fire.
-  status: stocked
-  used_on: '2026-12-18'
+  status: used
+  used_on: '2026-12-19'
   reason: null
 - id: what-if-you-dropped-a-heavy-safe-in-deep
   title_idea: What If You Dropped a Heavy Safe in Deep Water

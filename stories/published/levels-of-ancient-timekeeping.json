@@ -1178,13 +1178,5 @@
       },
       "transition": "whipR"
     }
-  ],
-  "_stock": {
-    "topic_id": "levels-of-ancient-timekeeping",
-    "title_idea": "Levels of Ancient Timekeeping",
-    "category": "levels",
-    "angle": "From burning knot ropes to exploding incense clocks, ancient workers measured hours with fire.",
-    "written_at": "2026-12-18T18:40:30+00:00",
-    "source": "writer"
-  }
+  ]
 }
