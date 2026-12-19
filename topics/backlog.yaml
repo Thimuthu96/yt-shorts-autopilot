@@ -917,9 +917,11 @@
   format: explainer
   angle: Trains weighing thousands of tons don't ride on solid concrete; their tracks rest on crushed rock ballast
     that interlocks to lock rails in place while draining rain instantly.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-19'
+  reason: 'fact-check failed: The narration claims that a ten-thousand-ton train derails instantly on smooth gravel,
+    but the notes only state that smooth river stones would squeeze out like wet marbles, not that the train derails
+    instantly.; The narration implies concrete slabs in tunnels and bridges are used '
 - id: why-coffee-stains-are-always-darker-on-t
   title_idea: Why Coffee Stains Are Always Darker on the Rim
   category: science
@@ -954,8 +956,8 @@
   format: explainer
   angle: If you ask someone for a small favor like borrowing a mug, their brain creates a psychological shortcut
     that tricks them into believing they must really like you.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-19'
   reason: null
 - id: why-23-people-in-a-room-usually-share-a
   title_idea: Why 23 People in a Room Usually Share a Birthday
@@ -1047,8 +1049,8 @@
   category: engineering
   format: explainer
   angle: If you reverse a speeding locomotive's valve, the wheels lock and slide while pistons explode.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-19'
   reason: null
 - id: why-playing-cards-used-woodblock-stencil
   title_idea: Why Playing Cards Used Woodblock Stencils

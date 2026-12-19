@@ -1,0 +1,1076 @@
+{
+  "slug": "what-if-you-reversed-a-steam-train",
+  "title": "What If You Reversed a Speeding Steam Train",
+  "version": 2,
+  "category": "engineering",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "driver": {
+      "look": {
+        "costume": "worker",
+        "hat": "cap",
+        "hatColor": "#333333",
+        "prop": "wrench"
+      }
+    },
+    "stoker": {
+      "look": {
+        "costume": "plain",
+        "apron": "#554433",
+        "hat": "beanie"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Steam_locomotive",
+      "title": "Steam locomotive"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Valve_gear",
+      "title": "Valve gear"
+    }
+  ],
+  "summary": "Reversing a speeding steam locomotive does not cause a Hollywood explosion, but it forces pistons to act as pumps against closed valves, causing severe cylinder locking, bent connecting rods, and blown cylinder covers.",
+  "comment": "Would you have dared to pull the reverse lever on an early 1800s steam engine?",
+  "hashtags": [
+    "#SteamTrains",
+    "#Locomotive",
+    "#Engineering",
+    "#RailwayHistory",
+    "#Physics"
+  ],
+  "beats": [
+    {
+      "text": "If you flipped a speeding train into reverse,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            0.0,
+            0,
+            -1.8
+          ]
+        },
+        {
+          "id": "train1",
+          "type": "train_car",
+          "pos": [
+            0.0,
+            -0.35,
+            -5.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "rail1",
+          "type": "rail",
+          "pos": [
+            0.0,
+            -0.35,
+            -4.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "angry",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "driver",
+          "act": "grab",
+          "prop": "lever1"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "driver",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually turn the engine into a pump.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "driver",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0.0,
+            1.5,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "driver",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Ever since Richard Trevithick built",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "train2",
+          "type": "train_car",
+          "pos": [
+            -2.0,
+            -0.35,
+            -6.0
+          ],
+          "scale": 1.0
+        },
+        {
+          "id": "rail2",
+          "type": "rail",
+          "pos": [
+            0.0,
+            -0.35,
+            -5.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "1804",
+          "style": "plank",
+          "pos": [
+            -1.2,
+            3.2,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "train2"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "the first hauling locomotive in 1804,",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "Pen-y-darren",
+          "style": "banner",
+          "pos": [
+            0.5,
+            3.5,
+            -4.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "target": [
+          0.0,
+          1.5,
+          -3.0
+        ],
+        "dist": 7.0,
+        "height": 0.0,
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "steam trains rely on expanding steam,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "furnace1",
+          "type": "furnace",
+          "pos": [
+            -1.2,
+            0,
+            -3.0
+          ]
+        },
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            1.2,
+            0,
+            -2.5
+          ],
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "stoker",
+          "pos": [
+            -0.5,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            -1.2,
+            1.8,
+            -3.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "stoker"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "which expands sixteen hundred to seventeen hundred times.",
+      "say": "which expands 1600 to 1700 times.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "1,600x - 1,700x",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.4,
+            -3.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.0,
+            1.8,
+            -2.5
+          ],
+          "scale": 1.5
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "target": [
+          0.0,
+          1.8,
+          -2.5
+        ],
+        "dist": 5.5,
+        "height": 0.2,
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "That expansion drives pistons connected to wheels.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "stoker",
+          "motion": "hop"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "stoker",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "The engine's valve gear controls inlet valves",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear2",
+          "type": "gear",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ],
+          "scale": 1.4,
+          "anim": "spin"
+        },
+        {
+          "id": "lever2",
+          "type": "lever",
+          "pos": [
+            1.2,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "gear2"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "and adjusts the cutoff point for efficiency.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "CUTOFF",
+          "style": "chalk",
+          "pos": [
+            0.2,
+            3.2,
+            -3.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "It also acts as the reversing gear.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "grab",
+          "prop": "lever2"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "gear2",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Cartoons show engines exploding into fireballs.",
+      "set": {
+        "type": "town_street",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "train3",
+          "type": "train_car",
+          "pos": [
+            0.0,
+            -0.35,
+            -5.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            -1.2,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "explosion",
+          "at": [
+            0.0,
+            1.5,
+            -4.5
+          ],
+          "scale": 2.5
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.4
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "target": [
+          0.0,
+          1.5,
+          -3.5
+        ],
+        "dist": 8.0,
+        "height": -1.0,
+        "angle": 15,
+        "roll": 8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "In reality, pulling reverse while moving",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever3",
+          "type": "lever",
+          "pos": [
+            0.0,
+            0,
+            -1.8
+          ]
+        },
+        {
+          "id": "train4",
+          "type": "train_car",
+          "pos": [
+            0.0,
+            -0.35,
+            -5.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "driver",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "angry",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "worried",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "driver",
+          "act": "grab",
+          "prop": "lever3"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "driver",
+        "angle": -12
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "forces pistons to pump against closed valves.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0.0,
+            1.2,
+            -1.8
+          ],
+          "scale": 1.8
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "driver",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "closeUp",
+        "frame": "close",
+        "subject": "driver",
+        "roll": 7
+      },
+      "transition": null
+    },
+    {
+      "text": "This causes severe cylinder locking,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "PRESSURE SPIKE",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "two_shot",
+        "subject": "driver",
+        "look_at": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "bending steel connecting rods",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear3",
+          "type": "gear",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ],
+          "scale": 1.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.0,
+            1.0,
+            -1.8
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.35
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "and blowing off cylinder covers.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "debris",
+          "at": [
+            0.0,
+            1.2,
+            -1.8
+          ],
+          "scale": 2.0
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "cower"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "So you'd better watch out",
+      "set": {
+        "type": "furnace_room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "train5",
+          "type": "train_car",
+          "pos": [
+            0.0,
+            -0.35,
+            -4.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "wave"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "if you ever wonder...",
+      "set": {
+        "type": "furnace_room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "gus",
+        "roll": 4
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "what-if-you-pulled-a-lever-on-a-steam-tr",
+    "title_idea": "What If You Pulled a Lever on a Steam Train",
+    "category": "engineering",
+    "angle": "If you reverse a speeding locomotive's valve, the wheels lock and slide while pistons explode.",
+    "written_at": "2026-12-19T15:39:29+00:00",
+    "source": "writer"
+  }
+}

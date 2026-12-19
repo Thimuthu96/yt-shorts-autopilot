@@ -1,0 +1,1028 @@
+{
+  "slug": "why-asking-favors-works",
+  "title": "Why Asking Favors Makes People Like You More",
+  "version": 2,
+  "category": "psychology",
+  "format": "explainer",
+  "music_mood": "upbeat",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "rival": {
+      "look": {
+        "costume": "suit",
+        "coat": "#882222",
+        "hat": "top"
+      }
+    },
+    "franklin": {
+      "look": {
+        "costume": "plain",
+        "coat": "#553311",
+        "hat": "bowler",
+        "prop": "book"
+      }
+    },
+    "researcher": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round",
+        "coat": "#FFFFFF"
+      }
+    },
+    "student": {
+      "look": {
+        "costume": "plain",
+        "shirt": "#33AA55"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin_effect",
+      "title": "Benjamin Franklin effect"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Cognitive_dissonance",
+      "title": "Cognitive dissonance"
+    }
+  ],
+  "summary": "Asking someone for a small favor like borrowing a mug tricks their brain into liking you more, a phenomenon known as the Benjamin Franklin effect. In the 18th century, Franklin used this tactic on a political rival, while a 1969 experiment and Leon Festinger's 1957 cognitive dissonance theory showed how self-justification resolves mental conflict by assuming affinity.",
+  "comment": "Have you ever asked someone you were nervous around for a small favor? How did it go?",
+  "hashtags": [
+    "#Psychology",
+    "#BenjaminFranklinEffect",
+    "#CognitiveDissonance",
+    "#HumanBehavior",
+    "#MindTricks"
+  ],
+  "beats": [
+    {
+      "text": "If you ask a rival to lend a mug,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "mug1",
+          "type": "mug",
+          "pos": [
+            0.4,
+            1.0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.1,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        },
+        {
+          "id": "rival",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "cross",
+          "expr": "angry",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "look_at",
+          "id": "rival"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "rival",
+          "expr": "angry"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "rival",
+        "angle": 10,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually trick them into liking you.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "rival",
+          "act": "grab",
+          "prop": "mug1"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "rival",
+          "expr": "happy"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "rival",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "rival",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "It's the Benjamin Franklin effect.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "Franklin Effect",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.8,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "In the eighteenth century, Franklin served",
+      "say": "In the 18th century, Franklin served",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "18th Century",
+          "style": "plank",
+          "pos": [
+            0.0,
+            3.8,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "table1"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "target": [
+          0,
+          1.5,
+          -2.0
+        ],
+        "dist": 5.0,
+        "height": 0.2,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "in the Pennsylvania Provincial Assembly.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "PA Assembly",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.8,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "To win over a political rival,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "chair1",
+          "type": "chair",
+          "pos": [
+            1.2,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "franklin",
+          "pos": [
+            -0.9,
+            0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        },
+        {
+          "id": "rival",
+          "pos": [
+            1.1,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "angry",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "rival",
+          "expr": "angry"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "franklin",
+          "act": "look_at",
+          "id": "rival"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "franklin",
+        "look_at": "rival",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "he asked to borrow a rare book",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "rival",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "franklin",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "franklin",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "instead of offering a favor.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "franklin",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "franklin",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "franklin"
+      },
+      "transition": null
+    },
+    {
+      "text": "The rival agreed,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "rival",
+          "expr": "happy"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "rival",
+          "act": "look_at",
+          "id": "franklin"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "rival",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "becoming a lifelong friend.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "rival",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "franklin",
+          "pose": "wave"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "rival",
+        "look_at": "franklin"
+      },
+      "transition": null
+    },
+    {
+      "text": "In a nineteen sixty-nine study,",
+      "say": "In a 1969 study,",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl_lab",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.9,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "1969 Study",
+          "style": "chalk",
+          "pos": [
+            -0.9,
+            3.6,
+            -3.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "by Jon Jecker and David Landy,",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "Jecker & Landy",
+          "style": "paper",
+          "pos": [
+            0.5,
+            3.5,
+            -3.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "target": [
+          0,
+          1.5,
+          -2.0
+        ],
+        "dist": 4.8,
+        "height": 0.1,
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "students asked to return prize money",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "coin1",
+          "type": "coin",
+          "pos": [
+            0.3,
+            1.0,
+            -1.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "student",
+          "pos": [
+            1.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": "pop"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "student",
+          "act": "grab",
+          "prop": "coin1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "student"
+      },
+      "transition": null
+    },
+    {
+      "text": "liked the researcher much more.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "researcher",
+          "pos": [
+            -0.1,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false,
+          "enter": "left"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "student",
+          "expr": "happy"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "student",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "student",
+        "look_at": "researcher"
+      },
+      "transition": null
+    },
+    {
+      "text": "Leon Festinger explained this in nineteen fifty-seven",
+      "say": "Leon Festinger explained this in 1957",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "1957",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.8,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "using cognitive dissonance theory.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "Cognitive Dissonance",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.8,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "target": [
+          0,
+          1.5,
+          -2.0
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": 20
+      },
+      "transition": null
+    },
+    {
+      "text": "Your brain rationalizes helpful actions",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "by assuming you like the person,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "resolving mental conflict.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Which is why asking for that mug...",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "wave"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-doing-favors-makes-people-like-you-m",
+    "title_idea": "Why Doing Favors Makes People Like You More",
+    "category": "psychology",
+    "angle": "If you ask someone for a small favor like borrowing a mug, their brain creates a psychological shortcut that tricks them into believing they must really like you.",
+    "written_at": "2026-12-19T15:51:21+00:00",
+    "source": "writer"
+  }
+}
