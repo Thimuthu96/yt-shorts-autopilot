@@ -1497,13 +1497,5 @@
       },
       "transition": "whipL"
     }
-  ],
-  "_stock": {
-    "topic_id": "why-you-forget-what-you-came-for-at-door",
-    "title_idea": "Why You Forget What You Came For at Doors",
-    "category": "psychology",
-    "angle": "The second you step through a doorway, your brain treats the frame as an event boundary, actively purging short-term memories from the previous room to reset.",
-    "written_at": "2026-12-18T18:34:17+00:00",
-    "source": "writer"
-  }
+  ]
 }
