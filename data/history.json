@@ -920,6 +920,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "brief_date": "2026-12-20",
+      "published_at": "2026-12-20T22:41:23+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-asking-favors-works",
+      "title": "Why Asking Favors Makes People Like You More",
+      "category": "psychology",
+      "format": "explainer",
+      "topic_id": "why-doing-favors-makes-people-like-you-m",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 37.9,
+      "source": "stock",
+      "video_id": "lqM1UeZNROg",
+      "comment_id": "UgwTEBtydU3pMOdnPpt4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

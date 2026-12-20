@@ -956,8 +956,8 @@
   format: explainer
   angle: If you ask someone for a small favor like borrowing a mug, their brain creates a psychological shortcut
     that tricks them into believing they must really like you.
-  status: stocked
-  used_on: '2026-12-19'
+  status: used
+  used_on: '2026-12-20'
   reason: null
 - id: why-23-people-in-a-room-usually-share-a
   title_idea: Why 23 People in a Room Usually Share a Birthday
