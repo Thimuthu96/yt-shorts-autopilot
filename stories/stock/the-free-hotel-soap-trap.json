@@ -1,0 +1,1110 @@
+{
+  "slug": "the-free-hotel-soap-trap",
+  "title": "The Psychological Trap of Free Hotel Soap",
+  "version": 2,
+  "category": "psychology",
+  "format": "explainer",
+  "music_mood": "upbeat",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "clerk": {
+      "look": {
+        "costume": "suit",
+        "hat": "bowler"
+      }
+    },
+    "guest": {
+      "look": {
+        "costume": "plain",
+        "hat": "cap"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Psychological_pricing",
+      "title": "Psychological pricing"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mental_accounting",
+      "title": "Mental accounting"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Loss_leader",
+      "title": "Loss leader"
+    }
+  ],
+  "summary": "Miniature hotel toiletries are built directly into operational expenses, meaning guests pay for them in their nightly room rate regardless of whether they take them or leave them. Concepts like mental accounting and prospect theory explain why consumers over-value these small perceived gains.",
+  "hashtags": [
+    "#HotelHacks",
+    "#MarketingTricks",
+    "#ConsumerPsychology",
+    "#TravelTips",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you grab a tiny hotel soap,",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bed1",
+          "type": "bed",
+          "pos": [
+            -1.5,
+            0,
+            -3.0
+          ]
+        },
+        {
+          "id": "soap1",
+          "type": "jar",
+          "pos": [
+            0.4,
+            1.0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "guest",
+          "pos": [
+            -0.4,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "guest",
+          "act": "grab",
+          "prop": "soap1"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "guest",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually think you got free loot.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "guest",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "guest",
+          "expr": "happy"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "guest",
+        "angle": 15,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "But you're actually falling for a trap.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.4,
+            0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "guest",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "guest",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "guest",
+        "look_at": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Economist Richard Thaler created mental accounting,",
+      "level": 2,
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "coin",
+          "pos": [
+            0.3,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "Thaler",
+          "style": "paper",
+          "pos": [
+            -1.0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "c1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "showing how we categorize money wrongly.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "Mental Accounting",
+          "style": "chalk",
+          "pos": [
+            0.2,
+            3.4,
+            -2.8
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "We view hotel rooms as one big expense,",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "Room Rent",
+          "style": "banner",
+          "pos": [
+            -0.5,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "and small soaps as a free gain.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "Free Soap",
+          "style": "metal",
+          "pos": [
+            0.8,
+            3.0,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Prospect theory proves decision makers",
+      "level": 3,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crt",
+          "type": "crate",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "idle",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "Prospect Theory",
+          "style": "banner",
+          "pos": [
+            0,
+            3.5,
+            -3.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "rise",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "over-value tiny perceived gains.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0,
+            1.8,
+            -1.5
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Hotels exploit this exact psychological trick!",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "Psych Trick",
+          "style": "plank",
+          "pos": [
+            0,
+            3.3,
+            -2.8
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "Hotels factor amenity costs",
+      "level": 4,
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "coin",
+          "pos": [
+            0.5,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "clerk",
+          "pos": [
+            0.8,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "clerk",
+          "act": "point_at",
+          "id": "c2"
+        },
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "Expenses",
+          "style": "plank",
+          "pos": [
+            -0.6,
+            3.2,
+            -2.8
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "clerk",
+        "angle": 12
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "directly into operational expenses.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "Fixed Cost",
+          "style": "chalk",
+          "pos": [
+            0.5,
+            3.0,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "clerk",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "clerk",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "That means every single guest",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "soap2",
+          "type": "jar",
+          "pos": [
+            -0.2,
+            1.0,
+            -1.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "guest",
+          "pos": [
+            -1.0,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "guest",
+          "expr": "worried"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "guest"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "guest",
+        "look_at": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "pays for those tiny soaps",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "guest",
+          "act": "grab",
+          "prop": "soap2"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "guest",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "in their nightly room rate,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "Paid For",
+          "style": "paper",
+          "pos": [
+            -1.0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "guest",
+          "expr": "sad"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "guest",
+        "angle": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "whether they take them or leave them.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "guest",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "guest",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "guest",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "So leaving soap behind",
+      "level": 5,
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "soap3",
+          "type": "jar",
+          "pos": [
+            0,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "guest",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "sad",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "guest",
+          "expr": "sad"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "guest",
+          "act": "look_at",
+          "id": "soap3"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "guest",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "throws away a product you already bought,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "guest",
+          "act": "throw",
+          "to": [
+            2.0,
+            0.5,
+            -1.0
+          ],
+          "prop": "soap3"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "guest",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "guest",
+        "angle": 5,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "which is why every time",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "wave",
+          "expr": "happy",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "guest",
+        "look_at": "gus"
+      },
+      "transition": null
+    }
+  ],
+  "comment": "Do you take the miniature hotel soap home or leave it behind?",
+  "_stock": {
+    "topic_id": "the-psychological-trap-of-the-free-hotel",
+    "title_idea": "The Psychological Trap of the Free Hotel Soap",
+    "category": "psychology",
+    "angle": "If you steal miniature toiletries, you are falling for a marketing trick that makes you pay double for room rent.",
+    "written_at": "2026-12-20T15:58:32+00:00",
+    "source": "writer"
+  }
+}

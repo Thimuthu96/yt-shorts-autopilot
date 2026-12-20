@@ -1,0 +1,1202 @@
+{
+  "slug": "why-metal-feels-colder",
+  "title": "Why Metal Feels Colder Than Wood",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "prof": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Thermal_conductivity_and_resistivity",
+      "title": "Thermal conductivity and resistivity"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Thermal_effusivity",
+      "title": "Thermal effusivity"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Heat_transfer",
+      "title": "Heat transfer"
+    }
+  ],
+  "summary": "Even when metal and wood sit in the same room at twenty degrees Celsius, metal feels freezing. That is because metals are packed with free electrons that conduct heat away from your skin hundreds of times faster.",
+  "comment": "What object in your room feels freezing cold right now?",
+  "hashtags": [
+    "#physics",
+    "#thermodynamics",
+    "#science",
+    "#everydayscience",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If this metal bar isn't freezing,",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            0.6,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.1,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "grab",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "grab",
+          "prop": "lever1"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "why does your hand scream in pain?",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "Both the metal and the wooden chair",
+      "level": 2,
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "chair1",
+          "type": "chair",
+          "pos": [
+            -1.2,
+            0,
+            -1.8
+          ]
+        },
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            0.6,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "prof",
+          "pos": [
+            -1.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": "left",
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            0.1,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "prof",
+          "act": "point_at",
+          "id": "chair1"
+        },
+        {
+          "at_word": 6,
+          "do": "act",
+          "who": "prof",
+          "act": "point_at",
+          "id": "lever1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "prof"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "sat in this exact room long enough",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "SAME ROOM",
+          "style": "paper",
+          "pos": [
+            0.1,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "to reach thermal equilibrium.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "prof",
+          "pose": "present"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "prof",
+          "expr": "excited"
+        },
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "EQUILIBRIUM",
+          "style": "banner",
+          "pos": [
+            -0.2,
+            3.5,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "prof",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "They are both twenty degrees Celsius.",
+      "say": "They are both twenty degrees Celsius.",
+      "level": 3,
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "20 C",
+          "style": "metal",
+          "pos": [
+            0.6,
+            2.3,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "20 C",
+          "style": "plank",
+          "pos": [
+            -1.2,
+            2.3,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "table1"
+      },
+      "transition": null
+    },
+    {
+      "text": "So why the icy shock?",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever2",
+          "type": "lever",
+          "pos": [
+            0.4,
+            0.8,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.3,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "question",
+          "at": [
+            -0.3,
+            2.6,
+            -1.2
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 10,
+        "roll": -6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Your skin sits at thirty-seven degrees.",
+      "say": "Your skin sits at thirty-seven degrees.",
+      "level": 4,
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl_lab",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "37 C SKIN",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.2,
+            -1.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            2.2,
+            -1.2
+          ],
+          "scale": 1.0
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Your nerves feel heat loss rates,",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "prof",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "HEAT LOSS RATE",
+          "style": "chalk",
+          "pos": [
+            0.0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "prof",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "not the actual temperature.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "prof",
+        "look_at": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Wood has low thermal effusivity,",
+      "level": 5,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "chair_wood",
+          "type": "chair",
+          "pos": [
+            0.4,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "chair_wood"
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "LOW EFFUSIVITY",
+          "style": "plank",
+          "pos": [
+            0.4,
+            2.4,
+            -1.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "so it barely steals warmth.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "grab",
+          "prop": "chair_wood"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.4,
+            1.2,
+            -1.5
+          ],
+          "scale": 0.6
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Metals use free electrons",
+      "level": 6,
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ball1",
+          "type": "cannonball",
+          "pos": [
+            -0.8,
+            1.4,
+            -1.8
+          ],
+          "scale": 0.4,
+          "anim": "wobble"
+        },
+        {
+          "id": "ball2",
+          "type": "cannonball",
+          "pos": [
+            0.0,
+            1.7,
+            -1.8
+          ],
+          "scale": 0.4,
+          "anim": "spin"
+        },
+        {
+          "id": "ball3",
+          "type": "cannonball",
+          "pos": [
+            0.8,
+            1.3,
+            -1.8
+          ],
+          "scale": 0.4,
+          "anim": "wobble"
+        }
+      ],
+      "chars": [
+        {
+          "id": "prof",
+          "pos": [
+            -1.2,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "FREE ELECTRONS",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.0,
+            1.7,
+            -1.8
+          ],
+          "scale": 1.2
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "prof",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "to transport heat rapidly.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "beam",
+          "at": [
+            0.0,
+            1.5,
+            -1.8
+          ],
+          "scale": 0.8,
+          "period": 1.5
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "prof",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "prof",
+        "angle": 20
+      },
+      "transition": null
+    },
+    {
+      "text": "Thermal energy exchanges quickly.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "HIGH EFFUSIVITY",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.8,
+            1.5,
+            -1.8
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "prof",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "Metal steals heat from skin",
+      "level": 7,
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "metal_lev",
+          "type": "lever",
+          "pos": [
+            0.3,
+            0.9,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "grab",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "grab",
+          "prop": "metal_lev"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0.3,
+            1.1,
+            -1.5
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "hundreds of times faster than wood,",
+      "set": {
+        "type": "room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "100x FASTER",
+          "style": "metal",
+          "pos": [
+            0.3,
+            2.8,
+            -1.5
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "leaving your cold fingers wondering,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            0.6,
+            1.0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.1,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "grab",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "grab",
+          "prop": "lever1"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipR"
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-metal-feels-colder-than-wood-at-room",
+    "title_idea": "Why Metal Feels Colder Than Wood at Room Temp",
+    "category": "science",
+    "angle": "If a metal lever and a wooden chair are in the exact same room, they are the same temperature, but metal steals heat from your skin hundreds of times faster.",
+    "written_at": "2026-12-20T15:47:28+00:00",
+    "source": "writer"
+  }
+}
