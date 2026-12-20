@@ -1049,8 +1049,8 @@
   category: engineering
   format: explainer
   angle: If you reverse a speeding locomotive's valve, the wheels lock and slide while pistons explode.
-  status: stocked
-  used_on: '2026-12-19'
+  status: used
+  used_on: '2026-12-20'
   reason: null
 - id: why-playing-cards-used-woodblock-stencil
   title_idea: Why Playing Cards Used Woodblock Stencils

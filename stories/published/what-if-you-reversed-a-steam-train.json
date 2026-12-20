@@ -1064,13 +1064,5 @@
       },
       "transition": null
     }
-  ],
-  "_stock": {
-    "topic_id": "what-if-you-pulled-a-lever-on-a-steam-tr",
-    "title_idea": "What If You Pulled a Lever on a Steam Train",
-    "category": "engineering",
-    "angle": "If you reverse a speeding locomotive's valve, the wheels lock and slide while pistons explode.",
-    "written_at": "2026-12-19T15:39:29+00:00",
-    "source": "writer"
-  }
+  ]
 }
