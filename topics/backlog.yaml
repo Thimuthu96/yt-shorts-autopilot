@@ -1067,8 +1067,8 @@
   format: explainer
   angle: If you steal miniature toiletries, you are falling for a marketing trick that makes you pay double for
     room rent.
-  status: stocked
-  used_on: '2026-12-20'
+  status: used
+  used_on: '2026-12-21'
   reason: null
 - id: why-submarines-use-green-flares-for-dist
   title_idea: Why Submarines Use Green Flares for Distress

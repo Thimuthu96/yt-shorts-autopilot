@@ -968,6 +968,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "brief_date": "2026-12-21",
+      "published_at": "2026-12-21T22:41:53+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "the-free-hotel-soap-trap",
+      "title": "The Psychological Trap of Free Hotel Soap",
+      "category": "psychology",
+      "format": "explainer",
+      "topic_id": "the-psychological-trap-of-the-free-hotel",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 38.9,
+      "source": "stock",
+      "video_id": "OlJVlOesdg8",
+      "comment_id": "Ugzktn83MtAoB7cp_Q94AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
