@@ -1094,9 +1094,9 @@
   format: explainer
   angle: If you served in an old lighthouse, you'd actually burn cattle bones inside the lamp to boost the light,
     filling the room with a very strange smell.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-21'
+  reason: 'research: the topic is a myth'
 - id: how-submarines-escape-using-soda-cans
   title_idea: How Submarines Escape Using Soda Cans
   category: engineering
@@ -1148,9 +1148,11 @@
   format: levels
   angle: If you climbed rigging, you'd actually test four tiers of knots, starting with a simple loop and ending
     with a complex monkey's fist.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-21'
+  reason: 'fact-check failed: The title ''Levels of Ship Rope Knots'' and narration implying stages (stage one,
+    stage two, stage three, stage four) fail because the research notes state that the progression into a strict
+    ''four tiers of knots'' is an oversimplification and not an official grading system.'
 - id: why-old-ships-kept-monkeys-on-deck
   title_idea: Why Old Ships Kept Monkeys on Deck
   category: history
@@ -1184,9 +1186,10 @@
   format: levels
   angle: If you dove into the deep ocean, you'd actually experience five escalating pressure tiers, turning a soda
     can into a tiny metal pellet.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-21'
+  reason: 'invalid story: 14 shots (need 15-40); too short: 73 words (90-170); beat 3 event 0: at_word 5 out of
+    range (0-4); beat 10 event 0: at_word 4 out of range (0-3); beat 10 event 1: at_word 4 out of range (0-3)'
 - id: the-psychological-trap-of-the-colored-me
   title_idea: The Psychological Trap of the Colored Menu
   category: psychology
