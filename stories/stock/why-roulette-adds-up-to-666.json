@@ -1,0 +1,917 @@
+{
+  "slug": "why-roulette-adds-up-to-666",
+  "title": "Why Roulette Numbers Always Add Up to 666",
+  "version": 2,
+  "category": "luck_games",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "dealer": {
+      "look": {
+        "costume": "suit",
+        "hat": "bowler"
+      }
+    },
+    "player": {
+      "look": {
+        "costume": "plain",
+        "hat": "cap"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Roulette",
+      "title": "Roulette"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Triangular_number",
+      "title": "Triangular number"
+    }
+  ],
+  "summary": "Adding all numbers from 1 to 36 on a standard casino roulette wheel always yields 666. The green zeros add no value, and 666 is simply the 36th triangular number calculated by basic arithmetic.",
+  "hashtags": [
+    "#Roulette",
+    "#CasinoHistory",
+    "#MathFacts",
+    "#GamblingHistory",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you add 666 numbers,",
+      "say": "If you add six hundred sixty-six numbers,",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.4
+          ]
+        },
+        {
+          "id": "wheel",
+          "type": "gear",
+          "pos": [
+            0,
+            1.2,
+            -2.2
+          ],
+          "scale": 1.8,
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "dealer",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "shocked",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "1 to 36",
+          "style": "paper",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "dealer",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually be looking at a roulette wheel.",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "act",
+          "who": "dealer",
+          "act": "look_at",
+          "id": "wheel"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "dealer",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "From 1 to 36, exactly,",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "1 + 2 + 36",
+          "style": "chalk",
+          "pos": [
+            0,
+            2.8,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.2,
+          -2.2
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "the total is 666.",
+      "say": "the total is six hundred sixty-six.",
+      "level": 2,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "= 666",
+          "style": "metal",
+          "pos": [
+            0,
+            3.5,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "dealer",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "dealer",
+        "angle": 0
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Superstitious gamblers once whispered",
+      "level": 2,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "player",
+          "pos": [
+            -1.2,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "sly",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "player",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "player",
+        "look_at": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "that a deal was made with the devil.",
+      "level": 2,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 7,
+          "do": "expr",
+          "who": "player",
+          "expr": "scared"
+        },
+        {
+          "at_word": 7,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "roll": 6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "But the green zero adds zero value,",
+      "level": 3,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.4
+          ]
+        },
+        {
+          "id": "coin",
+          "type": "coin",
+          "pos": [
+            0,
+            1.0,
+            -2.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "0",
+          "style": "chalk",
+          "pos": [
+            0,
+            2.8,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "keeping the sum at 666",
+      "say": "keeping the sum at six hundred sixty-six",
+      "level": 3,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "666",
+          "style": "paper",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "on both European and American wheels.",
+      "level": 4,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.2,
+          -2.2
+        ],
+        "dist": 4.0,
+        "height": 0.0,
+        "angle": 20
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "In 1843, French brothers François",
+      "level": 4,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "dealer",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "player",
+          "pos": [
+            0.8,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1843",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "dealer",
+        "look_at": "player"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "and Louis Blanc popularized single zeros",
+      "level": 5,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "0 wheel",
+          "style": "paper",
+          "pos": [
+            0,
+            2.6,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "dealer",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "to give their casino an edge in Germany.",
+      "level": 5,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "dealer",
+          "act": "jump"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "dealer",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "dealer",
+        "angle": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Mathematically, 666",
+      "say": "Mathematically, six hundred sixty-six",
+      "level": 6,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "n(n+1)/2",
+          "style": "chalk",
+          "pos": [
+            0,
+            3.0,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "is simply the 36th triangular number,",
+      "say": "is simply the thirty-sixth triangular number,",
+      "level": 6,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "36th",
+          "style": "paper",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "calculated as 36 times 37",
+      "say": "calculated as thirty-six times thirty-seven",
+      "level": 7,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "36 x 37",
+          "style": "chalk",
+          "pos": [
+            0,
+            3.0,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.2,
+          -2.2
+        ],
+        "dist": 3.8,
+        "height": 0.1,
+        "angle": -20
+      },
+      "transition": null
+    },
+    {
+      "text": "divided by two, which means",
+      "level": 7,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "If you add 666 numbers,",
+      "say": "If you add six hundred sixty-six numbers,",
+      "level": 7,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    }
+  ],
+  "comment": "Have you ever noticed the numbers on a roulette wheel before?",
+  "_stock": {
+    "topic_id": "why-roulette-numbers-always-add-up-to-66",
+    "title_idea": "Why Roulette Numbers Always Add Up to 666",
+    "category": "luck_games",
+    "angle": "If you add up every single number printed on a standard casino roulette wheel from 1 to 36, the total is exactly 666.",
+    "written_at": "2026-12-21T19:36:15+00:00",
+    "source": "writer"
+  }
+}

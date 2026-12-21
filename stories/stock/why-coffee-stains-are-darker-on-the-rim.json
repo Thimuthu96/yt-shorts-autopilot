@@ -1,0 +1,1023 @@
+{
+  "slug": "why-coffee-stains-are-darker-on-the-rim",
+  "title": "Why Coffee Stains Are Always Darker on the Rim",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "prof": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Coffee_ring_effect",
+      "title": "Coffee ring effect"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Capillary_action",
+      "title": "Capillary action"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Marangoni_effect",
+      "title": "Marangoni effect"
+    }
+  ],
+  "summary": "The coffee ring effect causes particles in an evaporating coffee drop to form a dark ring along its edge. As liquid evaporates faster from the perimeter, outward capillary flow rushes from the center, dragging millions of coffee particles into a microscopic rush-hour traffic jam while surfactants prevent backflow.",
+  "comment": "Have you ever noticed coffee stains drying into dark rings on your desk?",
+  "hashtags": [
+    "#Physics",
+    "#CoffeeStains",
+    "#ScienceEveryday",
+    "#FluidDynamics",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you spill a drop of coffee,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "mug1",
+          "type": "mug",
+          "pos": [
+            0.4,
+            1,
+            -1.9
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "splash",
+          "at": [
+            0.4,
+            1.05,
+            -1.9
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually blame gravity for the stain.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "GRAVITY?",
+          "style": "chalk",
+          "pos": [
+            -0.2,
+            2.8,
+            -2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Most people think gravity pulls liquid",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "neutral"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "into a thick puddle edge.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1,
+          -1.9
+        ],
+        "dist": 3.2,
+        "height": 0.4,
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "But physics proves that's false.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "FALSE",
+          "style": "metal",
+          "pos": [
+            0.2,
+            2.8,
+            -2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Liquid actually evaporates first",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.9,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "prof",
+          "pos": [
+            0.9,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "tbl2"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "from the outer perimeter.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "OUTER EDGE",
+          "style": "paper",
+          "pos": [
+            0,
+            2.8,
+            -2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "prof",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "prof",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "prof",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "Water at the outer edge disappears.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "steam",
+          "at": [
+            0,
+            1,
+            -2
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1,
+          -2
+        ],
+        "dist": 3,
+        "height": 0.3,
+        "angle": 20
+      },
+      "transition": null
+    },
+    {
+      "text": "To replace that lost liquid,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "an outward capillary flow rushes",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "CAPILLARY FLOW",
+          "style": "banner",
+          "pos": [
+            0,
+            3,
+            -2
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "from the interior center.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "prof",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1,
+          -2
+        ],
+        "dist": 3.2,
+        "height": 0.5,
+        "angle": -25
+      },
+      "transition": null
+    },
+    {
+      "text": "Millions of solid coffee particles",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0,
+            0,
+            -2
+          ],
+          "scale": 1.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "MILLIONS",
+          "style": "metal",
+          "pos": [
+            -0.5,
+            2.9,
+            -2
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "get trapped by the surface",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "and dragged straight outward.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "run_to",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ]
+        }
+      ],
+      "cam": {
+        "move": "panL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "In the final drying stage,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 5
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "this current accelerates rapidly",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "like a microscopic rush-hour jam.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "RUSH HOUR",
+          "style": "plank",
+          "pos": [
+            0,
+            2.8,
+            -2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Surfactants reduce Marangoni flow,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "NO BACKFLOW",
+          "style": "chalk",
+          "pos": [
+            0,
+            3,
+            -2
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "stopping particles from sweeping back,",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1,
+          -2
+        ],
+        "dist": 2.8,
+        "height": 0.3,
+        "angle": 20
+      },
+      "transition": null
+    },
+    {
+      "text": "which causes a dark ring",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-coffee-stains-are-always-darker-on-t",
+    "title_idea": "Why Coffee Stains Are Always Darker on the Rim",
+    "category": "science",
+    "angle": "When a spilled coffee drop evaporates from the edges first, liquid from the center rushes outward, pulling millions of solid coffee particles directly into a ring.",
+    "written_at": "2026-12-21T19:30:33+00:00",
+    "source": "writer"
+  }
+}

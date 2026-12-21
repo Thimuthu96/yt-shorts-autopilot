@@ -899,8 +899,8 @@
   format: explainer
   angle: If you add up every single number printed on a standard casino roulette wheel from 1 to 36, the total is
     exactly 666.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-21'
   reason: null
 - id: what-if-you-drank-heavy-water-instead-of
   title_idea: What If You Drank Heavy Water Instead of Normal
@@ -928,8 +928,8 @@
   format: explainer
   angle: When a spilled coffee drop evaporates from the edges first, liquid from the center rushes outward, pulling
     millions of solid coffee particles directly into a ring.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-21'
   reason: null
 - id: the-law-that-forced-everyone-to-wear-woo
   title_idea: The Law That Forced Everyone to Wear Wool Caps
@@ -1085,6 +1085,114 @@
   format: explainer
   angle: If gunners spotted an air bubble inside a heavy cast cannon, they hammered soft lead straight into the
     metal.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-lighthousekeepers-burned-dead-cattle
+  title_idea: Why Lighthousekeepers Burned Dead Cattle
+  category: history
+  format: explainer
+  angle: If you served in an old lighthouse, you'd actually burn cattle bones inside the lamp to boost the light,
+    filling the room with a very strange smell.
+  status: queued
+  used_on: null
+  reason: null
+- id: how-submarines-escape-using-soda-cans
+  title_idea: How Submarines Escape Using Soda Cans
+  category: engineering
+  format: explainer
+  angle: If you trapped a message on a sinking sub, you'd actually stuff it into an empty soda tin to shoot it through
+    a tiny escape hatch.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-medieval-castles-kept-live-badgers
+  title_idea: Why Medieval Castles Kept Live Badgers
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you patrolled castle walls at night, you'd actually rely on a captive badger's sharp underground digging
+    sense to catch tunneling enemies.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-dropped-a-magnet-down-a-copp
+  title_idea: What If You Dropped a Magnet Down a Copper Pipe
+  category: science
+  format: explainer
+  angle: If you drop a heavy magnet down a copper pipe, you'd actually watch it float down in slow motion like it
+    was falling through invisible honey.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-dice-roll-that-built-a-city
+  title_idea: The Dice Roll That Built a City
+  category: luck_games
+  format: explainer
+  angle: If you rolled a coin in an 1845 tavern, you'd actually be naming a major American city after Boston instead
+    of Salem by pure luck.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-drank-tea-boiled-in-sea-wate
+  title_idea: What If You Drank Tea Boiled in Sea Water
+  category: what_if
+  format: explainer
+  angle: If you brewed your morning tea in boiled ocean water, you'd actually absorb toxic levels of concentrated
+    salt that completely wreck your kidneys.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-ship-rope-knots
+  title_idea: Levels of Ship Rope Knots
+  category: levels
+  format: levels
+  angle: If you climbed rigging, you'd actually test four tiers of knots, starting with a simple loop and ending
+    with a complex monkey's fist.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-ships-kept-monkeys-on-deck
+  title_idea: Why Old Ships Kept Monkeys on Deck
+  category: history
+  format: explainer
+  angle: If you worked on an old wooden ship, you'd actually watch trained monkeys throw coconuts at passing pirate
+    ships to damage their rigging.
+  status: queued
+  used_on: null
+  reason: null
+- id: how-train-wheels-lock-without-brakes
+  title_idea: How Train Wheels Lock Without Brakes
+  category: engineering
+  format: explainer
+  angle: If you looked under a sliding train car, you'd actually see wheels welded solid by friction, skidding along
+    flat metal rails for miles.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-testing-ship-biscuit-weevils
+  title_idea: The Job of Testing Ship Biscuit Weevils
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you worked as a royal navy cook, your main job would actually involve tapping hardtack biscuits to count
+    crawling bugs before serving.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-deep-sea-pressure
+  title_idea: Levels of Deep Sea Pressure
+  category: levels
+  format: levels
+  angle: If you dove into the deep ocean, you'd actually experience five escalating pressure tiers, turning a soda
+    can into a tiny metal pellet.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-psychological-trap-of-the-colored-me
+  title_idea: The Psychological Trap of the Colored Menu
+  category: psychology
+  format: explainer
+  angle: If you read a green restaurant menu, you'd actually spend twenty percent more money because the color tricks
+    your brain into feeling hungry.
   status: queued
   used_on: null
   reason: null
