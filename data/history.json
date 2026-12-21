@@ -944,6 +944,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "brief_date": "2026-12-21",
+      "published_at": "2026-12-21T19:38:32+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "why-metal-feels-colder",
+      "title": "Why Metal Feels Colder Than Wood",
+      "category": "science",
+      "format": "explainer",
+      "topic_id": "why-metal-feels-colder-than-wood-at-room",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 34.4,
+      "source": "stock",
+      "video_id": "1AWSGMLmktk",
+      "comment_id": "Ugy80EuuRoeHiCDbJ6Z4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

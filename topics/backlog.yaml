@@ -881,8 +881,8 @@
   format: explainer
   angle: If a metal lever and a wooden chair are in the exact same room, they are the same temperature, but metal
     steals heat from your skin hundreds of times faster.
-  status: stocked
-  used_on: '2026-12-20'
+  status: used
+  used_on: '2026-12-21'
   reason: null
 - id: levels-of-knots-from-shoelace-to-monkeys
   title_idea: 'Levels of Knots: From Shoelace to Monkey''s Fist'

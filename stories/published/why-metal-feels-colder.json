@@ -1190,13 +1190,5 @@
       },
       "transition": "whipR"
     }
-  ],
-  "_stock": {
-    "topic_id": "why-metal-feels-colder-than-wood-at-room",
-    "title_idea": "Why Metal Feels Colder Than Wood at Room Temp",
-    "category": "science",
-    "angle": "If a metal lever and a wooden chair are in the exact same room, they are the same temperature, but metal steals heat from your skin hundreds of times faster.",
-    "written_at": "2026-12-20T15:47:28+00:00",
-    "source": "writer"
-  }
+  ]
 }
