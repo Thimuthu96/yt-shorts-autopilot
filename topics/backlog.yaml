@@ -1024,8 +1024,8 @@
   format: explainer
   angle: If you sailed in the 1800s, crew members would deliberately fill your sleeping quarters with toxic smoke
     to kill rats.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-22'
   reason: null
 - id: why-lighthousekeepers-rubbed-butter-on-w
   title_idea: Why Lighthousekeepers Rubbed Butter on Windows
@@ -1139,8 +1139,8 @@
   format: explainer
   angle: If you brewed your morning tea in boiled ocean water, you'd actually absorb toxic levels of concentrated
     salt that completely wreck your kidneys.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-22'
   reason: null
 - id: levels-of-ship-rope-knots
   title_idea: Levels of Ship Rope Knots
@@ -1159,9 +1159,9 @@
   format: explainer
   angle: If you worked on an old wooden ship, you'd actually watch trained monkeys throw coconuts at passing pirate
     ships to damage their rigging.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-22'
+  reason: 'research: the topic is a myth'
 - id: how-train-wheels-lock-without-brakes
   title_idea: How Train Wheels Lock Without Brakes
   category: engineering

@@ -1,0 +1,1188 @@
+{
+  "slug": "why-old-ships-burned-sulfur-inside-cabins",
+  "title": "Why Old Ships Burned Sulfur Inside Cabins",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    },
+    "captain": {
+      "look": {
+        "costume": "officer",
+        "hat": "captain"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Fumigation",
+      "title": "Fumigation"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sulfur_dioxide",
+      "title": "Sulfur dioxide"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ship%27s_cat",
+      "title": "Ship's cat"
+    }
+  ],
+  "summary": "In the 1800s, maritime crews deliberately burned pots of elemental sulfur inside sealed ship compartments to kill rats. The resulting sulfur dioxide gas was a suffocating fog that filled every wooden crevice to eliminate infestations.",
+  "comment": "Would you have volunteered to ignite sulfur pots below deck to get rid of rats?",
+  "hashtags": [
+    "#MaritimeHistory",
+    "#OldShips",
+    "#PestControl",
+    "#HistoryFacts",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you slept below deck in the 1800s,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bed1",
+          "type": "bed",
+          "pos": [
+            -1.2,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "pot1",
+          "type": "jar",
+          "pos": [
+            1.0,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -1.2,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "1800s",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "1800s",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "sailor",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "sailors filled your room with toxic smoke.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            1.0,
+            0.5,
+            -1.5
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            1.0,
+            0.5,
+            -1.5
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "cower"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "sailor",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Rats on ships were a total nightmare.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            1.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "captain",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "cross",
+          "expr": "angry",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "captain",
+          "expr": "angry"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "captain",
+          "motion": "shake"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "captain"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "They destroyed food stores,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            -0.8,
+            0,
+            -1.8
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "crate",
+          "pos": [
+            0.8,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "sad",
+          "talk": false
+        }
+      ],
+      "signs": [
+        {
+          "text": "FOOD STORES",
+          "style": "plank",
+          "pos": [
+            0.0,
+            3.0,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "impact",
+          "at": [
+            0.8,
+            0.5,
+            -1.8
+          ],
+          "impact": "splinters",
+          "scale": 1.0
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "sailor"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "chewed wooden beams and ropes,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "r1",
+          "type": "rope_coil",
+          "pos": [
+            0.0,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "worried",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "r1"
+        },
+        {
+          "at_word": 2,
+          "do": "impact",
+          "at": [
+            0.0,
+            0.2,
+            -1.5
+          ],
+          "impact": "splinters",
+          "scale": 0.8
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "panL",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "and spread deadly diseases like the plague.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bed1",
+          "type": "bed",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            0.0,
+            0,
+            -1.8
+          ],
+          "facing": "front",
+          "pose": "cower",
+          "expr": "pain",
+          "talk": false
+        }
+      ],
+      "signs": [
+        {
+          "text": "PLAGUE",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "PLAGUE",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "sailor",
+        "roll": -5
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Crews had no modern chemical sprays.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "So they used pots of elemental sulfur.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "pot",
+          "type": "jar",
+          "pos": [
+            0.0,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "sailor",
+          "act": "point_at",
+          "id": "pot"
+        },
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "SULFUR",
+          "style": "metal",
+          "pos": [
+            0.0,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "sailor"
+      },
+      "transition": null
+    },
+    {
+      "text": "They sealed living compartments completely",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "captain",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "captain",
+          "act": "point_at",
+          "id": "door1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "captain"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and evacuated every single human.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -1.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "motion": "run_across"
+        },
+        {
+          "id": "captain",
+          "pos": [
+            1.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "angry",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "frame": "wide",
+        "subject": "captain"
+      },
+      "transition": null
+    },
+    {
+      "text": "Then they ignited sulfur in heavy pots",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "pot1",
+          "type": "jar",
+          "pos": [
+            0.0,
+            0,
+            -1.5
+          ]
+        },
+        {
+          "id": "t1",
+          "type": "torch",
+          "pos": [
+            -0.8,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "fire",
+          "at": [
+            0.0,
+            0.4,
+            -1.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "sailor"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "inside the deepest wooden crevices.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "pot1",
+          "type": "jar",
+          "pos": [
+            0.0,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.0,
+            0.4,
+            -1.8
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0.0,
+            0.4,
+            -1.8
+          ],
+          "scale": 1.5
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "target": [
+          0.0,
+          0.4,
+          -1.8
+        ],
+        "dist": 4.0,
+        "height": -0.5,
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "The fire created sulfur dioxide gas:",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "SO2",
+          "style": "chalk",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "SO2",
+          "style": "chalk",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "a toxic, colorless, suffocating fog",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.0,
+            1.0,
+            -1.5
+          ],
+          "scale": 2.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cower"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "close",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "smelling like burnt matches.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "It filled every hidden crack",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -0.8,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            0.8,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.0,
+            0.5,
+            -2.0
+          ],
+          "scale": 2.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "target": [
+          0.0,
+          1.0,
+          -2.0
+        ],
+        "dist": 5.0,
+        "height": 0.0,
+        "angle": 0
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "to exterminate the entire infestation.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            1.0,
+            -2.0
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "target": [
+          0.0,
+          1.0,
+          -2.0
+        ],
+        "dist": 6.0,
+        "height": 0.2,
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "It sounds terrifying, but back then,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rope1",
+          "type": "rope_coil",
+          "pos": [
+            1.0,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true
+        },
+        {
+          "id": "sailor",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "wave",
+          "expr": "happy",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "sailor"
+      },
+      "transition": "whipU"
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-old-ships-burned-sulfur-inside-cabin",
+    "title_idea": "Why Old Ships Burned Sulfur Inside Cabins",
+    "category": "science",
+    "angle": "If you sailed in the 1800s, crew members would deliberately fill your sleeping quarters with toxic smoke to kill rats.",
+    "written_at": "2026-12-22T17:34:38+00:00",
+    "source": "writer"
+  }
+}

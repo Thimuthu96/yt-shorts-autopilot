@@ -1,0 +1,1081 @@
+{
+  "slug": "what-if-you-drank-tea-boiled-in-sea-water",
+  "title": "What If You Drank Tea Boiled in Sea Water",
+  "version": 2,
+  "category": "what_if",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    },
+    "doctor": {
+      "look": {
+        "costume": "doctor",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Seawater",
+      "title": "Seawater"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hypernatremia",
+      "title": "Hypernatremia"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Salt_poisoning",
+      "title": "Salt poisoning"
+    }
+  ],
+  "summary": "Boiling ocean water to make tea does not remove salt; it evaporates pure water and concentrates the brine. A single mug contains 8.8 grams of salt, surpassing the World Health Organization's 5-gram daily limit. Because human kidneys can only excrete urine up to 2% salinity, drinking seawater forces your body to steal water from its cells, causing extreme dehydration.",
+  "comment": "Have you ever accidentally swallowed a mouthful of seawater while swimming?",
+  "hashtags": [
+    "#Seawater",
+    "#KidneyHealth",
+    "#ScienceFacts",
+    "#Hypernatremia",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you brewed tea using boiled seawater,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.5,
+            0,
+            -1.5
+          ]
+        },
+        {
+          "id": "mug1",
+          "type": "mug",
+          "pos": [
+            0.5,
+            1.0,
+            -1.5
+          ]
+        },
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            -2.0,
+            0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "worried",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0.5,
+            1.2,
+            -1.5
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "mug1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually steal water from your cells.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "pain"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Boiling ocean water",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "furnace1",
+          "type": "furnace",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0,
+            1.1,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.4,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            0,
+            0.4,
+            -2.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "doesn't remove salt.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "It evaporates pure water,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0,
+            1.4,
+            -2.0
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "look_at",
+          "id": "jar1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "target": [
+          0,
+          1.4,
+          -2.0
+        ],
+        "dist": 4.5,
+        "height": 0.2
+      },
+      "transition": null
+    },
+    {
+      "text": "leaving a far saltier brine.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "CONCENTRATED SALT",
+          "style": "metal",
+          "pos": [
+            0,
+            2.5,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "tiltUp",
+        "cut": false,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "Seawater has thirty-five grams",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            -0.5,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "35 g/L salt",
+          "style": "paper",
+          "pos": [
+            -0.5,
+            2.8,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "jar1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "of salt per liter,",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "four times saltier than human blood.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "4x saltier than blood",
+          "style": "plank",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "frame": "medium",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "One mug packs eight point eight grams,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "mug1",
+          "type": "mug",
+          "pos": [
+            0,
+            1.0,
+            -1.8
+          ]
+        },
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "shocked",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "8.8g salt per mug",
+          "style": "metal",
+          "pos": [
+            0,
+            2.8,
+            -1.8
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "beating the World Health Organization's daily limit.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "WHO Limit: 5g/day",
+          "style": "banner",
+          "pos": [
+            0,
+            3.4,
+            -1.8
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "Human kidneys only excrete two percent salinity,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "doctor",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false
+        }
+      ],
+      "signs": [
+        {
+          "text": "Max urine: 2%",
+          "style": "metal",
+          "pos": [
+            0,
+            2.9,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "two_shot",
+        "subject": "doctor",
+        "look_at": "gus"
+      },
+      "transition": "iris"
+    },
+    {
+      "text": "so your body steals cell water",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "pain"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "just to flush the salt out.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            1.2,
+            0.5,
+            -1.2
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "doctor",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "frame": "medium",
+        "subject": "doctor"
+      },
+      "transition": null
+    },
+    {
+      "text": "In shipwreck studies, drinking ocean water",
+      "set": {
+        "type": "open_sea",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship1",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.5,
+            -12
+          ],
+          "scale": 0.8,
+          "anim": "wobble"
+        },
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.8,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "sailor",
+          "act": "look_at",
+          "id": "ship1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "spiked survivor mortality from three percent",
+      "set": {
+        "type": "open_sea",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "Normal: 3% death",
+          "style": "plank",
+          "pos": [
+            -0.8,
+            3.1,
+            -1.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "frame": "close",
+        "subject": "sailor",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "all the way to thirty-nine percent.",
+      "set": {
+        "type": "open_sea",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "Seawater: 39% death",
+          "style": "plank",
+          "pos": [
+            -0.8,
+            3.1,
+            -1.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "pain"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "fall_over"
+        }
+      ],
+      "cam": {
+        "move": "drop",
+        "cut": false,
+        "frame": "low_hero",
+        "subject": "sailor",
+        "roll": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "You end up far more dehydrated,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "palm1",
+          "type": "palm",
+          "pos": [
+            2.5,
+            0,
+            -4.0
+          ]
+        },
+        {
+          "id": "mug1",
+          "type": "mug",
+          "pos": [
+            -0.4,
+            0.8,
+            -1.5
+          ]
+        },
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            -0.4,
+            0,
+            -1.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "sad",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "pain"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "which is why...",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "what-if-you-drank-tea-boiled-in-sea-wate",
+    "title_idea": "What If You Drank Tea Boiled in Sea Water",
+    "category": "what_if",
+    "angle": "If you brewed your morning tea in boiled ocean water, you'd actually absorb toxic levels of concentrated salt that completely wreck your kidneys.",
+    "written_at": "2026-12-22T17:24:32+00:00",
+    "source": "writer"
+  }
+}
