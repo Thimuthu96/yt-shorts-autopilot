@@ -905,13 +905,5 @@
       "transition": null
     }
   ],
-  "comment": "Have you ever noticed the numbers on a roulette wheel before?",
-  "_stock": {
-    "topic_id": "why-roulette-numbers-always-add-up-to-66",
-    "title_idea": "Why Roulette Numbers Always Add Up to 666",
-    "category": "luck_games",
-    "angle": "If you add up every single number printed on a standard casino roulette wheel from 1 to 36, the total is exactly 666.",
-    "written_at": "2026-12-21T19:36:15+00:00",
-    "source": "writer"
-  }
+  "comment": "Have you ever noticed the numbers on a roulette wheel before?"
 }

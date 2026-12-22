@@ -1016,6 +1016,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "brief_date": "2026-12-22",
+      "published_at": "2026-12-22T22:45:10+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-roulette-adds-up-to-666",
+      "title": "Why Roulette Numbers Always Add Up to 666",
+      "category": "luck_games",
+      "format": "explainer",
+      "topic_id": "why-roulette-numbers-always-add-up-to-66",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 40.3,
+      "source": "stock",
+      "video_id": "zrOVUKaMAHU",
+      "comment_id": "UgyotoLCZRqc3TfLi8N4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
