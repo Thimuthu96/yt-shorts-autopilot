@@ -992,6 +992,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "brief_date": "2026-12-22",
+      "published_at": "2026-12-22T19:45:50+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "why-coffee-stains-are-darker-on-the-rim",
+      "title": "Why Coffee Stains Are Always Darker on the Rim",
+      "category": "science",
+      "format": "explainer",
+      "topic_id": "why-coffee-stains-are-always-darker-on-t",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 37.6,
+      "source": "stock",
+      "video_id": "sYuFO4l3TWk",
+      "comment_id": "UgwnxF7HVhAeQKcLlwZ4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
