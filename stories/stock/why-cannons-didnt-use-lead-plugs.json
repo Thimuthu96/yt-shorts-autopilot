@@ -1,0 +1,1116 @@
+{
+  "slug": "why-cannons-didnt-use-lead-plugs",
+  "title": "Why Old Cannons Didn't Use Lead Plugs",
+  "version": 2,
+  "category": "engineering",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "pirate": {
+      "look": {
+        "costume": "pirate",
+        "hat": "tricorn",
+        "hatColor": "#1A1A1A"
+      }
+    },
+    "gunner": {
+      "look": {
+        "costume": "sailor",
+        "hat": "cap"
+      }
+    },
+    "worker": {
+      "look": {
+        "costume": "worker",
+        "apron": "#6E4723",
+        "prop": "hammer"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Cannon",
+      "title": "Cannon"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Casting_defect",
+      "title": "Casting defect"
+    }
+  ],
+  "summary": "Old cast-iron cannons often developed hidden air bubbles and blowholes during casting, creating defects that could cause the barrel to violently burst. While popular legend claims frontline gunners hammered soft lead into these voids, foundries actually patched minor surface defects with threaded iron or bronze screws, while cannons with major structural voids were scrapped entirely.",
+  "comment": "Would you have trusted a cannon patched with metal screws?",
+  "hashtags": [
+    "#History",
+    "#Engineering",
+    "#Artifacts",
+    "#Cannons",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If your pirate ship fired an old iron cannon,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cannon",
+          "type": "cannon",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "cannonball",
+          "type": "cannonball",
+          "pos": [
+            1.2,
+            0,
+            -1.8
+          ]
+        },
+        {
+          "id": "crate",
+          "type": "crate",
+          "pos": [
+            -2,
+            0,
+            -3
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "pirate",
+          "pos": [
+            -1.2,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        },
+        {
+          "id": "gunner",
+          "pos": [
+            1.5,
+            0,
+            -2.0
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "gunsmoke",
+          "at": [
+            1.3,
+            0.8,
+            -2
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gunner",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "pirate",
+        "angle": -10,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually pray it didn't blow up.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "explosion",
+          "at": [
+            0,
+            0.8,
+            -2
+          ],
+          "scale": 1.8
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "scared"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "pirate",
+          "pose": "cower"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gunner",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gunner",
+          "pose": "duck"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "pirate",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "When foundries poured molten iron,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "furnace",
+          "type": "furnace",
+          "pos": [
+            0,
+            0,
+            -3
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "tongs",
+          "type": "tongs",
+          "pos": [
+            -1.2,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.8,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0,
+            1.2,
+            -2.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "worker",
+        "angle": 12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "trapped gases created hidden air bubbles.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cannon",
+          "type": "cannon",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.3,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "BLOWHOLE",
+          "pos": [
+            -0.5,
+            2.8,
+            -2
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [
+        {
+          "type": "bubbles",
+          "at": [
+            -0.4,
+            0.8,
+            -1.8
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "These cavities formed inside the cooling metal.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "bubbles",
+          "at": [
+            0.2,
+            0.6,
+            -1.9
+          ],
+          "scale": 0.6
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "target": [
+          0,
+          1.0,
+          -1.8
+        ],
+        "dist": 5,
+        "height": 0,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "If a cannon had a major flaw,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cannon",
+          "type": "cannon",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gunner",
+          "pos": [
+            -1.2,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "worried",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gunner",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gunner",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "firing it caused catastrophic barrel ruptures.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "explosion",
+          "at": [
+            0,
+            0.8,
+            -2.2
+          ],
+          "scale": 2.2
+        },
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "splinters",
+          "at": [
+            0,
+            1.0,
+            -2.2
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 0,
+          "do": "shake",
+          "amount": 0.4
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "gunner",
+          "motion": "fall_over"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gunner",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "wide",
+        "subject": "gunner",
+        "roll": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "Many believe gunners hammered soft lead",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cannon",
+          "type": "cannon",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "pirate",
+          "pos": [
+            -1.0,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "pirate",
+          "motion": "shake"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "pirate",
+        "angle": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "straight into air pockets on the battlefield.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.2,
+            0.5,
+            -1.8
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "pirate",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "But that lead plug trick is a myth.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "armsUp",
+          "expr": "sly",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "MYTH!",
+          "pos": [
+            0,
+            3.2,
+            -2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0,
+        "roll": -5
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Lead is far too soft and malleable",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.3
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "against expanding gunpowder pressures.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "gunsmoke",
+          "at": [
+            0.5,
+            1.2,
+            -1.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "cower"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "Foundries actually patched tiny surface defects",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cannon",
+          "type": "cannon",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "tongs",
+          "type": "tongs",
+          "pos": [
+            1.5,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -1.1,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "worker",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "worker",
+        "angle": -12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "with threaded iron or bronze screws.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "THREADED PLUG",
+          "pos": [
+            0,
+            3.0,
+            -2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "worker",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "Major voids meant the entire cannon",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "worker",
+          "expr": "worried"
+        },
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "worker",
+          "pose": "facepalm"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "worker",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "got scrapped immediately.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "SCRAPPED",
+          "pos": [
+            0,
+            3.0,
+            -2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "debris",
+          "at": [
+            0,
+            0.5,
+            -2
+          ],
+          "scale": 1.0
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "worker",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "So inspect that metal very carefully,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "cannon",
+          "type": "cannon",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "barrel",
+          "type": "barrel",
+          "pos": [
+            1.8,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.3
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        },
+        {
+          "id": "pirate",
+          "pos": [
+            1.0,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "cannon"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "pirate",
+        "angle": -10
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "before your weapon blows up.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "pirate",
+          "expr": "scared"
+        },
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "pirate",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "pirate",
+        "roll": 6
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-old-iron-cannons-had-lead-plugs",
+    "title_idea": "Why Old Iron Cannons Had Lead Plugs",
+    "category": "engineering",
+    "angle": "If gunners spotted an air bubble inside a heavy cast cannon, they hammered soft lead straight into the metal.",
+    "written_at": "2026-12-22T20:14:04+00:00",
+    "source": "writer"
+  }
+}
