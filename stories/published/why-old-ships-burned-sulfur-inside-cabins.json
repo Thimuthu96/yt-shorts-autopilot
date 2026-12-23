@@ -1176,13 +1176,5 @@
       },
       "transition": "whipU"
     }
-  ],
-  "_stock": {
-    "topic_id": "why-old-ships-burned-sulfur-inside-cabin",
-    "title_idea": "Why Old Ships Burned Sulfur Inside Cabins",
-    "category": "science",
-    "angle": "If you sailed in the 1800s, crew members would deliberately fill your sleeping quarters with toxic smoke to kill rats.",
-    "written_at": "2026-12-22T17:34:38+00:00",
-    "source": "writer"
-  }
+  ]
 }

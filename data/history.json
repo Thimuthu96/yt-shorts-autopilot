@@ -1064,6 +1064,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "brief_date": "2026-12-23",
+      "published_at": "2026-12-23T22:47:35+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-old-ships-burned-sulfur-inside-cabins",
+      "title": "Why Old Ships Burned Sulfur Inside Cabins",
+      "category": "science",
+      "format": "explainer",
+      "topic_id": "why-old-ships-burned-sulfur-inside-cabin",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 42.7,
+      "source": "stock",
+      "video_id": "KmQl16Sz5EU",
+      "comment_id": "UgwXWmo94Zg7vMkJMmV4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

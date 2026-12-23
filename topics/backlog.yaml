@@ -1024,8 +1024,8 @@
   format: explainer
   angle: If you sailed in the 1800s, crew members would deliberately fill your sleeping quarters with toxic smoke
     to kill rats.
-  status: stocked
-  used_on: '2026-12-22'
+  status: used
+  used_on: '2026-12-23'
   reason: null
 - id: why-lighthousekeepers-rubbed-butter-on-w
   title_idea: Why Lighthousekeepers Rubbed Butter on Windows
