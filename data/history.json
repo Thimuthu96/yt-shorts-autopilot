@@ -1040,6 +1040,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "brief_date": "2026-12-23",
+      "published_at": "2026-12-23T19:40:49+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "what-if-you-drank-tea-boiled-in-sea-water",
+      "title": "What If You Drank Tea Boiled in Sea Water",
+      "category": "what_if",
+      "format": "explainer",
+      "topic_id": "what-if-you-drank-tea-boiled-in-sea-wate",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 35.5,
+      "source": "stock",
+      "video_id": "y98kClxgAdg",
+      "comment_id": "Ugy4JGjDXSS_RHH4cLd4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

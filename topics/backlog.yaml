@@ -1139,8 +1139,8 @@
   format: explainer
   angle: If you brewed your morning tea in boiled ocean water, you'd actually absorb toxic levels of concentrated
     salt that completely wreck your kidneys.
-  status: stocked
-  used_on: '2026-12-22'
+  status: used
+  used_on: '2026-12-23'
   reason: null
 - id: levels-of-ship-rope-knots
   title_idea: Levels of Ship Rope Knots
