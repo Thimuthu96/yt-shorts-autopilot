@@ -1,0 +1,1184 @@
+{
+  "slug": "the-law-of-the-wool-cap",
+  "title": "The Law That Forced Everyone to Wear Wool Caps",
+  "version": 2,
+  "category": "laws_jobs_customs",
+  "format": "explainer",
+  "music_mood": "upbeat",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "worker": {
+      "look": {
+        "costume": "worker",
+        "hat": "cap",
+        "hatColor": "#3B4E32"
+      }
+    },
+    "officer": {
+      "look": {
+        "costume": "officer",
+        "hat": "bowler"
+      }
+    },
+    "lord": {
+      "look": {
+        "costume": "king",
+        "crown": true,
+        "prop": "scepter"
+      }
+    },
+    "farmer": {
+      "look": {
+        "costume": "farmer",
+        "hat": "straw",
+        "prop": "pitchfork"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Flat_cap",
+      "title": "Flat cap"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sumptuary_law",
+      "title": "Sumptuary law"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Monmouth_cap",
+      "title": "Monmouth cap"
+    }
+  ],
+  "summary": "In 1571, Queen Elizabeth I's Parliament passed the Caps Act, forcing all non-noble males over six to wear an English wool cap on Sundays and holy days to boost domestic sheep farming. Skimping on the cap brought a crushing fine of 3 shillings 4 pence per day—nearly a week's wages.",
+  "comment": "Would you have paid a week's wages or just worn the wool cap every Sunday?",
+  "hashtags": [
+    "#TudorHistory",
+    "#FlatCap",
+    "#BritishHistory",
+    "#WeirdLaws",
+    "#HistoryFacts"
+  ],
+  "beats": [
+    {
+      "text": "If you stepped outside without a wool cap in 1571,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sign1",
+          "type": "sign_post",
+          "pos": [
+            -2.2,
+            0,
+            -3.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "shocked",
+          "talk": false
+        },
+        {
+          "id": "officer",
+          "pos": [
+            1.8,
+            0,
+            -1.8
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "angry",
+          "talk": false
+        }
+      ],
+      "signs": [
+        {
+          "text": "NO CAP!",
+          "pos": [
+            0,
+            3.2,
+            -2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "worker",
+          "pose": "scared"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "worker",
+        "frame": "medium",
+        "angle": 15,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "a single Sunday could ruin your family.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "worker",
+          "expr": "sad"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "worker",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "worker",
+        "frame": "two_shot",
+        "look_at": "officer",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "England passed the Caps Act",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.5,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "1571 CAPS ACT",
+          "pos": [
+            0.5,
+            3.3,
+            -2.5
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "gus",
+        "frame": "medium",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "under Queen Elizabeth the First.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "lord",
+          "pos": [
+            1,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "smug",
+          "talk": false,
+          "enter": "right"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "lord",
+          "act": "point_at",
+          "id": "gus"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "subject": "gus",
+        "frame": "two_shot",
+        "look_at": "lord"
+      },
+      "transition": null
+    },
+    {
+      "text": "Every person over six years old",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [
+        {
+          "text": "AGE 6+",
+          "pos": [
+            -0.6,
+            3.1,
+            -2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "worker",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "worker",
+        "frame": "close"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "had to wear a wool cap",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "worker",
+          "pose": "hold"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "worker",
+        "frame": "medium",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "on Sundays and holy days.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "HOLY DAYS",
+          "pos": [
+            0.8,
+            3.2,
+            -2.2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "worker",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "subject": "worker",
+        "frame": "medium",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Unless you were travelling,",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "post",
+          "type": "sign_post",
+          "pos": [
+            2,
+            0,
+            -3.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.5,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "happy",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "worker",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "follow",
+        "subject": "worker",
+        "frame": "wide"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Rich lords and noble ladies",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "lord",
+          "pos": [
+            0,
+            0,
+            -1.3
+          ],
+          "facing": "front",
+          "pose": "armsUp",
+          "expr": "smug",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "lord",
+          "expr": "happy"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "subject": "lord",
+        "frame": "low_hero",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "were completely exempt.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "EXEMPT",
+          "pos": [
+            0,
+            3.3,
+            -2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "lord",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "lord",
+        "frame": "close"
+      },
+      "transition": null
+    },
+    {
+      "text": "For ordinary workers, forgetting it",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.4,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "facepalm",
+          "expr": "scared",
+          "talk": false
+        },
+        {
+          "id": "officer",
+          "pos": [
+            1.2,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "angry",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "worker",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "worker",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "subject": "worker",
+        "frame": "two_shot",
+        "look_at": "officer",
+        "roll": 8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "cost three shillings four pence daily.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "coin",
+          "pos": [
+            0,
+            1,
+            -1.8
+          ],
+          "scale": 1.5,
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "3s 4d DAILY",
+          "pos": [
+            0.5,
+            3.2,
+            -2.2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "gus",
+        "frame": "medium",
+        "angle": 12
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "That forty-pence fine",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "40 PENCE",
+          "pos": [
+            -0.5,
+            3.2,
+            -2.2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "gus",
+        "frame": "close",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "equaled nearly a week's wages!",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.4
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "gus",
+        "frame": "low_hero"
+      },
+      "transition": null
+    },
+    {
+      "text": "Parliament wanted to save sheep farmers",
+      "set": {
+        "type": "field",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "b1",
+          "type": "barrel",
+          "pos": [
+            -2,
+            0,
+            -3
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "farmer",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [
+        {
+          "text": "WOOL TRADE",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "farmer",
+          "pose": "present"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "farmer",
+        "frame": "medium",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and guild knitters.",
+      "set": {
+        "type": "field",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "farmer",
+          "expr": "happy"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "farmer",
+        "frame": "close"
+      },
+      "transition": null
+    },
+    {
+      "text": "The law proved unworkable",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "shrug",
+          "expr": "sly",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "gus",
+        "frame": "medium"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and was repealed twenty-six years later.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "REPEALED 1597",
+          "pos": [
+            0,
+            3.3,
+            -2.2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "gus",
+        "frame": "wide",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Yet it cemented the wool cap",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "worker",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "worker",
+        "frame": "medium"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "as the iconic badge",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "worker",
+          "expr": "smug"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "subject": "worker",
+        "frame": "close"
+      },
+      "transition": null
+    },
+    {
+      "text": "of the English working class,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "farmer",
+          "pos": [
+            -1.4,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "wave",
+          "expr": "excited",
+          "talk": false,
+          "enter": "left"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "worker",
+          "pose": "present"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "worker",
+        "frame": "two_shot",
+        "look_at": "farmer"
+      },
+      "transition": null
+    },
+    {
+      "text": "which is what happened",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.4,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": "right"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "worker"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "gus",
+        "frame": "wide"
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "the-law-that-forced-everyone-to-wear-woo",
+    "title_idea": "The Law That Forced Everyone to Wear Wool Caps",
+    "category": "laws_jobs_customs",
+    "angle": "In 1571, English law made it illegal for any non-noble male over six years old to go to church on Sunday without a wool cap, punishable by a daily fine.",
+    "written_at": "2026-12-23T17:11:44+00:00",
+    "source": "writer"
+  }
+}

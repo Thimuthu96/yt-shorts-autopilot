@@ -937,8 +937,8 @@
   format: explainer
   angle: In 1571, English law made it illegal for any non-noble male over six years old to go to church on Sunday
     without a wool cap, punishable by a daily fine.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-23'
   reason: null
 - id: levels-of-water-pressure-from-pool-to-tr
   title_idea: 'Levels of Water Pressure: From Pool to Trench'
