@@ -1,0 +1,1237 @@
+{
+  "slug": "why-miners-carried-canaries",
+  "title": "Why Miners Carried Canaries Underground",
+  "version": 2,
+  "category": "laws_jobs_customs",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "miner": {
+      "look": {
+        "costume": "worker",
+        "hat": "hardhat",
+        "hatColor": "#D99B26"
+      }
+    },
+    "haldane": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round",
+        "mustache": true,
+        "prop": "clipboard"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Domestic_canary",
+      "title": "Domestic canary"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sentinel_species",
+      "title": "Sentinel species"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/John_Scott_Haldane",
+      "title": "John Scott Haldane"
+    }
+  ],
+  "summary": "In 1895, Scottish physiologist John Scott Haldane proposed bringing canaries into coal mines to detect carbon monoxide. Weighing 15 to 20 grams, the birds succumbed to toxic gas faster than humans due to high metabolism and rapid breathing, giving miners early warning to escape.",
+  "comment": "Would you have trusted a tiny canary to keep you safe deep underground?",
+  "hashtags": [
+    "#CoalMining",
+    "#CanaryInACoalMine",
+    "#HistoryFacts",
+    "#ScienceFacts",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you worked deep in a coal mine,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lantern1",
+          "type": "lantern",
+          "pos": [
+            -0.2,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "id": "rail1",
+          "type": "rail",
+          "pos": [
+            0,
+            0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "miner",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "carry",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "COAL MINE",
+          "style": "metal",
+          "pos": [
+            -2.5,
+            3.2,
+            -4.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "miner",
+          "expr": "scared"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "miner",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "miner",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually want a singing canary.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "miner",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "miner",
+          "expr": "happy"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "miner",
+        "angle": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "Underground, carbon monoxide is completely invisible.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "torch1",
+          "type": "torch",
+          "pos": [
+            -1.5,
+            1.8,
+            -3.0
+          ]
+        },
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            1.2,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "miner",
+          "pos": [
+            0.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "CO GAS",
+          "style": "chalk",
+          "pos": [
+            -0.5,
+            3.1,
+            -3.5
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.0,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "miner",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "miner",
+        "angle": -12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "In 1895, scientist John Scott Haldane",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0.3,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "haldane",
+          "pos": [
+            -0.7,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1895",
+          "style": "paper",
+          "pos": [
+            -0.4,
+            3.4,
+            -3.8
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "haldane",
+          "act": "point_at",
+          "id": "jar1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "haldane",
+        "look_at": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "proposed carrying small birds below.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "haldane",
+          "pose": "present"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "haldane",
+          "expr": "happy"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "haldane",
+        "angle": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "A canary weighs just fifteen grams.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "15 GRAMS",
+          "style": "chalk",
+          "pos": [
+            0.0,
+            3.3,
+            -3.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Because of its rapid breathing,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            0,
+            1.2,
+            -3.0
+          ],
+          "scale": 1.0,
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "RAPID BREATHING",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.5,
+            -4.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and high metabolic rate,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "it absorbed toxic gas far faster than humans.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "torch1",
+          "type": "torch",
+          "pos": [
+            -1.8,
+            1.8,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "miner",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            -0.2,
+            1.4,
+            -2.2
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "miner",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "miner",
+        "angle": 12
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "The birds didn't just collapse silently.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lantern1",
+          "type": "lantern",
+          "pos": [
+            0.0,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            -1.4,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "miner",
+          "pos": [
+            0.3,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "miner",
+          "expr": "worried"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "miner",
+        "angle": -6
+      },
+      "transition": "cut"
+    },
+    {
+      "text": "Miners listened to their singing,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "miner",
+          "pose": "think"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "miner",
+          "expr": "happy"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "miner",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "watching for wobbling or distress.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "miner",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "miner",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "miner",
+        "angle": 15,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "If a canary stopped singing,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "miner",
+          "pose": "cower"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "miner",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "miner",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "miners knew poison was present,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "torch1",
+          "type": "torch",
+          "pos": [
+            1.8,
+            1.8,
+            -3.0
+          ]
+        },
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.5,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "miner",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "scared",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.5,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "miner",
+        "angle": -15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "giving them time to escape.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "miner",
+          "act": "run_to",
+          "pos": [
+            1.8,
+            0,
+            -1.2
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "miner",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "First used in 1896,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "post1",
+          "type": "sign_post",
+          "pos": [
+            -1.8,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            1.8,
+            0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1896",
+          "style": "plank",
+          "pos": [
+            -1.8,
+            3.2,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Britain, Canada, and the U.S. relied on them",
+      "say": "Britain, Canada, and the U. S. relied on them",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "flag1",
+          "type": "flag",
+          "pos": [
+            1.8,
+            0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "haldane",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "cross",
+          "expr": "happy",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "EARLY WARNING",
+          "style": "paper",
+          "pos": [
+            -0.5,
+            3.3,
+            -3.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "haldane",
+        "angle": 12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "well into the twentieth century.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "haldane",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "haldane",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "haldane",
+        "angle": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Which is why on every shift,",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lantern1",
+          "type": "lantern",
+          "pos": [
+            0.0,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "id": "torch1",
+          "type": "torch",
+          "pos": [
+            -1.8,
+            1.8,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipU"
+    }
+  ],
+  "_stock": {
+    "topic_id": "the-job-of-testing-mine-air-with-canarie",
+    "title_idea": "The Job of Testing Mine Air With Canaries",
+    "category": "laws_jobs_customs",
+    "angle": "Workers carried singing birds underground not just for company, but because tiny lungs reveal invisible gas.",
+    "written_at": "2026-12-24T16:59:37+00:00",
+    "source": "writer"
+  }
+}

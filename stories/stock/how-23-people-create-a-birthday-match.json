@@ -1,0 +1,1183 @@
+{
+  "slug": "how-23-people-create-a-birthday-match",
+  "title": "How 23 People Create a Birthday Match",
+  "version": 2,
+  "category": "luck_games",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "davenport": {
+      "look": {
+        "costume": "suit",
+        "hat": "bowler",
+        "glasses": "round",
+        "mustache": true
+      }
+    },
+    "guest_a": {
+      "look": {
+        "costume": "plain",
+        "shirt": "#E63946"
+      }
+    },
+    "guest_b": {
+      "look": {
+        "costume": "plain",
+        "shirt": "#457B9D"
+      }
+    },
+    "hacker": {
+      "look": {
+        "costume": "worker",
+        "hat": "beanie",
+        "hatColor": "#1D3557"
+      }
+    }
+  },
+  "summary": "In a room of 23 people, the odds of at least two sharing a birthday cross 50.73% because 23 people form 253 unique pairs. First conceived by Harold Davenport in 1927, this probability phenomenon powers the birthday attack used in cybersecurity to crack cryptographic hash functions.",
+  "comment": "Have you ever met someone with your exact same birthday in a crowd?",
+  "hashtags": [
+    "#BirthdayParadox",
+    "#Probability",
+    "#MathFacts",
+    "#Combinatorics",
+    "#didyouknow"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Birthday_problem",
+      "title": "Birthday problem"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Pigeonhole_principle",
+      "title": "Pigeonhole principle"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Combination",
+      "title": "Combination"
+    }
+  ],
+  "beats": [
+    {
+      "text": "When you gather twenty-three people,",
+      "say": "When you gather twenty-three people,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "guest_a",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": "bob"
+        },
+        {
+          "id": "guest_b",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "wave",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": "hop"
+        }
+      ],
+      "signs": [
+        {
+          "text": "23 PEOPLE",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "guest_a",
+          "pose": "point"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "guest_a",
+        "look_at": "guest_b"
+      },
+      "transition": null
+    },
+    {
+      "text": "two probably share the exact same birthday.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "guest_a",
+          "expr": "excited"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "guest_b",
+          "expr": "excited"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "guest_a",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "guest_b",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "SAME BIRTHDAY!",
+          "style": "paper",
+          "pos": [
+            0,
+            2.9,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "guest_b",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "That sounds completely impossible.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [
+        "tbl"
+      ],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.1
+          ],
+          "facing": "front",
+          "pose": "shrug",
+          "expr": "worried",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "A year has three hundred sixty-five days.",
+      "say": "A year has three hundred sixty-five days.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [
+        "guest_a",
+        "guest_b"
+      ],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "365 DAYS",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Harold Davenport conceived the problem in 1927.",
+      "say": "Harold Davenport conceived the problem in nineteen twenty-seven.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.6,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "chr",
+          "type": "chair",
+          "pos": [
+            0.6,
+            0,
+            -2.7
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "davenport",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1927",
+          "pos": [
+            -0.6,
+            3.2,
+            -2.2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "davenport",
+          "expr": "excited"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "davenport",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "davenport",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "You never check just your own birthday.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "davenport",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "davenport",
+          "expr": "smug"
+        },
+        {
+          "at_word": 6,
+          "do": "sign",
+          "text": "NOT JUST YOU",
+          "style": "chalk",
+          "pos": [
+            0.6,
+            3.0,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "davenport",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "You compare every single pair instead.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "facepalm",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "ALL PAIRS",
+          "style": "paper",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Person one checks twenty-two people.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "guest_a",
+          "pos": [
+            -1.2,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": "left",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "guest_a",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "22 CHECKS",
+          "style": "chalk",
+          "pos": [
+            -1.2,
+            3.0,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "guest_a",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "Person two checks twenty-one others.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "guest_b",
+          "pos": [
+            1.2,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": "right",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "guest_b",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "+21 MORE",
+          "style": "chalk",
+          "pos": [
+            1.2,
+            3.0,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "guest_b",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "In total, twenty-three people create",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [
+        "guest_a",
+        "guest_b"
+      ],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "two hundred fifty-three unique pairs!",
+      "say": "two hundred fifty-three unique pairs!",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "253 PAIRS!",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "gus",
+          "motion": "hop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "The odds pass fifty point seven percent!",
+      "say": "The odds pass fifty point seven percent!",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "50.73%",
+          "style": "banner",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 6,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Gather seventy people together,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "70 PEOPLE",
+          "style": "paper",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "and odds pass ninety-nine point nine percent,",
+      "say": "and odds pass ninety-nine point nine percent,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "99.9%",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "with nearly three hundred days completely empty!",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "NEARLY 300 EMPTY",
+          "style": "plank",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "Hackers even use this birthday attack",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl_lab",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            -1.2,
+            0.5,
+            -2.2
+          ],
+          "scale": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "id": "hacker",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "sly",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "BIRTHDAY ATTACK",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "hacker",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "hacker"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "to crack cryptographic hash functions.",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0,
+            1.2,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "hacker",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "hacker",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Duplicates appear faster than expected,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "50% CHANCE",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "which is exactly what happens",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 5
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-23-people-in-a-room-usually-share-a",
+    "title_idea": "Why 23 People in a Room Usually Share a Birthday",
+    "category": "luck_games",
+    "angle": "In a group of just 23 people, there is a 50% chance two share the exact same birthday because you are checking 253 unique pairs of people.",
+    "written_at": "2026-12-24T16:51:34+00:00",
+    "source": "writer"
+  }
+}

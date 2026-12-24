@@ -965,8 +965,8 @@
   format: explainer
   angle: In a group of just 23 people, there is a 50% chance two share the exact same birthday because you are checking
     253 unique pairs of people.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-24'
   reason: null
 - id: what-if-you-stood-in-a-complete-vacuum
   title_idea: What If You Stood in a Complete Vacuum
@@ -1015,8 +1015,8 @@
   format: explainer
   angle: Workers carried singing birds underground not just for company, but because tiny lungs reveal invisible
     gas.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-24'
   reason: null
 - id: why-old-ships-burned-sulfur-inside-cabin
   title_idea: Why Old Ships Burned Sulfur Inside Cabins
