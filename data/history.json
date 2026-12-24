@@ -1112,6 +1112,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "brief_date": "2026-12-24",
+      "published_at": "2026-12-24T22:41:59+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "the-law-of-the-wool-cap",
+      "title": "The Law That Forced Everyone to Wear Wool Caps",
+      "category": "laws_jobs_customs",
+      "format": "explainer",
+      "topic_id": "the-law-that-forced-everyone-to-wear-woo",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 39.1,
+      "source": "stock",
+      "video_id": "CLfsKsNpOLE",
+      "comment_id": "UgwkQyjpFlkDDF6Zd0J4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
