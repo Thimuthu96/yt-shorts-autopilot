@@ -1085,8 +1085,8 @@
   format: explainer
   angle: If gunners spotted an air bubble inside a heavy cast cannon, they hammered soft lead straight into the
     metal.
-  status: stocked
-  used_on: '2026-12-22'
+  status: used
+  used_on: '2026-12-24'
   reason: null
 - id: why-lighthousekeepers-burned-dead-cattle
   title_idea: Why Lighthousekeepers Burned Dead Cattle

@@ -1088,6 +1088,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "brief_date": "2026-12-24",
+      "published_at": "2026-12-24T19:44:57+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "why-cannons-didnt-use-lead-plugs",
+      "title": "Why Old Cannons Didn't Use Lead Plugs",
+      "category": "engineering",
+      "format": "explainer",
+      "topic_id": "why-old-iron-cannons-had-lead-plugs",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 37.5,
+      "source": "stock",
+      "video_id": "3jJ7Wy6yLds",
+      "comment_id": "UgysDXY3W_KoaDEUPWJ4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
