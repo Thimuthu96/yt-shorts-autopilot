@@ -1241,8 +1241,8 @@
   format: explainer
   angle: Movies claim a coin dropped from a tower can crack a sidewalk, but air resistance caps its terminal speed
     so it actually only stings like a flick.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-25'
   reason: null
 - id: why-sailors-wore-gold-earrings-in-both-e
   title_idea: Why Sailors Wore Gold Earrings in Both Ears
@@ -1250,9 +1250,9 @@
   format: explainer
   angle: If you washed up drowned on a distant shore, that gold earring was standard payment for strangers to give
     your body a proper burial.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-25'
+  reason: not enough sources
 - id: why-sun-heat-can-warp-steel-train-tracks
   title_idea: Why Sun Heat Can Warp Steel Train Tracks
   category: engineering

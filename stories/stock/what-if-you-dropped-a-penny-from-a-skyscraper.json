@@ -1,0 +1,1025 @@
+{
+  "slug": "what-if-you-dropped-a-penny-from-a-skyscraper",
+  "title": "What If You Dropped a Penny From a Skyscraper",
+  "version": 2,
+  "category": "what_if",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "victim": {
+      "look": {
+        "costume": "plain",
+        "hat": "cap"
+      }
+    },
+    "bloomfield": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    },
+    "mythbuster": {
+      "look": {
+        "costume": "worker",
+        "hat": "hardhat"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.loc.gov/everyday-mysteries/physics/item/could-a-penny-dropped-from-the-top-of-the-empire-state-building-kill-someone/",
+      "title": "Could a penny dropped from the top of the Empire State Building kill someone?"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Terminal_velocity",
+      "title": "Terminal velocity"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Empire_State_Building",
+      "title": "Empire State Building"
+    }
+  ],
+  "summary": "Dropping a penny from a skyscraper will not crack concrete or fracture a skull. Air drag caps a coin's terminal speed at 25 to 50 mph after falling roughly 50 feet. With less than 1 Joule of kinetic energy, it delivers only a minor sting.",
+  "comment": "Have you ever heard the myth that a penny dropped off a skyscraper could break concrete?",
+  "hashtags": [
+    "#Physics",
+    "#UrbanLegends",
+    "#MythBusters",
+    "#EmpireStateBuilding",
+    "#ScienceFacts"
+  ],
+  "beats": [
+    {
+      "text": "If you dropped a penny off a skyscraper,",
+      "level": 1,
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "coin1",
+          "type": "coin",
+          "pos": [
+            -0.5,
+            3.2,
+            -1.2
+          ],
+          "scale": 1.5,
+          "anim": "drop"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "throw",
+          "expr": "excited",
+          "talk": true
+        },
+        {
+          "id": "victim",
+          "pos": [
+            1.1,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "victim",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "victim",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually only give someone a light sting.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "victim",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "victim",
+          "expr": "neutral"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "victim",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "victim",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "Movies love claiming a falling coin",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "bigcoin",
+          "type": "coin",
+          "pos": [
+            0,
+            1.8,
+            -2
+          ],
+          "scale": 2.5,
+          "anim": "wobble"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "bigcoin"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "can fracture a skull or crack concrete.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "CRACK!",
+          "pos": [
+            0.8,
+            2.8,
+            -2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [
+        {
+          "type": "debris",
+          "at": [
+            0,
+            0,
+            -2
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "In 2012, Louis Bloomfield",
+      "say": "In twenty twelve, Louis Bloomfield",
+      "level": 2,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "bloomfield",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [
+        {
+          "text": "2012",
+          "pos": [
+            0,
+            3.1,
+            -2.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "bloomfield",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "bloomfield"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "put pennies inside wind tunnels.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "labcoin",
+          "type": "coin",
+          "pos": [
+            0.8,
+            1.5,
+            -1.5
+          ],
+          "anim": "float"
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            0.8,
+            1.5,
+            -1.5
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "bloomfield",
+          "act": "look_at",
+          "id": "labcoin"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "medium",
+        "subject": "bloomfield",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "He showed drag catches the coin,",
+      "level": 3,
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "aircoin",
+          "type": "coin",
+          "pos": [
+            0,
+            1.6,
+            -1.8
+          ],
+          "anim": "wobble"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "AIR DRAG",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "aircoin"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "capping speed at 25 to 50 mph.",
+      "say": "capping speed at twenty five to fifty miles per hour.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "25-50 mph",
+          "pos": [
+            0.6,
+            2.5,
+            -2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "The Empire State Building",
+      "level": 4,
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "rise",
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "stands 1,250 feet tall,",
+      "say": "stands twelve hundred fifty feet tall,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "1,250 FT",
+          "pos": [
+            0,
+            3.4,
+            -2.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "tiltUp",
+        "frame": "wide",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "but a penny reaches top speed",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "fastcoin",
+          "type": "coin",
+          "pos": [
+            0,
+            2.5,
+            -1.8
+          ],
+          "anim": "drop"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "idle",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "cut"
+    },
+    {
+      "text": "after falling roughly 50 feet.",
+      "say": "after falling roughly fifty feet.",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "50 FT MAX",
+          "pos": [
+            0.6,
+            2.8,
+            -2
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "close",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Weighing just 2.5 grams,",
+      "say": "Weighing just two point five grams,",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "scale_coin",
+          "type": "coin",
+          "pos": [
+            0.5,
+            1.1,
+            -1.5
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "2.5 g",
+          "pos": [
+            0.5,
+            2.3,
+            -2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "the coin has under 1 Joule.",
+      "say": "the coin has under one Joule.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "< 1 Joule",
+          "pos": [
+            0.2,
+            3.0,
+            -2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "close",
+        "subject": "gus",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "In 2003, MythBusters tested pennies,",
+      "say": "In twenty oh three, MythBusters tested pennies,",
+      "level": 6,
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "mythbuster",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "cross",
+          "expr": "neutral",
+          "talk": false
+        }
+      ],
+      "signs": [
+        {
+          "text": "2003",
+          "pos": [
+            -1.2,
+            3.1,
+            -2.2
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "mythbuster",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "mythbuster"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "confirming the impact is a minor sting.",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "MINOR STING",
+          "pos": [
+            0.6,
+            2.9,
+            -2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "impact",
+          "at": [
+            0,
+            1.5,
+            -1.2
+          ],
+          "impact": "none"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "mythbuster",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "close",
+        "subject": "mythbuster"
+      },
+      "transition": null
+    },
+    {
+      "text": "It feels like a flicked finger,",
+      "level": 7,
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        },
+        {
+          "id": "victim",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "victim",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "victim"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "no matter how far it falls.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "what-if-you-dropped-a-penny-from-a-skysc",
+    "title_idea": "What If You Dropped a Penny From a Skyscraper",
+    "category": "what_if",
+    "angle": "Movies claim a coin dropped from a tower can crack a sidewalk, but air resistance caps its terminal speed so it actually only stings like a flick.",
+    "written_at": "2026-12-25T19:37:40+00:00",
+    "source": "writer"
+  }
+}
