@@ -1015,8 +1015,8 @@
   format: explainer
   angle: Workers carried singing birds underground not just for company, but because tiny lungs reveal invisible
     gas.
-  status: stocked
-  used_on: '2026-12-24'
+  status: used
+  used_on: '2026-12-25'
   reason: null
 - id: why-old-ships-burned-sulfur-inside-cabin
   title_idea: Why Old Ships Burned Sulfur Inside Cabins
