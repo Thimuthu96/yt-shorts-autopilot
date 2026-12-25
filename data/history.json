@@ -1136,6 +1136,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "brief_date": "2026-12-25",
+      "published_at": "2026-12-25T19:45:10+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "how-23-people-create-a-birthday-match",
+      "title": "How 23 People Create a Birthday Match",
+      "category": "luck_games",
+      "format": "explainer",
+      "topic_id": "why-23-people-in-a-room-usually-share-a",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 44.8,
+      "source": "stock",
+      "video_id": "F909M3ywe2Y",
+      "comment_id": "UgyWrrAoN8ykSz00SCN4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

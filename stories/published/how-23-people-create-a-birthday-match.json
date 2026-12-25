@@ -1171,13 +1171,5 @@
       },
       "transition": null
     }
-  ],
-  "_stock": {
-    "topic_id": "why-23-people-in-a-room-usually-share-a",
-    "title_idea": "Why 23 People in a Room Usually Share a Birthday",
-    "category": "luck_games",
-    "angle": "In a group of just 23 people, there is a 50% chance two share the exact same birthday because you are checking 253 unique pairs of people.",
-    "written_at": "2026-12-24T16:51:34+00:00",
-    "source": "writer"
-  }
+  ]
 }
