@@ -1,0 +1,1267 @@
+{
+  "slug": "how-train-wheels-freeze",
+  "title": "How Train Wheels Freeze Without Brakes",
+  "version": 2,
+  "category": "engineering",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "engineer": {
+      "look": {
+        "costume": "worker",
+        "hat": "cap",
+        "prop": "wrench"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Flat_spot",
+      "title": "Flat spot"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hotbox",
+      "title": "Hotbox"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Adhesion_railway",
+      "title": "Adhesion railway"
+    }
+  ],
+  "summary": "When an axle bearing loses lubrication, friction can heat the metal over 1,000°C and weld the bearing directly to the axle. This instantly locks the 800-pound wheel in place while the train races forward, grinding a severe flat spot into the steel wheel.",
+  "comment": "Did you know a seized bearing could weld itself solid at 1,000 degrees?",
+  "hashtags": [
+    "#TrainSafety",
+    "#MechanicalEngineering",
+    "#RailroadHistory",
+    "#EngineeringFacts",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you saw train wheels locked solid,",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tcar",
+          "type": "train_car",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "r1",
+          "type": "rail",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.6,
+            0.2,
+            -2.3
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.6,
+            0.2,
+            -2.3
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually blame bearings, not brakes.",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "HOTBOX",
+          "style": "metal",
+          "pos": [
+            0.8,
+            2.8,
+            -2.2
+          ]
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Inside the journal box, lubrication fails.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "g1",
+          "type": "gear",
+          "pos": [
+            0.4,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.4,
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "worried",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0.4,
+            1.2,
+            -2.0
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0.4,
+            1.4,
+            -2.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.1,
+          1.2,
+          -2.0
+        ],
+        "dist": 4.5,
+        "height": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Steel violently grinds on steel,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.4,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.6
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "surpassing one thousand degrees Celsius.",
+      "say": "surpassing one thousand degrees Celsius.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1,000°C",
+          "style": "metal",
+          "pos": [
+            0.3,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.4,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.1,
+          1.4,
+          -2.0
+        ],
+        "dist": 4.2,
+        "height": 0.2
+      },
+      "transition": null
+    },
+    {
+      "text": "At eighteen hundred degrees Fahrenheit,",
+      "say": "At eighteen hundred degrees Fahrenheit,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1,800°F",
+          "style": "metal",
+          "pos": [
+            0.3,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "fire",
+          "at": [
+            0.4,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "the bearing friction-welds",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.4,
+            1.2,
+            -2.0
+          ],
+          "scale": 2.0
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.4
+        }
+      ],
+      "cam": {
+        "move": "closeUp",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.1,
+          1.2,
+          -2.0
+        ],
+        "dist": 3.8,
+        "height": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "directly to the spinning axle.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0.4,
+            1.2,
+            -2.0
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.1,
+          1.2,
+          -2.0
+        ],
+        "dist": 4.2,
+        "height": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "An eight-hundred-pound wheel instantly freezes.",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tcar",
+          "type": "train_car",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "r1",
+          "type": "rail",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "800 LBS",
+          "style": "metal",
+          "pos": [
+            0.6,
+            2.5,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.35
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15,
+        "roll": 7
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Yet the train hurtles on",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.5,
+            0.2,
+            -2.3
+          ],
+          "scale": 1.6
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "panL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.3,
+          1.0,
+          -2.5
+        ],
+        "dist": 6.0,
+        "height": 0.5
+      },
+      "transition": null
+    },
+    {
+      "text": "at sixty miles per hour.",
+      "say": "at sixty miles per hour.",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "60 MPH",
+          "style": "banner",
+          "pos": [
+            -0.5,
+            3.0,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Continuous motion stops tracks from welding,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "r1",
+          "type": "rail",
+          "pos": [
+            0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.2,
+            0.2,
+            -1.9
+          ],
+          "scale": 1.0
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "grinding a gouged wheel flat instead.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "WHEEL FLAT",
+          "style": "chalk",
+          "pos": [
+            0.5,
+            2.6,
+            -1.9
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.25
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.1,
+          0.6,
+          -2.0
+        ],
+        "dist": 4.0,
+        "height": -0.2
+      },
+      "transition": null
+    },
+    {
+      "text": "Extreme heat creates molten steel strands",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.2,
+            0.3,
+            -1.9
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0.2,
+            0.3,
+            -1.9
+          ],
+          "scale": 1.4
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        }
+      ],
+      "cam": {
+        "move": "closeUp",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.1,
+          0.5,
+          -1.9
+        ],
+        "dist": 3.8,
+        "height": -0.1
+      },
+      "transition": null
+    },
+    {
+      "text": "along the flattened edge.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "NORAC rules sideline any car",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t1",
+          "type": "table",
+          "pos": [
+            0.8,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "engineer",
+          "pos": [
+            1.2,
+            0,
+            -1.6
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "NORAC RULES",
+          "style": "paper",
+          "pos": [
+            0.2,
+            3.4,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "engineer"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "with a two-point-five-inch flat spot.",
+      "say": "with a two point five inch flat spot.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "2.5 INCHES",
+          "style": "metal",
+          "pos": [
+            0.2,
+            2.8,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "engineer",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "engineer",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "In nineteen seventy-one at Salem, Illinois,",
+      "say": "In nineteen seventy one at Salem, Illinois,",
+      "set": {
+        "type": "field",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tcar",
+          "type": "train_car",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "r1",
+          "type": "rail",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "scared",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "1971 SALEM",
+          "style": "metal",
+          "pos": [
+            0.2,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "pounding wheel flats shattered the rails.",
+      "set": {
+        "type": "field",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "impact",
+          "at": [
+            0.5,
+            0.1,
+            -2.3
+          ],
+          "impact": "debris",
+          "scale": 1.8
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.45
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.2,
+          0.5,
+          -2.3
+        ],
+        "dist": 4.8,
+        "height": 0.1,
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "One seized hotbox can trigger disaster,",
+      "set": {
+        "type": "field",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "fire",
+          "at": [
+            0.5,
+            0.3,
+            -2.3
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "which is why",
+      "set": {
+        "type": "field",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tcar",
+          "type": "train_car",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "r1",
+          "type": "rail",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.0
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "sly",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    }
+  ],
+  "_stock": {
+    "topic_id": "how-train-wheels-lock-without-brakes",
+    "title_idea": "How Train Wheels Lock Without Brakes",
+    "category": "engineering",
+    "angle": "If you looked under a sliding train car, you'd actually see wheels welded solid by friction, skidding along flat metal rails for miles.",
+    "written_at": "2026-12-25T17:04:10+00:00",
+    "source": "writer"
+  }
+}
