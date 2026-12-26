@@ -1177,9 +1177,9 @@
   format: explainer
   angle: If you worked as a royal navy cook, your main job would actually involve tapping hardtack biscuits to count
     crawling bugs before serving.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-26'
+  reason: 'fact-check failed: fact-check returned no verdict'
 - id: levels-of-deep-sea-pressure
   title_idea: Levels of Deep Sea Pressure
   category: levels
@@ -1223,9 +1223,9 @@
   format: explainer
   angle: If a young prince broke a rule in the 1500s, tutors were forbidden from hitting royalty, so they hired
     a dedicated child to take the physical whipping instead.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-26'
+  reason: 'research: the topic is a myth'
 - id: why-shuffling-cards-7-times-creates-pure
   title_idea: Why Shuffling Cards 7 Times Creates Pure Magic
   category: luck_games
@@ -1277,9 +1277,9 @@
   format: explainer
   angle: If you were a gong farmer in Tudor England, you were paid top dollar to crawl into castle cesspools strictly
     after dark to shovel out human waste.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-26'
+  reason: not enough sources
 - id: why-casino-carpets-have-uglier-patterns
   title_idea: Why Casino Carpets Have Uglier Patterns
   category: luck_games
