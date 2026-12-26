@@ -1241,8 +1241,8 @@
   format: explainer
   angle: Movies claim a coin dropped from a tower can crack a sidewalk, but air resistance caps its terminal speed
     so it actually only stings like a flick.
-  status: stocked
-  used_on: '2026-12-25'
+  status: used
+  used_on: '2026-12-26'
   reason: null
 - id: why-sailors-wore-gold-earrings-in-both-e
   title_idea: Why Sailors Wore Gold Earrings in Both Ears
