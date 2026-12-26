@@ -1168,8 +1168,8 @@
   format: explainer
   angle: If you looked under a sliding train car, you'd actually see wheels welded solid by friction, skidding along
     flat metal rails for miles.
-  status: stocked
-  used_on: '2026-12-25'
+  status: used
+  used_on: '2026-12-26'
   reason: null
 - id: the-job-of-testing-ship-biscuit-weevils
   title_idea: The Job of Testing Ship Biscuit Weevils

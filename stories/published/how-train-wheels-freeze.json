@@ -1255,13 +1255,5 @@
       },
       "transition": "whipL"
     }
-  ],
-  "_stock": {
-    "topic_id": "how-train-wheels-lock-without-brakes",
-    "title_idea": "How Train Wheels Lock Without Brakes",
-    "category": "engineering",
-    "angle": "If you looked under a sliding train car, you'd actually see wheels welded solid by friction, skidding along flat metal rails for miles.",
-    "written_at": "2026-12-25T17:04:10+00:00",
-    "source": "writer"
-  }
+  ]
 }

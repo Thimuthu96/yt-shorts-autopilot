@@ -1184,6 +1184,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "brief_date": "2026-12-26",
+      "published_at": "2026-12-26T19:57:32+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "how-train-wheels-freeze",
+      "title": "How Train Wheels Freeze Without Brakes",
+      "category": "engineering",
+      "format": "explainer",
+      "topic_id": "how-train-wheels-lock-without-brakes",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 45.3,
+      "source": "stock",
+      "video_id": "auMdI9K1en0",
+      "comment_id": "UgwBB9ACXSB28cm7l6l4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
