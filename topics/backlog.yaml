@@ -1058,9 +1058,9 @@
   format: explainer
   angle: If you played cards in 1500, you could read the back of every card because the cheap ink bled through the
     paper.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-26'
+  reason: 'invalid story: 13 shots (need 15-40); too short: 69 words (90-170)'
 - id: the-psychological-trap-of-the-free-hotel
   title_idea: The Psychological Trap of the Free Hotel Soap
   category: psychology
@@ -1214,9 +1214,9 @@
   format: explainer
   angle: If lighthouse keepers used a massive solid lens, it would melt under its own weight, so engineers cut it
     into thin concentric rings that project light 20 miles.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-26'
+  reason: 'invalid story: too short: 83 words (90-170); beat 1: 11 words (2-8)'
 - id: the-job-of-getting-punished-for-the-prin
   title_idea: The Job of Getting Punished for the Prince
   category: laws_jobs_customs
@@ -1259,9 +1259,9 @@
   format: explainer
   angle: On hot summer days, miles of steel rails expand so violently without room to stretch that whole train tracks
     snap sideways into zig-zags.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-26'
+  reason: 'invalid story: too short: 86 words (90-170)'
 - id: why-ice-floats-instead-of-sinking-like-s
   title_idea: Why Ice Floats Instead of Sinking Like Stone
   category: science
@@ -1295,6 +1295,132 @@
   format: explainer
   angle: If you loaded a ship cannon with a carved ball of solid ice, the intense heat of burning gunpowder would
     vaporize the projectile inside the barrel.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-ships-kept-live-turkeys-in-coops
+  title_idea: Why Old Ships Kept Live Turkeys in Coops
+  category: history
+  format: explainer
+  angle: If you think sailors ate all their livestock fresh, you'd actually find live turkeys wearing tiny canvas
+    boots to keep them from scratching the wooden deck.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-medieval-castles-had-slanted-windows
+  title_idea: Why Medieval Castles Had Slanted Windows
+  category: history
+  format: explainer
+  angle: If you tried to shoot an arrow straight into a castle window, you'd actually hit a hidden internal stone
+    slant designed to bounce enemy fire right back down.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-submarines-use-compressed-air-to-div
+  title_idea: Why Submarines Use Compressed Air to Dive
+  category: engineering
+  format: explainer
+  angle: If you opened a submarine hatch underwater, you'd actually be crushed by pressure, which is why massive
+    ballast tanks use rushing air to control floating.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-railway-spikes-have-odd-pattern-head
+  title_idea: Why Railway Spikes Have Odd Pattern Heads
+  category: engineering
+  format: explainer
+  angle: If you looked closely at a train track spike, you'd actually see a tiny manufacturer stamp used to trace
+    cracked steel before a train derailed.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-cut-onions-make-your-eyes-cry
+  title_idea: Why Cut Onions Make Your Eyes Cry
+  category: science
+  format: explainer
+  angle: If you sliced an onion, you'd actually trigger a chemical defense mechanism that instantly launches airborne
+    sulfuric acid straight at your tear ducts.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-people-fall-for-the-decoy-pricing-tr
+  title_idea: Why People Fall for the Decoy Pricing Trap
+  category: psychology
+  format: explainer
+  angle: If you bought the medium popcorn instead of the small, you'd actually fall for a psychological trick where
+    a useless large option makes the medium look like a bargain.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-humans-always-walk-in-circles-when-l
+  title_idea: Why Humans Always Walk in Circles When Lost
+  category: psychology
+  format: explainer
+  angle: If you got lost in a dense forest without a compass, you'd actually walk in a giant loop because one of
+    your legs naturally takes slightly longer strides.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-law-that-banned-potatoes-in-burgundy
+  title_idea: The Law That Banned Potatoes in Burgundy
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you grew potatoes in 18th-century France, you'd actually face criminal charges because authorities honestly
+    believed the vegetable caused leprosy.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-testing-royal-food-with-silve
+  title_idea: The Job of Testing Royal Food With Silver
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you worked as a royal food taster, you'd actually rely on a hollow silver spoon that changed color when
+    dipped into arsenic or deadly mushroom broth.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-losing-a-coin-toss-can-win-a-game
+  title_idea: Why Losing a Coin Toss Can Win a Game
+  category: luck_games
+  format: explainer
+  angle: If you lost the pre-game coin toss in football, you'd actually have a secret strategic advantage by choosing
+    which direction to defend against the wind.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-dropped-a-clock-in-space
+  title_idea: What If You Dropped a Clock in Space
+  category: what_if
+  format: explainer
+  angle: If you floated outside a spaceship and dropped a mechanical pocket watch, you'd actually watch the spring
+    unwind violently in total vacuum silence.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-ancient-castle-defenses
+  title_idea: Levels of Ancient Castle Defenses
+  category: levels
+  format: levels
+  angle: If you stormed a medieval fortress, you'd actually face 5 escalating levels of survival hazards, from sticky
+    boiling pitch to treacherous spiral stone stairs.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-ship-anchor-types
+  title_idea: Levels of Ship Anchor Types
+  category: levels
+  format: levels
+  angle: If you dropped anchor on a stormy sea, you'd actually progress through 6 distinct anchor designs, from
+    simple stone weights to massive gripping flukes.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-lighthouse-illumination
+  title_idea: Levels of Lighthouse Illumination
+  category: levels
+  format: levels
+  angle: If you lit a coastal warning beacon through history, you'd actually power up through 5 blinding stages,
+    from a smoky wood bonfire to a giant rotating Fresnel lens.
   status: queued
   used_on: null
   reason: null
