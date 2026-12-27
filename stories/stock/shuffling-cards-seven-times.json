@@ -1,0 +1,1309 @@
+{
+  "slug": "shuffling-cards-seven-times",
+  "title": "Why Shuffling Cards 7 Times Creates Pure Magic",
+  "version": 2,
+  "category": "luck_games",
+  "format": "explainer",
+  "music_mood": "upbeat",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "player": {
+      "look": {
+        "costume": "suit",
+        "hat": "bowler"
+      }
+    },
+    "mathematician": {
+      "look": {
+        "costume": "scientist",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Shuffling",
+      "title": "Shuffling"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Factorial",
+      "title": "Factorial"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Card_manipulation",
+      "title": "Card manipulation"
+    }
+  ],
+  "summary": "If you shuffle a standard 52-card deck seven times, the exact order you hold has almost certainly never existed before in human history. Persi Diaconis and Dave Bayer proved that seven riffle shuffles are required to approach true randomness. The resulting 8.06 times 10 to the 67 possible combinations vastly exceed the seconds since the Big Bang.",
+  "comment": "Would you trust a shuffled deck or count on pure luck?",
+  "hashtags": [
+    "#CardTricks",
+    "#Probability",
+    "#Mathematics",
+    "#PlayingCards",
+    "#MindBlowingFacts"
+  ],
+  "beats": [
+    {
+      "text": "If you riffle shuffle",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.8,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "player",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "player",
+          "act": "hold",
+          "prop": "crate1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "a standard deck",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "player",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player",
+        "angle": 15,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "seven times,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "signs": [
+        {
+          "text": "7 times",
+          "style": "chalk",
+          "pos": [
+            0,
+            2.8,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "player",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": 0,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "that exact order",
+      "level": 2,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "bell1",
+          "type": "bell",
+          "pos": [
+            0,
+            1,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "mathematician",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "mathematician",
+          "act": "point_at",
+          "id": "bell1"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mathematician",
+        "angle": -15,
+        "roll": 4
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "has almost certainly",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "mathematician",
+          "expr": "smug"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "mathematician",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "mathematician",
+        "angle": 10,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "never existed before.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "mathematician",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mathematician",
+        "angle": 20,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "52 factorial",
+      "level": 3,
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "armsUp",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "52!",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 0,
+        "roll": -6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "gives you combinations",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 18,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "beyond counting.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -10,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "That is eight point oh six",
+      "level": 4,
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table3",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "mathematician",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "8.06 x 10^67",
+          "style": "banner",
+          "pos": [
+            0,
+            3.5,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "mathematician",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mathematician",
+        "angle": 0,
+        "roll": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "times ten to the sixty seventh",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "mathematician",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "mathematician",
+        "angle": 15,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "possible permutations.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "mathematician",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mathematician",
+        "angle": -10,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Persi Diaconis",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "mathematician",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "Diaconis & Bayer",
+          "style": "chalk",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "mathematician",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "mathematician",
+        "angle": 0,
+        "roll": -6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and Dave Bayer proved",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "mathematician",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mathematician",
+        "angle": 15,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "in nineteen ninety two",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "signs": [
+        {
+          "text": "1992",
+          "style": "metal",
+          "pos": [
+            0,
+            2.6,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "mathematician",
+        "angle": -10,
+        "roll": -3
+      },
+      "transition": null
+    },
+    {
+      "text": "that seven riffle shuffles",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "signs": [
+        {
+          "text": "7 Shuffles",
+          "style": "chalk",
+          "pos": [
+            0,
+            2.8,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "mathematician",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mathematician",
+        "angle": 5,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "are needed",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "mathematician",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "mathematician",
+        "angle": 0,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "for true randomness.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "mathematician",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "mathematician",
+        "angle": -10,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "That huge number",
+      "level": 6,
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gus",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 0,
+        "roll": -5
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "vastly exceeds",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "the seconds since",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -10,
+        "roll": -3
+      },
+      "transition": null
+    },
+    {
+      "text": "the Big Bang.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "signs": [
+        {
+          "text": "4.3 x 10^17 s",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 0,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Even if billions shuffled",
+      "level": 7,
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table4",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "crate2",
+          "type": "crate",
+          "pos": [
+            -1.8,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "player",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "shocked",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "117 Billion",
+          "style": "banner",
+          "pos": [
+            0,
+            3.5,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "player",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": 10,
+        "roll": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "every single second",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "player",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player",
+        "angle": -15,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "since human history began,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "player",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": 5,
+        "roll": -3
+      },
+      "transition": null
+    },
+    {
+      "text": "you would not scratch",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "player",
+          "expr": "happy"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "player",
+        "angle": -10,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "the surface of that order.",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "player",
+          "pose": "present"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": 0,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "If you riffle shuffle",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.8,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "player",
+          "pos": [
+            0,
+            0,
+            -1.4
+          ],
+          "facing": "front",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "player",
+          "act": "hold",
+          "prop": "crate1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "player",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": "whipL"
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-shuffling-cards-7-times-creates-pure",
+    "title_idea": "Why Shuffling Cards 7 Times Creates Pure Magic",
+    "category": "luck_games",
+    "angle": "If you shuffle a standard 52-card deck seven times, the exact order of cards you hold has almost certainly never existed before in human history.",
+    "written_at": "2026-12-27T18:39:25+00:00",
+    "source": "writer"
+  }
+}

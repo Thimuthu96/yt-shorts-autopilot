@@ -1,0 +1,834 @@
+{
+  "slug": "what-if-you-dropped-a-clock-in-space",
+  "title": "What If You Dropped a Clock in Space",
+  "version": 2,
+  "category": "what_if",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "astronaut": {
+      "look": {
+        "costume": "scientist",
+        "helmet": true
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Mechanical_watch",
+      "title": "Mechanical watch"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mainspring",
+      "title": "Mainspring"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Vacuum",
+      "title": "Vacuum"
+    }
+  ],
+  "summary": "If you dropped a mechanical pocket watch in outer space, the mainspring would not unwind violently. Instead, the watch would tick completely silently in the vacuum and keep running normally because its internal escapement mechanism still regulates it.",
+  "hashtags": [
+    "#Space",
+    "#PocketWatch",
+    "#Physics",
+    "#Horology",
+    "#ScienceFacts"
+  ],
+  "beats": [
+    {
+      "text": "If you dropped a pocket watch,",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "clock",
+          "type": "coin",
+          "pos": [
+            0,
+            1.5,
+            -2
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "gus",
+        "frame": "close",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd watch the mainspring explode,",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0,
+            1.5,
+            -2
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "gus",
+        "frame": "medium",
+        "angle": 15,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "right here?",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        },
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "static",
+        "subject": "gus",
+        "frame": "close",
+        "angle": 0,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Actually, no.",
+      "level": 2,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            0,
+            1.2,
+            -2
+          ],
+          "scale": 1.5
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "idle",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "subject": "gus",
+        "frame": "medium",
+        "angle": -10,
+        "roll": 0
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "A mechanical watch uses a mainspring",
+      "level": 2,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sign",
+          "text": "Mainspring",
+          "style": "chalk",
+          "pos": [
+            0,
+            2.8,
+            -2
+          ]
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "gus",
+        "frame": "close",
+        "angle": 5,
+        "roll": -3
+      },
+      "transition": null
+    },
+    {
+      "text": "to store mechanical energy.",
+      "level": 2,
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "hold",
+          "prop": "gear1"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "gus",
+        "frame": "medium",
+        "angle": -5,
+        "roll": 3
+      },
+      "transition": null
+    },
+    {
+      "text": "An escapement mechanism controls release,",
+      "level": 3,
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear2",
+          "type": "gear",
+          "pos": [
+            0.5,
+            1.5,
+            -2
+          ],
+          "scale": 1.0,
+          "anim": "spin"
+        }
+      ],
+      "chars": [
+        {
+          "id": "astronaut",
+          "pos": [
+            -0.8,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "Escapement",
+          "pos": [
+            -0.8,
+            2.8,
+            -1.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "astronaut",
+        "frame": "two_shot",
+        "look_at": "gear2",
+        "angle": 12,
+        "roll": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "making gears move in controlled steps.",
+      "level": 3,
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "astronaut",
+          "motion": "bob"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "subject": "astronaut",
+        "frame": "medium",
+        "angle": -12,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "That ticking sound",
+      "level": 3,
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "static",
+        "subject": "astronaut",
+        "frame": "close",
+        "angle": 0,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "comes from the balance wheel stopping gears.",
+      "level": 3,
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "astronaut",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "astronaut",
+        "frame": "medium",
+        "angle": 8,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Outer space is a high-quality vacuum,",
+      "level": 4,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "front",
+          "pose": "armsUp",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "Vacuum",
+          "pos": [
+            0,
+            3.0,
+            -1.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "gus",
+        "frame": "low_hero",
+        "angle": -15,
+        "roll": 6
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "virtually devoid of matter and pressure.",
+      "level": 4,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "subject": "gus",
+        "frame": "medium",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Sound waves require a medium like air.",
+      "level": 4,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "gus",
+        "frame": "close",
+        "angle": -8,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "So space is totally silent.",
+      "level": 4,
+      "set": {
+        "type": "room",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "static",
+        "subject": "gus",
+        "frame": "close",
+        "angle": 0,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "Even though ticking is inaudible,",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "astronaut",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "astronaut",
+        "frame": "medium",
+        "angle": 10,
+        "roll": 0
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "the watch keeps running normally.",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "astronaut",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "astronaut",
+        "frame": "close",
+        "angle": -10,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "It never flies apart",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "astronaut",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "subject": "astronaut",
+        "frame": "medium",
+        "angle": 5,
+        "roll": -2
+      },
+      "transition": null
+    },
+    {
+      "text": "because the internal escapement regulates",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "static",
+        "subject": "astronaut",
+        "frame": "close",
+        "angle": 0,
+        "roll": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "the 20 to 30 cm mainspring,",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "20-30 cm",
+          "pos": [
+            0,
+            2.8,
+            -1.5
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "subject": "astronaut",
+        "frame": "medium",
+        "angle": -5,
+        "roll": 2
+      },
+      "transition": null
+    },
+    {
+      "text": "which is why if you dropped a watch,",
+      "level": 5,
+      "set": {
+        "type": "lab",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "subject": "astronaut",
+        "frame": "wide",
+        "angle": 0,
+        "roll": 0
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "what-if-you-dropped-a-clock-in-space",
+    "title_idea": "What If You Dropped a Clock in Space",
+    "category": "what_if",
+    "angle": "If you floated outside a spaceship and dropped a mechanical pocket watch, you'd actually watch the spring unwind violently in total vacuum silence.",
+    "written_at": "2026-12-27T18:38:21+00:00",
+    "source": "writer"
+  }
+}

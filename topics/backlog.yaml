@@ -1130,9 +1130,9 @@
   format: explainer
   angle: If you rolled a coin in an 1845 tavern, you'd actually be naming a major American city after Boston instead
     of Salem by pure luck.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-27'
+  reason: 'invalid story: 14 shots (need 15-40); too short: 73 words (90-170); beat 6 event 0: unknown pose ''thumbsUp'''
 - id: what-if-you-drank-tea-boiled-in-sea-wate
   title_idea: What If You Drank Tea Boiled in Sea Water
   category: what_if
@@ -1232,8 +1232,8 @@
   format: explainer
   angle: If you shuffle a standard 52-card deck seven times, the exact order of cards you hold has almost certainly
     never existed before in human history.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-27'
   reason: null
 - id: what-if-you-dropped-a-penny-from-a-skysc
   title_idea: What If You Dropped a Penny From a Skyscraper
@@ -1295,9 +1295,9 @@
   format: explainer
   angle: If you loaded a ship cannon with a carved ball of solid ice, the intense heat of burning gunpowder would
     vaporize the projectile inside the barrel.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-27'
+  reason: 'invalid story: too short: 79 words (90-170)'
 - id: why-old-ships-kept-live-turkeys-in-coops
   title_idea: Why Old Ships Kept Live Turkeys in Coops
   category: history
@@ -1394,8 +1394,8 @@
   format: explainer
   angle: If you floated outside a spaceship and dropped a mechanical pocket watch, you'd actually watch the spring
     unwind violently in total vacuum silence.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-27'
   reason: null
 - id: levels-of-ancient-castle-defenses
   title_idea: Levels of Ancient Castle Defenses
