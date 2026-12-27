@@ -1232,6 +1232,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "brief_date": "2026-12-27",
+      "published_at": "2026-12-27T22:41:26+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "levels-of-ancient-castle-defenses",
+      "title": "Levels of Ancient Castle Defenses",
+      "category": "levels",
+      "format": "levels",
+      "topic_id": "levels-of-ancient-castle-defenses",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 40.5,
+      "source": "stock",
+      "video_id": "2V2Tb1evqxY",
+      "comment_id": "UgzoMSanS4vYHJaaAL14AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

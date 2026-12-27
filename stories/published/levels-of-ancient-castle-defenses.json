@@ -1170,13 +1170,5 @@
       },
       "transition": null
     }
-  ],
-  "_stock": {
-    "topic_id": "levels-of-ancient-castle-defenses",
-    "title_idea": "Levels of Ancient Castle Defenses",
-    "category": "levels",
-    "angle": "If you stormed a medieval fortress, you'd actually face 5 escalating levels of survival hazards, from sticky boiling pitch to treacherous spiral stone stairs.",
-    "written_at": "2026-12-27T17:06:32+00:00",
-    "source": "writer"
-  }
+  ]
 }

@@ -1404,7 +1404,7 @@
   format: levels
   angle: If you stormed a medieval fortress, you'd actually face 5 escalating levels of survival hazards, from sticky
     boiling pitch to treacherous spiral stone stairs.
-  status: stocked
+  status: used
   used_on: '2026-12-27'
   reason: null
 - id: levels-of-ship-anchor-types
