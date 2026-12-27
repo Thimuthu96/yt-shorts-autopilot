@@ -1304,17 +1304,17 @@
   format: explainer
   angle: If you think sailors ate all their livestock fresh, you'd actually find live turkeys wearing tiny canvas
     boots to keep them from scratching the wooden deck.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-27'
+  reason: 'invalid story: too short: 87 words (90-170)'
 - id: why-medieval-castles-had-slanted-windows
   title_idea: Why Medieval Castles Had Slanted Windows
   category: history
   format: explainer
   angle: If you tried to shoot an arrow straight into a castle window, you'd actually hit a hidden internal stone
     slant designed to bounce enemy fire right back down.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-27'
   reason: null
 - id: why-submarines-use-compressed-air-to-div
   title_idea: Why Submarines Use Compressed Air to Dive
@@ -1367,18 +1367,18 @@
   format: explainer
   angle: If you grew potatoes in 18th-century France, you'd actually face criminal charges because authorities honestly
     believed the vegetable caused leprosy.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-27'
+  reason: not enough sources
 - id: the-job-of-testing-royal-food-with-silve
   title_idea: The Job of Testing Royal Food With Silver
   category: laws_jobs_customs
   format: explainer
   angle: If you worked as a royal food taster, you'd actually rely on a hollow silver spoon that changed color when
     dipped into arsenic or deadly mushroom broth.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-27'
+  reason: 'research: the topic is a myth'
 - id: why-losing-a-coin-toss-can-win-a-game
   title_idea: Why Losing a Coin Toss Can Win a Game
   category: luck_games
@@ -1403,8 +1403,8 @@
   format: levels
   angle: If you stormed a medieval fortress, you'd actually face 5 escalating levels of survival hazards, from sticky
     boiling pitch to treacherous spiral stone stairs.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-27'
   reason: null
 - id: levels-of-ship-anchor-types
   title_idea: Levels of Ship Anchor Types

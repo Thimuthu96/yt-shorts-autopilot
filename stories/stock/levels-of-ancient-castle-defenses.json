@@ -1,0 +1,1182 @@
+{
+  "slug": "levels-of-ancient-castle-defenses",
+  "title": "Levels of Ancient Castle Defenses",
+  "version": 2,
+  "category": "levels",
+  "format": "levels",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "defender": {
+      "look": {
+        "costume": "knight",
+        "helmet": true,
+        "coat": "#2B4C7E",
+        "prop": "sword"
+      }
+    },
+    "attacker": {
+      "look": {
+        "costume": "plain",
+        "hat": "cap",
+        "hatColor": "#8B4513",
+        "prop": "sword"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Castle",
+      "title": "Castle"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Concentric_castle",
+      "title": "Concentric castle"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Murder_hole",
+      "title": "Murder hole"
+    }
+  ],
+  "summary": "Medieval castles featured concentric walls where inner defenders fired over outer walls, bent gatehouses with portcullises, and ceiling murder holes dropping quicklime or hot water rather than expensive oil. Spiral staircases wound clockwise to give right-handed defenders a tactical striking advantage.",
+  "comment": "Would you rather defend a castle wall or try fighting up those clockwise stairs?",
+  "hashtags": [
+    "#MedievalHistory",
+    "#Castles",
+    "#SiegeWarfare",
+    "#MilitaryHistory",
+    "#HistoryFacts"
+  ],
+  "beats": [
+    {
+      "text": "If you stormed a medieval castle,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sign1",
+          "type": "sign_post",
+          "pos": [
+            -2.0,
+            0,
+            -3.0
+          ]
+        },
+        {
+          "id": "gate",
+          "type": "door",
+          "pos": [
+            1.5,
+            0,
+            -3.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "attacker",
+          "pos": [
+            1.2,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "run",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": "shake"
+        }
+      ],
+      "signs": [
+        {
+          "text": "5 TRAPS",
+          "style": "metal",
+          "pos": [
+            -2.0,
+            2.8,
+            -3.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "attacker",
+          "act": "cower"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "attacker",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd face five escalating levels of traps.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            1.2,
+            0.5,
+            -1.5
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -5
+      },
+      "transition": null
+    },
+    {
+      "level": 1,
+      "text": "Level one: concentric outer walls.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "post",
+          "type": "sign_post",
+          "pos": [
+            -2.2,
+            0,
+            -3.0
+          ]
+        },
+        {
+          "id": "flag1",
+          "type": "flag",
+          "pos": [
+            2.2,
+            0,
+            -4.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "defender",
+          "pos": [
+            1.5,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1: CONCENTRIC",
+          "style": "banner",
+          "pos": [
+            -2.2,
+            2.9,
+            -3.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "defender",
+          "act": "point_at",
+          "id": "post"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Outer walls were built lower,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "defender",
+          "pose": "hold"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "defender",
+        "look_at": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "so inner defenders easily fired over them.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            1.5,
+            2.0,
+            -1.4
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "defender",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "defender",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "level": 2,
+      "text": "Level two: bent gatehouse entrances.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gate_door",
+          "type": "door",
+          "pos": [
+            0.5,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "post2",
+          "type": "sign_post",
+          "pos": [
+            -2.0,
+            0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "attacker",
+          "pos": [
+            1.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "run",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "2: BENT GATE",
+          "style": "plank",
+          "pos": [
+            -2.0,
+            2.8,
+            -3.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "attacker",
+          "act": "look_at",
+          "id": "gate_door"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "attacker",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Heavy portcullises trapped invading forces",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "attacker",
+          "motion": "shake"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "attacker",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "attacker",
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "inside dark, narrow passages.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "attacker",
+          "act": "cower"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "level": 3,
+      "text": "Level three: ceiling murder holes.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "pot",
+          "type": "jar",
+          "pos": [
+            0.8,
+            2.2,
+            -1.5
+          ]
+        },
+        {
+          "id": "post3",
+          "type": "sign_post",
+          "pos": [
+            -2.0,
+            0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "attacker",
+          "pos": [
+            0.8,
+            0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "3: MURDER HOLES",
+          "style": "chalk",
+          "pos": [
+            -2.0,
+            2.8,
+            -3.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "attacker",
+          "act": "look_at",
+          "id": "pot"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "attacker",
+        "angle": 12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Defenders rarely poured expensive oil,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "gold",
+          "type": "coin",
+          "pos": [
+            -0.2,
+            1.2,
+            -1.8
+          ]
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "TOO PRICEY!",
+          "style": "paper",
+          "pos": [
+            -0.2,
+            2.5,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "preferring cheap scalding water or quicklime.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            0.8,
+            0.2,
+            -1.3
+          ],
+          "scale": 1.5
+        },
+        {
+          "type": "steam",
+          "at": [
+            0.8,
+            0.5,
+            -1.3
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "attacker",
+          "expr": "pain"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.4
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "attacker"
+      },
+      "transition": null
+    },
+    {
+      "level": 4,
+      "text": "Level four: clockwise spiral staircases.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "post4",
+          "type": "sign_post",
+          "pos": [
+            -2.0,
+            0,
+            -3.0
+          ]
+        },
+        {
+          "id": "torch1",
+          "type": "torch",
+          "pos": [
+            1.8,
+            1.5,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.1,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "defender",
+          "pos": [
+            0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "attacker",
+          "pos": [
+            1.6,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "4: CLOCKWISE",
+          "style": "metal",
+          "pos": [
+            -2.0,
+            2.8,
+            -3.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "defender",
+          "act": "point_at",
+          "id": "attacker"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "defender",
+        "look_at": "attacker",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Right-handed defenders struck downward easily,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            1.0,
+            1.4,
+            -1.3
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "defender",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "defender",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "defender",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "restricting an attacker's right sword arm.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "attacker",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "attacker",
+          "expr": "pain"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "attacker",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "level": 5,
+      "text": "Level five: the high inner keep.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "post5",
+          "type": "sign_post",
+          "pos": [
+            -2.0,
+            0,
+            -3.0
+          ]
+        },
+        {
+          "id": "flag2",
+          "type": "flag",
+          "pos": [
+            2.0,
+            0,
+            -4.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.1
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "defender",
+          "pos": [
+            1.3,
+            0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "cheer",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "5: INNER KEEP",
+          "style": "banner",
+          "pos": [
+            -2.0,
+            2.8,
+            -3.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "defender",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "defender",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Perfected in the late thirteenth century,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "13TH CENTURY",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.0,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "defender"
+      },
+      "transition": null
+    },
+    {
+      "text": "they left no escape",
+      "set": {
+        "type": "castle_yard",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "whenever you...",
+      "set": {
+        "type": "castle_yard",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "defender"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "levels-of-ancient-castle-defenses",
+    "title_idea": "Levels of Ancient Castle Defenses",
+    "category": "levels",
+    "angle": "If you stormed a medieval fortress, you'd actually face 5 escalating levels of survival hazards, from sticky boiling pitch to treacherous spiral stone stairs.",
+    "written_at": "2026-12-27T17:06:32+00:00",
+    "source": "writer"
+  }
+}
