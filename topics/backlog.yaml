@@ -1313,9 +1313,10 @@
   format: explainer
   angle: If you tried to shoot an arrow straight into a castle window, you'd actually hit a hidden internal stone
     slant designed to bounce enemy fire right back down.
-  status: stocked
+  status: failed
   used_on: '2026-12-27'
-  reason: null
+  reason: "render failed: studio render failed (exit 1):\nrender failed at frame 0: page.evaluate: Error: beat 0:\
+    \ act: throw: to must be [x, y, z]\n    at fail (http://127.0.0.1:45425/engine/events.js:106:35)\n    at http://127.0"
 - id: why-submarines-use-compressed-air-to-div
   title_idea: Why Submarines Use Compressed Air to Dive
   category: engineering
