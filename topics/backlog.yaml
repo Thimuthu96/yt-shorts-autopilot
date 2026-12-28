@@ -1232,8 +1232,8 @@
   format: explainer
   angle: If you shuffle a standard 52-card deck seven times, the exact order of cards you hold has almost certainly
     never existed before in human history.
-  status: stocked
-  used_on: '2026-12-27'
+  status: used
+  used_on: '2026-12-28'
   reason: null
 - id: what-if-you-dropped-a-penny-from-a-skysc
   title_idea: What If You Dropped a Penny From a Skyscraper

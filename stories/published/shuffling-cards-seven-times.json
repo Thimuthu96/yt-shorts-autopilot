@@ -1297,13 +1297,5 @@
       },
       "transition": "whipL"
     }
-  ],
-  "_stock": {
-    "topic_id": "why-shuffling-cards-7-times-creates-pure",
-    "title_idea": "Why Shuffling Cards 7 Times Creates Pure Magic",
-    "category": "luck_games",
-    "angle": "If you shuffle a standard 52-card deck seven times, the exact order of cards you hold has almost certainly never existed before in human history.",
-    "written_at": "2026-12-27T18:39:25+00:00",
-    "source": "writer"
-  }
+  ]
 }

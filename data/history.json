@@ -1279,6 +1279,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "brief_date": "2026-12-28",
+      "published_at": "2026-12-28T22:40:14+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "shuffling-cards-seven-times",
+      "title": "Why Shuffling Cards 7 Times Creates Pure Magic",
+      "category": "luck_games",
+      "format": "explainer",
+      "topic_id": "why-shuffling-cards-7-times-creates-pure",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 34.0,
+      "source": "stock",
+      "video_id": "G5WHCW48xtI",
+      "comment_id": "UgzyqzXMyu4dm5udVFJ4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
