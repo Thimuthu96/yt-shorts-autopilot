@@ -1432,9 +1432,9 @@
   format: explainer
   angle: If you sailed in the 1800s, your ship's best pest control wasn't a cat—it was a hedgehog roaming the floorboards
     to eat cockroaches.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-28'
+  reason: 'research: the topic is a myth'
 - id: levels-of-ancient-locks-and-keys
   title_idea: Levels of Ancient Locks and Keys
   category: engineering
@@ -1477,18 +1477,18 @@
   format: explainer
   angle: If you think castle dungeons were just rooms, you'd be shocked to find drop-chutes where prisoners were
     forgotten forever.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-28'
+  reason: 'invalid story: beat 14 event 0: at_word 3 out of range (0-2)'
 - id: levels-of-ship-communication-flags
   title_idea: Levels of Ship Communication Flags
   category: history
   format: levels
   angle: From a single torn rag to a rainbow of geometric semaphore flags, navies built a silent language that could
     span miles across stormy seas.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-28'
+  reason: 'invalid story: too short: 86 words (90-170)'
 - id: why-casino-chips-have-textured-edges
   title_idea: Why Casino Chips Have Textured Edges
   category: luck_games
