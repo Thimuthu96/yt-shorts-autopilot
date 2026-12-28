@@ -822,13 +822,5 @@
       },
       "transition": null
     }
-  ],
-  "_stock": {
-    "topic_id": "what-if-you-dropped-a-clock-in-space",
-    "title_idea": "What If You Dropped a Clock in Space",
-    "category": "what_if",
-    "angle": "If you floated outside a spaceship and dropped a mechanical pocket watch, you'd actually watch the spring unwind violently in total vacuum silence.",
-    "written_at": "2026-12-27T18:38:21+00:00",
-    "source": "writer"
-  }
+  ]
 }

@@ -1256,6 +1256,29 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "brief_date": "2026-12-28",
+      "published_at": "2026-12-28T19:41:29+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "what-if-you-dropped-a-clock-in-space",
+      "title": "What If You Dropped a Clock in Space",
+      "category": "what_if",
+      "format": "explainer",
+      "topic_id": "what-if-you-dropped-a-clock-in-space",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 35.6,
+      "source": "stock",
+      "video_id": "IaY0KYO5c6w",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
