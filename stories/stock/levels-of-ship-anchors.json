@@ -1,0 +1,1199 @@
+{
+  "slug": "levels-of-ship-anchors",
+  "title": "Levels of Ship Anchors",
+  "version": 2,
+  "category": "levels",
+  "format": "levels",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "captain": {
+      "look": {
+        "costume": "officer",
+        "hat": "captain",
+        "prop": "spyglass"
+      }
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    }
+  },
+  "summary": "Ships do not drop escalating tiers of anchors in a storm. The supposed progression from stone weights to gripping flukes spans 4,000 years of naval evolution, while modern supertankers rely on 1821 stockless anchors and massive chains weighing over 500 pounds per link lying on the seabed.",
+  "comment": "Did you know a ship's heavy chain holds it in place as much as the anchor head itself?",
+  "hashtags": [
+    "#ShipFacts",
+    "#MaritimeHistory",
+    "#NavalEngineering",
+    "#OceanExploration",
+    "#didyouknow"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Anchor",
+      "title": "Anchor"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sea_anchor",
+      "title": "Sea anchor"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Anchor_windlass",
+      "title": "Anchor windlass"
+    }
+  ],
+  "beats": [
+    {
+      "text": "If you dropped anchor during a gale,",
+      "set": {
+        "type": "ship_deck",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -2.2,
+            0,
+            -3.2
+          ]
+        },
+        {
+          "id": "rope1",
+          "type": "rope_coil",
+          "pos": [
+            1.8,
+            0,
+            -1.0
+          ]
+        },
+        {
+          "id": "bell1",
+          "type": "bell",
+          "pos": [
+            0.0,
+            1.8,
+            -3.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "captain",
+          "pos": [
+            0.4,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": "shake"
+        },
+        {
+          "id": "sailor",
+          "pos": [
+            -1.4,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            -2.0,
+            1.2,
+            -2.5
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "captain",
+          "expr": "scared"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 6,
+          "do": "shake",
+          "amount": 0.35
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "captain",
+        "angle": -12,
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "you would not deploy six matching designs.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "captain",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "NO STACKING!",
+          "style": "plank",
+          "pos": [
+            0.2,
+            3.2,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "captain",
+        "look_at": "sailor",
+        "angle": 10,
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "Dropping multiple anchors tangles heavy chains.",
+      "set": {
+        "type": "ship_deck",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "shake"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor",
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "Those stages span four millennia of tech!",
+      "set": {
+        "type": "coast",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rockA",
+          "type": "pillar_rock",
+          "pos": [
+            3.2,
+            -0.35,
+            -15
+          ],
+          "scale": 0.4
+        },
+        {
+          "id": "crateA",
+          "type": "crate",
+          "pos": [
+            -2.0,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": "right",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "4,000 YEARS",
+          "style": "banner",
+          "pos": [
+            0.2,
+            3.4,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Level one: ancient stone weights.",
+      "level": 1,
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "stone_rock",
+          "type": "pillar_rock",
+          "pos": [
+            0.8,
+            -0.2,
+            -2.5
+          ],
+          "scale": 0.35
+        },
+        {
+          "id": "rope_stone",
+          "type": "rope_coil",
+          "pos": [
+            0.8,
+            0.4,
+            -2.3
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "LEVEL 1",
+          "style": "chalk",
+          "pos": [
+            -1.0,
+            3.2,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "stone_rock"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Killicks relied purely on deadweight.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "KILLICK",
+          "style": "plank",
+          "pos": [
+            0.8,
+            2.5,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "splash",
+          "at": [
+            0.8,
+            0.5,
+            -2.2
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Level two: iron stock anchors.",
+      "level": 2,
+      "set": {
+        "type": "harbour",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            1.6,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            0.5,
+            0,
+            -2.4
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "LEVEL 2",
+          "style": "metal",
+          "pos": [
+            -0.8,
+            3.2,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Greek flukes hooked the seabed.",
+      "set": {
+        "type": "harbour",
+        "mood": "sunset"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "HOOKING FLUKES",
+          "style": "metal",
+          "pos": [
+            0.5,
+            2.6,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "hold"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Level three: the sea anchor.",
+      "level": 3,
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "far_ship",
+          "type": "ship",
+          "pos": [
+            -4.0,
+            -0.3,
+            -22
+          ],
+          "scale": 0.8,
+          "anim": "wobble"
+        },
+        {
+          "id": "drogue_flag",
+          "type": "flag",
+          "pos": [
+            1.5,
+            0.4,
+            -5.0
+          ],
+          "scale": 1.1
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.6,
+            0,
+            -2.0
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": "shake"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "LEVEL 3",
+          "style": "plank",
+          "pos": [
+            -0.6,
+            3.2,
+            -2.4
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": -15,
+        "roll": -6
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "In deep water, fabric parachutes create drag,",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            1.5,
+            0.2,
+            -4.8
+          ],
+          "scale": 1.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "SEA ANCHOR",
+          "style": "banner",
+          "pos": [
+            1.5,
+            2.5,
+            -4.5
+          ]
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "sailor",
+        "angle": 12,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "stopping capsizes without touching bottom.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.25
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Level four: the stockless anchor.",
+      "level": 4,
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "dock_ship",
+          "type": "ship",
+          "pos": [
+            5.0,
+            -0.3,
+            -18
+          ],
+          "scale": 1.1
+        },
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            1.4,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "LEVEL 4",
+          "style": "metal",
+          "pos": [
+            -0.6,
+            3.2,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Patented in 1821, pivoting flukes dig in",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "PATENT 1821",
+          "style": "paper",
+          "pos": [
+            1.2,
+            2.6,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 14
+      },
+      "transition": null
+    },
+    {
+      "text": "and retract right into the hull.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "gus",
+          "motion": "bob"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Level five: the anchor chain.",
+      "level": 5,
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rail1",
+          "type": "rail",
+          "pos": [
+            0.0,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "gear_heavy",
+          "type": "gear",
+          "pos": [
+            1.8,
+            0,
+            -2.4
+          ],
+          "scale": 1.4
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "LEVEL 5",
+          "style": "metal",
+          "pos": [
+            -0.8,
+            3.2,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "Supertanker links weigh over five hundred pounds!",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "500 LBS PER LINK",
+          "style": "metal",
+          "pos": [
+            0.6,
+            2.8,
+            -2.0
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "Friction from resting chain holds the ship,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.5,
+            0.4,
+            -2.2
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 6,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "which is how ships survive",
+      "set": {
+        "type": "ship_deck",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -2.2,
+            0,
+            -3.2
+          ]
+        },
+        {
+          "id": "rope1",
+          "type": "rope_coil",
+          "pos": [
+            1.8,
+            0,
+            -1.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "captain",
+          "pos": [
+            0.4,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "sailor",
+          "pos": [
+            -1.4,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "cheer",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "captain",
+          "act": "jump"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "captain",
+        "look_at": "sailor",
+        "angle": -10,
+        "roll": -4
+      },
+      "transition": "whipR"
+    }
+  ],
+  "_stock": {
+    "topic_id": "levels-of-ship-anchor-types",
+    "title_idea": "Levels of Ship Anchor Types",
+    "category": "levels",
+    "angle": "If you dropped anchor on a stormy sea, you'd actually progress through 6 distinct anchor designs, from simple stone weights to massive gripping flukes.",
+    "written_at": "2026-12-28T20:29:51+00:00",
+    "source": "writer"
+  }
+}

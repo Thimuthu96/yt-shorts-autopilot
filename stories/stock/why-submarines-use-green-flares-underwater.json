@@ -1,0 +1,1439 @@
+{
+  "slug": "why-submarines-use-green-flares-underwater",
+  "title": "Why Submarines Use Green Flares Underwater",
+  "version": 2,
+  "category": "science",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "officer": {
+      "look": {
+        "costume": "officer",
+        "hat": "captain",
+        "prop": "clipboard"
+      }
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_absorption_by_water",
+      "title": "Electromagnetic absorption by water"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Distress_signal",
+      "title": "Distress signal"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Flare",
+      "title": "Flare"
+    }
+  ],
+  "summary": "Submarines launch green flares underwater during tactical drills because pure water absorbs red light rapidly within 15 to 30 feet, whereas blue and green light penetrate ocean water deepest. Red flares remain the universal maritime distress signal under International Regulations.",
+  "comment": "Did you know ocean water absorbs red light so quickly underwater?",
+  "hashtags": [
+    "#Submarines",
+    "#ScienceFacts",
+    "#Ocean",
+    "#Physics",
+    "#NavalHistory"
+  ],
+  "beats": [
+    {
+      "text": "If you fired a red flare underwater,",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sub_ship",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.35,
+            -12
+          ],
+          "rot": [
+            0,
+            -15,
+            0
+          ],
+          "scale": 0.9
+        }
+      ],
+      "chars": [
+        {
+          "id": "officer",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "sailor",
+          "pos": [
+            1.2,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            -0.8,
+            1.2,
+            -1.2
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": 0.2
+        }
+      ],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            -0.8,
+            1.2,
+            -1.2
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "officer",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 6,
+          "do": "act",
+          "who": "sailor",
+          "act": "cower"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "officer",
+        "look_at": "sailor",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "it would disappear in thirty feet.",
+      "say": "it would disappear in 30 feet.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "30 feet",
+          "style": "plank",
+          "pos": [
+            0.2,
+            3.2,
+            -3.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [
+        {
+          "type": "splash",
+          "at": 0.3
+        }
+      ],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "officer",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "30 feet",
+          "style": "plank",
+          "pos": [
+            0.2,
+            3.2,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "officer",
+        "angle": 12
+      },
+      "transition": null
+    },
+    {
+      "text": "Water absorbs red light rapidly,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "demo_table",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            0.8,
+            1.5,
+            -2
+          ],
+          "scale": 0.5,
+          "period": 3
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "demo_table"
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.8,
+            1.5,
+            -2
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "causing red wavelengths to attenuate instantly.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "neutral"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -2
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Within five to ten meters,",
+      "say": "Within 5 to 10 meters,",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sub_ship",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.35,
+            -12
+          ],
+          "rot": [
+            0,
+            -15,
+            0
+          ],
+          "scale": 0.9
+        }
+      ],
+      "chars": [
+        {
+          "id": "officer",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "5-10 meters",
+          "style": "metal",
+          "pos": [
+            -0.5,
+            3.3,
+            -3.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "5-10 meters",
+          "style": "metal",
+          "pos": [
+            -0.5,
+            3.3,
+            -3.0
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "officer",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "officer",
+        "roll": 8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "red light loses nearly all intensity.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "officer",
+          "expr": "sad"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "officer",
+          "pose": "facepalm"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "officer",
+        "angle": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "So underwater, red becomes almost invisible.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "officer",
+          "act": "cower"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "officer"
+      },
+      "transition": null
+    },
+    {
+      "text": "But pure water has weakest absorption",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0.5,
+            1.0,
+            -1.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.5,
+            0,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.1,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "jar1"
+        },
+        {
+          "at_word": 5,
+          "do": "fx",
+          "type": "glow",
+          "at": [
+            0.5,
+            1.5,
+            -1.8
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "in the blue green region.",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "BLUE-GREEN",
+          "style": "paper",
+          "pos": [
+            0.5,
+            3.1,
+            -3.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sign",
+          "text": "BLUE-GREEN",
+          "style": "paper",
+          "pos": [
+            0.5,
+            3.1,
+            -3.2
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.5,
+          1.8,
+          -1.8
+        ],
+        "dist": 3.8,
+        "height": 0.1,
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "Blue and green light penetrate deepest",
+      "set": {
+        "type": "lab",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            0.5,
+            1.5,
+            -1.8
+          ],
+          "scale": 0.6,
+          "period": 2.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "through dark ocean water.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sub_ship",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.35,
+            -12
+          ],
+          "rot": [
+            0,
+            -15,
+            0
+          ],
+          "scale": 0.9
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0,
+            1.5,
+            -10
+          ],
+          "scale": 3.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.15
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -10
+        ],
+        "dist": 12,
+        "height": -0.5,
+        "angle": 0
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "So submarines use green flares",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.5,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.8,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "officer",
+          "pos": [
+            1.2,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            -0.8,
+            1.4,
+            -1.0
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            -0.8,
+            1.4,
+            -1.0
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "sailor",
+        "look_at": "officer",
+        "angle": -12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "for underwater to surface drills.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "EXERCISE",
+          "style": "banner",
+          "pos": [
+            0.2,
+            3.4,
+            -3.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "EXERCISE",
+          "style": "banner",
+          "pos": [
+            0.2,
+            3.4,
+            -3.2
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "officer",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.2,
+          1.6,
+          -1.2
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Green signals mark tactical exercise statuses",
+      "set": {
+        "type": "open_sea",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sub_ship",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.35,
+            -12
+          ],
+          "rot": [
+            0,
+            -15,
+            0
+          ],
+          "scale": 0.9
+        }
+      ],
+      "chars": [
+        {
+          "id": "officer",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0,
+            2.5,
+            -3.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0,
+            2.5,
+            -3.0
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "officer",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "officer",
+        "roll": 5
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "and identify position to friendly aircraft.",
+      "set": {
+        "type": "open_sea",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "officer",
+          "act": "look_at",
+          "id": "sub_ship"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "officer",
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "Yet International Regulations for Preventing Collisions",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "chr",
+          "type": "chair",
+          "pos": [
+            -1.2,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "officer",
+          "pos": [
+            -1.0,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "COLREGS",
+          "style": "paper",
+          "pos": [
+            0,
+            3.3,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "tbl"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "officer",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "recognize red flares as standard distress signals.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "DISTRESS = RED",
+          "style": "metal",
+          "pos": [
+            0,
+            3.3,
+            -3.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "DISTRESS = RED",
+          "style": "metal",
+          "pos": [
+            0,
+            3.3,
+            -3.5
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "officer",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "officer",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Green is for exercise communication,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.5,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            -0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            -0.5,
+            2.2,
+            -1.0
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            -0.5,
+            2.2,
+            -1.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "because green light pierces deep water—",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sub_ship",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.35,
+            -12
+          ],
+          "rot": [
+            0,
+            -15,
+            0
+          ],
+          "scale": 0.9
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.8,
+            0,
+            -1.0
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            -0.5,
+            2.0,
+            -4.0
+          ],
+          "scale": 0.8,
+          "period": 3
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            -0.5,
+            2.0,
+            -4.0
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 15,
+        "roll": 6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "which is why",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-submarines-use-green-flares-for-dist",
+    "title_idea": "Why Submarines Use Green Flares for Distress",
+    "category": "science",
+    "angle": "If your sub sank, firing a red flare would fail because red light disappears instantly under dark ocean water.",
+    "written_at": "2026-12-28T20:37:45+00:00",
+    "source": "writer"
+  }
+}

@@ -1076,8 +1076,8 @@
   format: explainer
   angle: If your sub sank, firing a red flare would fail because red light disappears instantly under dark ocean
     water.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-28'
   reason: null
 - id: why-old-iron-cannons-had-lead-plugs
   title_idea: Why Old Iron Cannons Had Lead Plugs
@@ -1196,9 +1196,9 @@
   format: explainer
   angle: If you read a green restaurant menu, you'd actually spend twenty percent more money because the color tricks
     your brain into feeling hungry.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-28'
+  reason: 'research: the topic is a myth'
 - id: why-a-glass-drop-can-stop-a-bullet
   title_idea: Why a Glass Drop Can Stop a Bullet
   category: science
@@ -1350,18 +1350,19 @@
   format: explainer
   angle: If you bought the medium popcorn instead of the small, you'd actually fall for a psychological trick where
     a useless large option makes the medium look like a bargain.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-28'
+  reason: 'invalid story: too short: 77 words (90-170); beat 15 event 0: at_word 4 out of range (0-3); beat 15 event
+    1: at_word 4 out of range (0-3)'
 - id: why-humans-always-walk-in-circles-when-l
   title_idea: Why Humans Always Walk in Circles When Lost
   category: psychology
   format: explainer
   angle: If you got lost in a dense forest without a compass, you'd actually walk in a giant loop because one of
     your legs naturally takes slightly longer strides.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-28'
+  reason: 'invalid story: too short: 84 words (90-170); beat 7 event 0: at_word 4 out of range (0-3)'
 - id: the-law-that-banned-potatoes-in-burgundy
   title_idea: The Law That Banned Potatoes in Burgundy
   category: laws_jobs_customs
@@ -1413,8 +1414,8 @@
   format: levels
   angle: If you dropped anchor on a stormy sea, you'd actually progress through 6 distinct anchor designs, from
     simple stone weights to massive gripping flukes.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-28'
   reason: null
 - id: levels-of-lighthouse-illumination
   title_idea: Levels of Lighthouse Illumination
@@ -1422,6 +1423,132 @@
   format: levels
   angle: If you lit a coastal warning beacon through history, you'd actually power up through 5 blinding stages,
     from a smoky wood bonfire to a giant rotating Fresnel lens.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-ships-kept-hedgehogs-in-the-gall
+  title_idea: Why Old Ships Kept Hedgehogs in the Galley
+  category: history
+  format: explainer
+  angle: If you sailed in the 1800s, your ship's best pest control wasn't a cat—it was a hedgehog roaming the floorboards
+    to eat cockroaches.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-ancient-locks-and-keys
+  title_idea: Levels of Ancient Locks and Keys
+  category: engineering
+  format: levels
+  angle: From simple wooden pins to complex iron wards, people have spent thousands of years inventing ways to keep
+    intruders out of their wooden chests.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-ship-steering-wheels-had-spokes-that
+  title_idea: Why Ship Steering Wheels Had Spokes That Protruded
+  category: engineering
+  format: explainer
+  angle: If you grabbed the top spoke on a dark night, you'd actually know the rudder was straight because one spoke
+    had a special notch you could feel.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-dropped-an-anchor-in-deep-oc
+  title_idea: What If You Dropped an Anchor in Deep Ocean
+  category: what_if
+  format: explainer
+  angle: If you let go of a heavy ship anchor in the middle of the Atlantic, it would pull the entire chain down
+    so fast it could melt the winch from friction.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-walking-horses-across-floatin
+  title_idea: The Job of Walking Horses Across Floating Bridges
+  category: laws_jobs_customs
+  format: explainer
+  angle: Workers used to blindfold horses before crossing unstable pontoon bridges so the animals wouldn't panic
+    at the swaying water below.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-medieval-castles-had-chutes-called-o
+  title_idea: Why Medieval Castles Had Chutes Called Oubliettes
+  category: history
+  format: explainer
+  angle: If you think castle dungeons were just rooms, you'd be shocked to find drop-chutes where prisoners were
+    forgotten forever.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-ship-communication-flags
+  title_idea: Levels of Ship Communication Flags
+  category: history
+  format: levels
+  angle: From a single torn rag to a rainbow of geometric semaphore flags, navies built a silent language that could
+    span miles across stormy seas.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-casino-chips-have-textured-edges
+  title_idea: Why Casino Chips Have Textured Edges
+  category: luck_games
+  format: explainer
+  angle: If casinos used smooth plastic disks, players could easily palm and swap them; milled edges make cheating
+    by touch nearly impossible.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-stood-inside-a-working-light
+  title_idea: What If You Stood Inside a Working Lighthouse
+  category: what_if
+  format: explainer
+  angle: If you stood right next to a historic rotating Fresnel lens, the concentrated beam of light could literally
+    instantly scorch your clothes.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-sailing-ships-painted-eyes-on-th
+  title_idea: Why Old Sailing Ships Painted Eyes on the Bow
+  category: history
+  format: explainer
+  angle: Ancient sailors painted giant eyes on their ships not just for decoration, but because they genuinely believed
+    the vessel needed to see where it was going.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-psychological-trap-of-limited-time-s
+  title_idea: The Psychological Trap of Limited Time Sales
+  category: psychology
+  format: explainer
+  angle: When a clock counts down on a screen, your brain activates survival panic, making you buy items you wouldn't
+    look twice at tomorrow.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-early-steam-trains-used-wooden-brake
+  title_idea: Why Early Steam Trains Used Wooden Brake Blocks
+  category: engineering
+  format: explainer
+  angle: If you rode an early locomotive, you'd smell burning pine because engineers literally pressed giant blocks
+    of wood against spinning iron wheels to stop.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-high-altitude-bakers-need-special-re
+  title_idea: Why High-Altitude Bakers Need Special Recipes
+  category: science
+  format: explainer
+  angle: If you bake a cake on a mountain, the air pressure is so low that water boils at a cooler temperature,
+    making your cakes evaporate instead of bake.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-law-that-required-sailors-to-carry-b
+  title_idea: The Law That Required Sailors to Carry Bibles
+  category: laws_jobs_customs
+  format: explainer
+  angle: Old naval regulations didn't just punish mutiny; they legally required captains to inspect every crew member's
+    personal Bible weekly.
   status: queued
   used_on: null
   reason: null
