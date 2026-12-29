@@ -1,0 +1,1625 @@
+{
+  "slug": "why-ancient-ships-painted-eyes-on-the-bow",
+  "title": "Why Ancient Ships Painted Eyes on the Bow",
+  "version": 2,
+  "category": "history",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "sailor1": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    },
+    "captain1": {
+      "look": {
+        "costume": "officer",
+        "hat": "tricorn",
+        "beard": true
+      }
+    }
+  },
+  "summary": "Ancient Greeks, Egyptians, and Phoenicians painted giant eyes on ship bows not so the vessel could see, but as apotropaic magic to ward off the 5,000-year-old evil eye curse. That sacred tradition survives today on traditional Maltese luzzu fishing boats, where the Eye of Horus protects crews at sea.",
+  "comment": "Would you feel safer sailing into a storm with the Eye of Horus on your boat?",
+  "hashtags": [
+    "#MaritimeHistory",
+    "#AncientHistory",
+    "#SailingShips",
+    "#Superstitions",
+    "#didyouknow"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Evil_eye",
+      "title": "Evil eye"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Luzzu",
+      "title": "Luzzu"
+    }
+  ],
+  "beats": [
+    {
+      "text": "If a cursed shadow found your ship,",
+      "level": 1,
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "doom_ship",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.3,
+            -6
+          ],
+          "scale": 1.1,
+          "anim": "wobble"
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor1",
+          "pos": [
+            -0.8,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "DOOM",
+          "pos": [
+            0,
+            3.2,
+            -4
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            0,
+            0,
+            -5
+          ],
+          "scale": 2.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.4
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor1",
+        "angle": 5,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "giant bow eyes were your only shield.",
+      "level": 1,
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.8,
+            0,
+            -1.6
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "SHIELD",
+          "pos": [
+            0,
+            3.2,
+            -4
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0,
+            2,
+            -5
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            0,
+            2.2,
+            -5
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "sailor1",
+        "roll": 3
+      },
+      "transition": null
+    },
+    {
+      "text": "People think ancient sailors believed",
+      "level": 1,
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.9,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "rope1",
+          "type": "rope_coil",
+          "pos": [
+            1.8,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor1",
+          "pos": [
+            -0.6,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "captain1",
+          "pos": [
+            1.0,
+            0,
+            -1.9
+          ],
+          "facing": "left",
+          "pose": "shrug",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "sailor1",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "sailor1",
+        "look_at": "captain1",
+        "roll": 4
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "wooden ships needed eyesight to steer.",
+      "level": 1,
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "question",
+          "at": [
+            -0.6,
+            2.4,
+            -1.8
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "captain1",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "captain1",
+          "expr": "worried"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "captain1",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "Archaeologists say that's totally wrong.",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "table1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            -0.6,
+            1.0,
+            -2.1
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.7,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "armsUp",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "MYTH BUSTED",
+          "pos": [
+            0,
+            3.4,
+            -3
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Greeks, Phoenicians, and ancient Egyptians",
+      "level": 1,
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship_dock",
+          "type": "ship",
+          "pos": [
+            -3,
+            0,
+            -8
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "flag1",
+          "type": "flag",
+          "pos": [
+            2,
+            0,
+            -3
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor1",
+          "pos": [
+            -0.5,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "MEDITERRANEAN",
+          "pos": [
+            0,
+            3.5,
+            -4
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "ship_dock"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "painted eyes for protective magic.",
+      "level": 1,
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            -1.5,
+            2,
+            -6
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            -1.5,
+            2.2,
+            -6
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "sailor1",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor1",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "They feared the evil eye:",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "torch1",
+          "type": "torch",
+          "pos": [
+            -1.8,
+            1.4,
+            -2.5
+          ]
+        },
+        {
+          "id": "table2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor1",
+          "pos": [
+            -0.4,
+            0,
+            -1.6
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "captain1",
+          "pos": [
+            1.1,
+            0,
+            -1.8
+          ],
+          "facing": "left",
+          "pose": "duck",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "EVIL EYE",
+          "pos": [
+            0,
+            3.2,
+            -3.5
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            0,
+            2.0,
+            -2.5
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "sailor1",
+        "look_at": "captain1",
+        "roll": -6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "a supernatural curse from malevolent glares",
+      "level": 1,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0,
+            2.5,
+            -2
+          ],
+          "scale": 1.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "sailor1",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor1",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "dating back five thousand years.",
+      "level": 2,
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "5,000 YEARS",
+          "pos": [
+            0.4,
+            3.1,
+            -2.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "captain1",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "captain1"
+      },
+      "transition": null
+    },
+    {
+      "text": "In Mesopotamia, at Tell Brak,",
+      "level": 2,
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "jar_ancient",
+          "type": "jar",
+          "pos": [
+            -1.2,
+            0,
+            -2.5
+          ],
+          "scale": 1.4
+        },
+        {
+          "id": "pillar",
+          "type": "pillar_rock",
+          "pos": [
+            1.5,
+            0,
+            -3.5
+          ],
+          "scale": 0.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "TELL BRAK",
+          "pos": [
+            0,
+            3.4,
+            -3
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "pillar"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -12
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "alabaster idols had incised eyes",
+      "level": 2,
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "EYE IDOLS",
+          "pos": [
+            -1.2,
+            2.6,
+            -2.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            -1.2,
+            1.4,
+            -2.3
+          ],
+          "scale": 1.1
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 5
+      },
+      "transition": null
+    },
+    {
+      "text": "to deflect wicked spirits.",
+      "level": 2,
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            0,
+            2,
+            -2
+          ],
+          "scale": 1.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "At sea, crews faced deadly storms",
+      "level": 3,
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sea_ship",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.3,
+            -8
+          ],
+          "scale": 1.0,
+          "anim": "wobble"
+        },
+        {
+          "id": "rock1",
+          "type": "pillar_rock",
+          "pos": [
+            -3.5,
+            -0.2,
+            -7
+          ],
+          "scale": 0.4
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            0,
+            0,
+            -7
+          ],
+          "scale": 2.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.4
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          1.5,
+          -7
+        ],
+        "dist": 9,
+        "height": 0.5,
+        "angle": -15,
+        "roll": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and malevolent curses.",
+      "level": 3,
+      "set": {
+        "type": "ship_deck",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "barrel_deck",
+          "type": "barrel",
+          "pos": [
+            -1.6,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor1",
+          "pos": [
+            -0.5,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "captain1",
+          "pos": [
+            0.9,
+            0,
+            -1.8
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "motion",
+          "who": "sailor1",
+          "motion": "shake"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor1",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Painting the Eye of Horus",
+      "level": 3,
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rope_deck",
+          "type": "rope_coil",
+          "pos": [
+            1.5,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "sailor1",
+          "pos": [
+            1.0,
+            0,
+            -1.7
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "EYE OF HORUS",
+          "pos": [
+            0,
+            3.3,
+            -3.2
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0,
+            2.8,
+            -3
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0,
+            3.2,
+            -3
+          ],
+          "scale": 1.2
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "sailor1",
+        "angle": -8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "or Osiris protected the fishermen.",
+      "level": 3,
+      "set": {
+        "type": "ship_deck",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "PROTECTION",
+          "pos": [
+            0.8,
+            3.0,
+            -3
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "sailor1",
+          "act": "jump"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "sailor1",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor1"
+      },
+      "transition": null
+    },
+    {
+      "text": "That five-thousand-year tradition never died.",
+      "level": 4,
+      "set": {
+        "type": "coast",
+        "mood": "sunset"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lh_sunset",
+          "type": "lighthouse",
+          "pos": [
+            -6,
+            0,
+            -22
+          ],
+          "scale": 1.0
+        },
+        {
+          "id": "harbour_ship",
+          "type": "ship",
+          "pos": [
+            4,
+            -0.2,
+            -14
+          ],
+          "scale": 0.9,
+          "anim": "wobble"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.5
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "harbour_ship"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 10,
+        "roll": -4
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Modern Maltese fishing boats called luzzijiet",
+      "level": 4,
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "luzzu_boat",
+          "type": "ship",
+          "pos": [
+            -0.5,
+            -0.2,
+            -5
+          ],
+          "scale": 1.0,
+          "anim": "wobble"
+        },
+        {
+          "id": "crate_h",
+          "type": "crate",
+          "pos": [
+            2,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor1",
+          "pos": [
+            -1.4,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            0.9,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "LUZZU",
+          "pos": [
+            -0.5,
+            2.9,
+            -4.5
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "sailor1",
+          "act": "point_at",
+          "id": "luzzu_boat"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "sailor1",
+        "look_at": "gus",
+        "angle": -6
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "still paint Horus's eyes on their bows,",
+      "level": 4,
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            -0.5,
+            1.4,
+            -4.5
+          ],
+          "scale": 1.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            -0.5,
+            1.5,
+            -4.2
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 6,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "staring down evil spirits at sea,",
+      "level": 4,
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "flash",
+          "at": [
+            -0.5,
+            1.8,
+            -4
+          ],
+          "scale": 1.6
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "sailor1",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "sailor1",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor1"
+      },
+      "transition": null
+    },
+    {
+      "text": "which is why",
+      "level": 4,
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "loop_ship",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.2,
+            -6
+          ],
+          "scale": 1.1,
+          "anim": "wobble"
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.6
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": "whipU"
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-old-sailing-ships-painted-eyes-on-th",
+    "title_idea": "Why Old Sailing Ships Painted Eyes on the Bow",
+    "category": "history",
+    "angle": "Ancient sailors painted giant eyes on their ships not just for decoration, but because they genuinely believed the vessel needed to see where it was going.",
+    "written_at": "2026-12-29T17:48:52+00:00",
+    "source": "writer"
+  }
+}

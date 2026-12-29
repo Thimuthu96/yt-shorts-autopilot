@@ -1,0 +1,1157 @@
+{
+  "slug": "the-ancient-trick-that-saved-war-horses",
+  "title": "The Ancient Trick That Saved War Horses",
+  "version": 2,
+  "category": "laws_jobs_customs",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "xerxes": {
+      "look": {
+        "costume": "king",
+        "crown": true,
+        "prop": "scepter"
+      }
+    },
+    "soldier": {
+      "look": {
+        "costume": "knight",
+        "helmet": true,
+        "prop": "sword"
+      }
+    },
+    "worker": {
+      "look": {
+        "costume": "worker",
+        "hat": "cap",
+        "prop": "hammer"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Xerxes%27s_pontoon_bridges",
+      "title": "Xerxes's pontoon bridges"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Pontoon_bridge",
+      "title": "Pontoon bridge"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Horses_in_warfare",
+      "title": "Horses in warfare"
+    }
+  ],
+  "summary": "In 480 BC, King Xerxes marched thousands of war horses across floating pontoon bridges over the Hellespont. To keep the animals from panicking at the open ocean, ancient engineers constructed wooden privacy screens along both sides of the bridge decks.",
+  "hashtags": [
+    "#History",
+    "#WarHistory",
+    "#AncientHistory",
+    "#Engineering",
+    "#AnimalFacts"
+  ],
+  "comment": "Would you feel comfortable walking across a swaying floating bridge if high walls blocked your view?",
+  "beats": [
+    {
+      "text": "If your war horse saw open water,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship1",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.35,
+            -15
+          ],
+          "rot": [
+            0,
+            90,
+            0
+          ],
+          "scale": 0.8
+        },
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.2,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "soldier",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "soldier",
+          "expr": "scared"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "soldier",
+          "act": "cower"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "soldier",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "it would panic on a floating bridge.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.35
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "soldier",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "soldier",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Pontoon bridges sit on floating boats,",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship2",
+          "type": "ship",
+          "pos": [
+            -3,
+            -0.35,
+            -12
+          ],
+          "scale": 0.8
+        },
+        {
+          "id": "crate2",
+          "type": "crate",
+          "pos": [
+            1.2,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "PONTOON",
+          "style": "plank",
+          "pos": [
+            -0.6,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "worker",
+          "act": "point_at",
+          "id": "ship2"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "worker",
+        "angle": -10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "wobbling with every single wave.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "worker",
+          "motion": "flinch"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "worker",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "worker",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "Folklore claims workers blindfolded horses,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate3",
+          "type": "crate",
+          "pos": [
+            1.0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "sly",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "FOLKLORE?",
+          "style": "banner",
+          "pos": [
+            -0.8,
+            3.3,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "guiding them across blindly.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -12
+      },
+      "transition": null
+    },
+    {
+      "text": "But actual history shows a cleverer trick.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "barrel1",
+          "type": "barrel",
+          "pos": [
+            1.2,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 4
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "In 480 BC, King Xerxes",
+      "say": "In four eighty BC, King Xerxes",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "flag1",
+          "type": "flag",
+          "pos": [
+            2.0,
+            0,
+            -3.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "xerxes",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sign",
+          "text": "480 BC",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.4,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "xerxes",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "xerxes",
+        "angle": 5
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "marched thousands of war horses",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sign",
+          "text": "XERXES",
+          "style": "banner",
+          "pos": [
+            -0.5,
+            3.3,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "xerxes",
+          "pose": "point"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "xerxes",
+          "expr": "angry"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "xerxes",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "across the floating Hellespont.",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship4",
+          "type": "ship",
+          "pos": [
+            -5,
+            -0.35,
+            -16
+          ],
+          "scale": 0.8
+        },
+        {
+          "id": "rock1",
+          "type": "pillar_rock",
+          "pos": [
+            4,
+            -0.35,
+            -18
+          ],
+          "scale": 0.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "soldier",
+          "pos": [
+            0.5,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "HELLESPONT",
+          "style": "plank",
+          "pos": [
+            0.5,
+            3.4,
+            -2.5
+          ]
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "soldier",
+        "angle": -15
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "To keep the animals from panicking,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "soldier",
+          "expr": "scared"
+        },
+        {
+          "at_word": 5,
+          "do": "motion",
+          "who": "soldier",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "soldier",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "engineers built wooden privacy screens",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate4",
+          "type": "crate",
+          "pos": [
+            -1.5,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "door1",
+          "type": "door",
+          "pos": [
+            0.5,
+            0,
+            -2.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "worker",
+          "act": "point_at",
+          "id": "door1"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "SCREENS",
+          "style": "plank",
+          "pos": [
+            0.5,
+            3.5,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "worker",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "along both sides of the bridge.",
+      "set": {
+        "type": "harbour",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "worker",
+          "act": "jump"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "worker",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "worker",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "The tall walls blocked the water,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "door2",
+          "type": "door",
+          "pos": [
+            -1.0,
+            0,
+            -2.0
+          ],
+          "scale": 1.3
+        },
+        {
+          "id": "ship5",
+          "type": "ship",
+          "pos": [
+            5,
+            -0.35,
+            -15
+          ],
+          "scale": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "id": "soldier",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sign",
+          "text": "BLOCKED VIEW",
+          "style": "banner",
+          "pos": [
+            -1.0,
+            3.5,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "soldier",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "soldier",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "so horses walked across calmly,",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "soldier",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "soldier",
+          "expr": "excited"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "soldier",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "never seeing the ocean below,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "flag2",
+          "type": "flag",
+          "pos": [
+            -2.0,
+            0,
+            -3.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "xerxes",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "smug",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "soldier",
+          "pos": [
+            -0.8,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "happy",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "xerxes",
+          "act": "point_at",
+          "id": "soldier"
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "soldier",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "xerxes",
+        "look_at": "soldier"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "preventing total animal terror,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "xerxes",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "xerxes"
+      },
+      "transition": null
+    },
+    {
+      "text": "which is why",
+      "set": {
+        "type": "coast",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship6",
+          "type": "ship",
+          "pos": [
+            0,
+            -0.35,
+            -15
+          ],
+          "rot": [
+            0,
+            90,
+            0
+          ],
+          "scale": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "ship6"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": "whipU"
+    }
+  ],
+  "_stock": {
+    "topic_id": "the-job-of-walking-horses-across-floatin",
+    "title_idea": "The Job of Walking Horses Across Floating Bridges",
+    "category": "laws_jobs_customs",
+    "angle": "Workers used to blindfold horses before crossing unstable pontoon bridges so the animals wouldn't panic at the swaying water below.",
+    "written_at": "2026-12-29T17:59:17+00:00",
+    "source": "writer"
+  }
+}
