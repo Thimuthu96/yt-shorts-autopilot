@@ -1,0 +1,1203 @@
+{
+  "slug": "how-submarines-actually-dive",
+  "title": "How Submarines Actually Dive",
+  "version": 2,
+  "category": "engineering",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    },
+    "engineer": {
+      "look": {
+        "costume": "worker",
+        "hat": "hardhat",
+        "prop": "wrench"
+      }
+    }
+  },
+  "summary": "Submarines do not pump compressed air in to dive—they open top vents to let air escape so heavy seawater can flood the ballast tanks. Compressed air stored up to 4,500 psi is actually used to surface by blowing seawater back out. At just 33 feet deep, water pressure seals outward-opening hatches with over 10,000 pounds of force.",
+  "comment": "Did you think submarines pumped air in to dive, or did you already know they vent it out?",
+  "hashtags": [
+    "#Submarines",
+    "#PhysicsFacts",
+    "#Engineering",
+    "#OceanDepth",
+    "#didyouknow"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Submarine",
+      "title": "Submarine"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ballast_tank",
+      "title": "Ballast tank"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Submarine_depth_ratings",
+      "title": "Submarine depth ratings"
+    }
+  ],
+  "beats": [
+    {
+      "text": "If you tried opening a submarine hatch underwater,",
+      "say": "If you tried opening a submarine hatch underwater,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "hatch",
+          "type": "door",
+          "pos": [
+            -0.6,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "tank1",
+          "type": "barrel",
+          "pos": [
+            1.6,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            0.2,
+            0,
+            -1.8
+          ],
+          "facing": "left",
+          "pose": "grab",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "10,000 LBS",
+          "pos": [
+            -0.6,
+            3.2,
+            -2.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "sailor",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": 12,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually face ten thousand pounds of force.",
+      "say": "you'd actually face ten thousand pounds of force.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "scared"
+        },
+        {
+          "at_word": 6,
+          "do": "shake",
+          "amount": 0.25
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "sailor",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "At just thirty-three feet down,",
+      "say": "At just thirty-three feet down,",
+      "set": {
+        "type": "open_sea",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sub_hull",
+          "type": "ship",
+          "pos": [
+            0,
+            -1.2,
+            -14
+          ],
+          "scale": 1.1
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "33 FEET",
+          "pos": [
+            0,
+            2.8,
+            -12
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [
+        {
+          "type": "bubbles",
+          "at": [
+            0,
+            0,
+            -10
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "drop",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          0,
+          -12
+        ],
+        "dist": 14,
+        "height": 2.0,
+        "angle": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "water pressure pins the hatch shut.",
+      "say": "water pressure pins the hatch shut.",
+      "set": {
+        "type": "open_sea",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          -0.5,
+          -13
+        ],
+        "dist": 9,
+        "height": 0.8,
+        "angle": 10,
+        "roll": 4
+      },
+      "transition": null
+    },
+    {
+      "text": "Inside, air stays at sea level,",
+      "say": "Inside, air stays at sea level,",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gear1",
+          "type": "gear",
+          "pos": [
+            -1.8,
+            1.2,
+            -2.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.3,
+            0,
+            -1.4
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1 ATM",
+          "pos": [
+            -1.4,
+            3.0,
+            -2.4
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "roughly fourteen point seven psi.",
+      "say": "roughly fourteen point seven p s i.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "14.7 PSI",
+          "pos": [
+            0.3,
+            3.2,
+            -1.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "closeUp",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Down at three hundred meters,",
+      "say": "Down at three hundred meters,",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "deep_hull",
+          "type": "ship",
+          "pos": [
+            0,
+            -2.0,
+            -15
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "300 METERS",
+          "pos": [
+            0,
+            2.5,
+            -13
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [
+        {
+          "type": "bubbles",
+          "at": [
+            0,
+            -1.5,
+            -12
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "drop",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          -1.5,
+          -14
+        ],
+        "dist": 13,
+        "height": 1.2,
+        "angle": 6
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "water crushes with thirty atmospheres.",
+      "say": "water crushes with thirty atmospheres.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "30 ATM / 440 PSI",
+          "pos": [
+            0,
+            3.4,
+            -13
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.4
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          -1.0,
+          -14
+        ],
+        "dist": 8.5,
+        "height": 0.5,
+        "angle": -12,
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "So how does a sub dive?",
+      "say": "So how does a sub dive?",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever1",
+          "type": "lever",
+          "pos": [
+            -0.8,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.6,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "question",
+          "at": [
+            0.6,
+            2.7,
+            -1.5
+          ],
+          "scale": 0.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "It doesn't pump air in.",
+      "say": "It doesn't pump air in.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "NOT PUMPING AIR",
+          "pos": [
+            0.6,
+            3.2,
+            -1.8
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "Tanks vent trapped air out,",
+      "say": "Tanks vent trapped air out,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "ballast",
+          "type": "barrel",
+          "pos": [
+            -1.5,
+            0,
+            -2.4
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "engineer",
+          "pos": [
+            -0.6,
+            0,
+            -1.8
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            -1.5,
+            2.2,
+            -2.4
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "engineer",
+          "act": "point_at",
+          "id": "lever1"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "engineer",
+        "look_at": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "letting heavy ocean water flood inside.",
+      "say": "letting heavy ocean water flood inside.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            -1.5,
+            0.5,
+            -2.2
+          ],
+          "scale": 1.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "engineer",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -1.0,
+          1.2,
+          -2.0
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "That extra weight sinks the vessel.",
+      "say": "That extra weight sinks the vessel.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sub_sinking",
+          "type": "ship",
+          "pos": [
+            0,
+            0,
+            -14
+          ],
+          "scale": 1.1,
+          "anim": "sink"
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "bubbles",
+          "at": [
+            0,
+            0.5,
+            -12
+          ],
+          "scale": 1.6
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "drop",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          -1.0,
+          -13
+        ],
+        "dist": 12,
+        "height": 1.0,
+        "angle": -8
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "To surface, internal flasks blast",
+      "say": "To surface, internal flasks blast",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lever2",
+          "type": "lever",
+          "pos": [
+            -0.5,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "flask_tank",
+          "type": "barrel",
+          "pos": [
+            -1.8,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "engineer",
+          "pos": [
+            0.4,
+            0,
+            -1.6
+          ],
+          "facing": "left",
+          "pose": "grab",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "engineer",
+          "pose": "hold"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "engineer",
+        "angle": 14
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "compressed air at four thousand psi.",
+      "say": "compressed air at four thousand p s i.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "4,500 PSI",
+          "pos": [
+            -1.8,
+            3.2,
+            -2.6
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [
+        {
+          "type": "steam",
+          "at": [
+            -1.8,
+            1.5,
+            -2.2
+          ],
+          "scale": 1.6
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "engineer",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "It blows the seawater out,",
+      "say": "It blows the seawater out,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            -1.8,
+            0.4,
+            -2.0
+          ],
+          "scale": 1.5
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "engineer",
+          "pose": "cheer"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -1.2,
+          1.0,
+          -2.0
+        ],
+        "dist": 4.2,
+        "height": -0.2,
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "restoring buoyancy to rise again,",
+      "say": "restoring buoyancy to rise again,",
+      "set": {
+        "type": "open_sea",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sub_rising",
+          "type": "ship",
+          "pos": [
+            0,
+            -1.8,
+            -13
+          ],
+          "scale": 1.1,
+          "anim": "float"
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            0,
+            0,
+            -12
+          ],
+          "scale": 1.8
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "rise",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0,
+          0.5,
+          -12
+        ],
+        "dist": 11,
+        "height": 0.4,
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "sealing thousands of pounds outside,",
+      "say": "sealing thousands of pounds outside,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "hatch_door",
+          "type": "door",
+          "pos": [
+            -0.6,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.5,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "SEALED",
+          "pos": [
+            -0.6,
+            3.2,
+            -2.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 8
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "which is why,",
+      "say": "which is why,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -4
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-submarines-use-compressed-air-to-div",
+    "title_idea": "Why Submarines Use Compressed Air to Dive",
+    "category": "engineering",
+    "angle": "If you opened a submarine hatch underwater, you'd actually be crushed by pressure, which is why massive ballast tanks use rushing air to control floating.",
+    "written_at": "2026-12-29T21:02:34+00:00",
+    "source": "writer"
+  }
+}
