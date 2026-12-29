@@ -1076,8 +1076,8 @@
   format: explainer
   angle: If your sub sank, firing a red flare would fail because red light disappears instantly under dark ocean
     water.
-  status: stocked
-  used_on: '2026-12-28'
+  status: used
+  used_on: '2026-12-29'
   reason: null
 - id: why-old-iron-cannons-had-lead-plugs
   title_idea: Why Old Iron Cannons Had Lead Plugs

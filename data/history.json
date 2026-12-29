@@ -1327,6 +1327,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "brief_date": "2026-12-29",
+      "published_at": "2026-12-29T22:50:57+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "why-submarines-use-green-flares-underwater",
+      "title": "Why Submarines Use Green Flares Underwater",
+      "category": "science",
+      "format": "explainer",
+      "topic_id": "why-submarines-use-green-flares-for-dist",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 42.6,
+      "source": "stock",
+      "video_id": "hrSaHa4u-aY",
+      "comment_id": "Ugx7CJg84g2MFMxg2z14AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

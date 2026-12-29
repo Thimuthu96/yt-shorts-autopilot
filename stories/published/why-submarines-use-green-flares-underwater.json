@@ -1427,13 +1427,5 @@
       },
       "transition": null
     }
-  ],
-  "_stock": {
-    "topic_id": "why-submarines-use-green-flares-for-dist",
-    "title_idea": "Why Submarines Use Green Flares for Distress",
-    "category": "science",
-    "angle": "If your sub sank, firing a red flare would fail because red light disappears instantly under dark ocean water.",
-    "written_at": "2026-12-28T20:37:45+00:00",
-    "source": "writer"
-  }
+  ]
 }
