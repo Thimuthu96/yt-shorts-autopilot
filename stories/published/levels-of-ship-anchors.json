@@ -1187,13 +1187,5 @@
       },
       "transition": "whipR"
     }
-  ],
-  "_stock": {
-    "topic_id": "levels-of-ship-anchor-types",
-    "title_idea": "Levels of Ship Anchor Types",
-    "category": "levels",
-    "angle": "If you dropped anchor on a stormy sea, you'd actually progress through 6 distinct anchor designs, from simple stone weights to massive gripping flukes.",
-    "written_at": "2026-12-28T20:29:51+00:00",
-    "source": "writer"
-  }
+  ]
 }

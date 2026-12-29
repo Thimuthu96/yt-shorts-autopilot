@@ -1303,6 +1303,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "brief_date": "2026-12-29",
+      "published_at": "2026-12-29T19:45:06+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "levels-of-ship-anchors",
+      "title": "Levels of Ship Anchors",
+      "category": "levels",
+      "format": "levels",
+      "topic_id": "levels-of-ship-anchor-types",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 40.8,
+      "source": "stock",
+      "video_id": "7WAFbGoi2jc",
+      "comment_id": "UgzwaUSoJtl61iM4afV4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
