@@ -1121,8 +1121,8 @@
   format: explainer
   angle: If you drop a heavy magnet down a copper pipe, you'd actually watch it float down in slow motion like it
     was falling through invisible honey.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-30'
   reason: null
 - id: the-dice-roll-that-built-a-city
   title_idea: The Dice Roll That Built a City
