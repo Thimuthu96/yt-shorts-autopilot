@@ -1351,6 +1351,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "brief_date": "2026-12-30",
+      "published_at": "2026-12-30T19:51:34+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "why-ancient-ships-painted-eyes-on-the-bow",
+      "title": "Why Ancient Ships Painted Eyes on the Bow",
+      "category": "history",
+      "format": "explainer",
+      "topic_id": "why-old-sailing-ships-painted-eyes-on-th",
+      "voice": "en_US-ryan-high",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 42.9,
+      "source": "stock",
+      "video_id": "p8VYcdLj-GQ",
+      "comment_id": "UgzWjrqIVAHdQqiLobN4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

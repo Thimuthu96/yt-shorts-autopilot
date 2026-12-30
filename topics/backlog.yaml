@@ -1513,8 +1513,8 @@
   format: explainer
   angle: Ancient sailors painted giant eyes on their ships not just for decoration, but because they genuinely believed
     the vessel needed to see where it was going.
-  status: stocked
-  used_on: '2026-12-29'
+  status: used
+  used_on: '2026-12-30'
   reason: null
 - id: the-psychological-trap-of-limited-time-s
   title_idea: The Psychological Trap of Limited Time Sales
