@@ -1375,6 +1375,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "brief_date": "2026-12-30",
+      "published_at": "2026-12-30T22:49:29+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "the-ancient-trick-that-saved-war-horses",
+      "title": "The Ancient Trick That Saved War Horses",
+      "category": "laws_jobs_customs",
+      "format": "explainer",
+      "topic_id": "the-job-of-walking-horses-across-floatin",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 36.7,
+      "source": "stock",
+      "video_id": "MdSrF0-WT9o",
+      "comment_id": "UgyZ9Xex957PmB5plo54AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }

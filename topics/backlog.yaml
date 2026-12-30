@@ -1468,8 +1468,8 @@
   format: explainer
   angle: Workers used to blindfold horses before crossing unstable pontoon bridges so the animals wouldn't panic
     at the swaying water below.
-  status: stocked
-  used_on: '2026-12-29'
+  status: used
+  used_on: '2026-12-30'
   reason: null
 - id: why-medieval-castles-had-chutes-called-o
   title_idea: Why Medieval Castles Had Chutes Called Oubliettes
