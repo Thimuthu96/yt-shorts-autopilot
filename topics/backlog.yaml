@@ -1522,8 +1522,8 @@
   format: explainer
   angle: When a clock counts down on a screen, your brain activates survival panic, making you buy items you wouldn't
     look twice at tomorrow.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-30'
   reason: null
 - id: why-early-steam-trains-used-wooden-brake
   title_idea: Why Early Steam Trains Used Wooden Brake Blocks

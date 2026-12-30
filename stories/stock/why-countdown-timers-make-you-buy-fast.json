@@ -1,0 +1,1325 @@
+{
+  "slug": "why-countdown-timers-make-you-buy-fast",
+  "title": "Why Countdown Timers Make You Impulse Buy",
+  "version": 2,
+  "category": "psychology",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "buyer": {
+      "look": {
+        "costume": "plain",
+        "hat": "cap",
+        "shirt": "#E63946"
+      }
+    },
+    "shopper2": {
+      "look": {
+        "costume": "worker",
+        "shirt": "#457B9D"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Impulse_purchase",
+      "title": "Impulse purchase"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Fear_of_missing_out",
+      "title": "Fear of missing out"
+    }
+  ],
+  "summary": "A countdown banner exploits scarcity applied to time, bypassing logical decision models with an emotional urge to beat the clock. Scarcity raises an object's perceived value, social proof from low inventory signals quality, and fear of missing out creates fear of regret that drives impulse purchases.",
+  "comment": "Have you ever bought something just because a sale timer was about to hit zero?",
+  "hashtags": [
+    "#Psychology",
+    "#ConsumerBehavior",
+    "#Marketing",
+    "#Scarcity",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you buy shoes under a ticking clock,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "box1",
+          "type": "crate",
+          "pos": [
+            1.5,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "buyer",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "00:05",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "buyer",
+          "pose": "grab"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "buyer",
+        "angle": 10,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually fall for a psychological trap.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "buyer",
+          "motion": "shake"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "buyer",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "That counting banner applies scarcity",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl2",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "00:03",
+          "style": "banner",
+          "pos": [
+            0,
+            3.3,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "directly to time.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sly"
+        },
+        {
+          "at_word": 2,
+          "do": "sign",
+          "style": "metal",
+          "text": "TIME SCARCITY",
+          "pos": [
+            0,
+            3.3,
+            -2.2
+          ]
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Humans naturally value scarce resources",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "c1",
+          "type": "crate",
+          "pos": [
+            -1,
+            0,
+            -2.5
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "crate",
+          "pos": [
+            1,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "buyer",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "rise",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "buyer"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "far more than abundant ones.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "1 LEFT",
+          "style": "plank",
+          "pos": [
+            1,
+            3,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "buyer",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "buyer",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "When inventory drops,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "item1",
+          "type": "crate",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "shopper2",
+          "pos": [
+            -1,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "buyer",
+          "pos": [
+            1,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "ONLY 2 LEFT",
+          "style": "plank",
+          "pos": [
+            0,
+            3.1,
+            -2.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "buyer",
+          "act": "point_at",
+          "id": "item1"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "buyer",
+        "look_at": "shopper2"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "social proof kicks in.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "shopper2",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "shopper2",
+          "expr": "excited"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "buyer",
+          "pose": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "Low stock signals quality",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "excited"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "because others are buying.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "shopper2",
+          "act": "grab",
+          "prop": "item1"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "shopper2",
+        "look_at": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "Over-stimulating retail environments",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "st1",
+          "type": "crate",
+          "pos": [
+            -1.5,
+            0,
+            -3
+          ]
+        },
+        {
+          "id": "st2",
+          "type": "barrel",
+          "pos": [
+            1.5,
+            0,
+            -3
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "buyer",
+          "pos": [
+            -0.6,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "shopper2",
+          "pos": [
+            1,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "run",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "FLASH SALE",
+          "style": "banner",
+          "pos": [
+            0,
+            3.5,
+            -3
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0,
+            3.5,
+            -3
+          ]
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "lowSweep",
+        "cut": false,
+        "follow": null,
+        "frame": "wide",
+        "subject": "buyer"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "drive unplanned impulse purchases.",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "motion",
+          "who": "buyer",
+          "motion": "run_across"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "follow",
+        "cut": false,
+        "follow": "buyer",
+        "frame": "medium",
+        "subject": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "These decisions are driven",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "d1",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "ch1",
+          "type": "chair",
+          "pos": [
+            -0.8,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "buyer",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "shrug",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "buyer"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "by sudden emotions,",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "buyer",
+          "pose": "armsUp"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "excited"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "buyer",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "amplified by fear of missing out.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "post1",
+          "type": "sign_post",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "buyer",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "cower",
+          "expr": "scared",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "FOMO",
+          "style": "metal",
+          "pos": [
+            0,
+            3.4,
+            -2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "buyer",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "buyer",
+        "roll": 8
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "FOMO creates real fear",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "worried"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "of future regret.",
+      "set": {
+        "type": "cutaway",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "buyer",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "sad"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "This artificial time scarcity",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t3",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "sly",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "buyer",
+          "pos": [
+            0.8,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "t3"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "panR",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "buyer"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "bypasses logical decision models,",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "buyer",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "neutral"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "replacing rational thought",
+      "set": {
+        "type": "room",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "buyer",
+          "expr": "worried"
+        },
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "buyer",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "with an urge for self-gratification,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "deal1",
+          "type": "crate",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "buyer",
+          "pos": [
+            -0.5,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "grab",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "buyer",
+          "act": "grab",
+          "prop": "deal1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "buyer"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "just to beat the clock,",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "00:01",
+          "style": "metal",
+          "pos": [
+            0,
+            3.2,
+            -2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0,
+            3.2,
+            -2
+          ]
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "buyer"
+      },
+      "transition": null
+    },
+    {
+      "text": "which triggers the urgency whenever",
+      "set": {
+        "type": "town_street",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sp1",
+          "type": "sign_post",
+          "pos": [
+            0,
+            0,
+            -2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "smug",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    }
+  ],
+  "_stock": {
+    "topic_id": "the-psychological-trap-of-limited-time-s",
+    "title_idea": "The Psychological Trap of Limited Time Sales",
+    "category": "psychology",
+    "angle": "When a clock counts down on a screen, your brain activates survival panic, making you buy items you wouldn't look twice at tomorrow.",
+    "written_at": "2026-12-30T17:35:33+00:00",
+    "source": "writer"
+  }
+}
