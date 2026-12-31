@@ -1,0 +1,1303 @@
+{
+  "slug": "what-if-you-stood-inside-a-lighthouse-beam",
+  "title": "What If You Stood Inside a Lighthouse Beam",
+  "version": 2,
+  "category": "what_if",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "keeper": {
+      "look": {
+        "costume": "worker",
+        "hat": "cap",
+        "hatColor": "#1A2E40",
+        "coat": "#1A2E40"
+      }
+    },
+    "sailor": {
+      "look": {
+        "costume": "sailor",
+        "hat": "sailor"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Fresnel_lens",
+      "title": "Fresnel lens"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Lighthouse",
+      "title": "Lighthouse"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Lighthouse_keeper",
+      "title": "Lighthouse keeper"
+    }
+  ],
+  "summary": "In the 19th century, Augustin-Jean Fresnel invented the catadioptric lens, using prisms to project a beam exceeding one million candlepower. While not a sci-fi death ray at sea, standing inside the focal path concentrates thousands of watts, which can instantly scorch fabrics or burn skin.",
+  "comment": "Would you have dared to stand inside a working lighthouse lens room?",
+  "hashtags": [
+    "#Lighthouse",
+    "#FresnelLens",
+    "#ScienceFacts",
+    "#HistoryFacts",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you stood inside a working lighthouse,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lens",
+          "type": "fresnel_lens",
+          "pos": [
+            0.9,
+            0,
+            -1.6
+          ],
+          "scale": 1.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -0.9
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            0.9,
+            1.68,
+            -1.6
+          ],
+          "scale": 0.8,
+          "period": 2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "cower"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10,
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "your clothes could actually instantly scorch.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            -0.8,
+            1.2,
+            -0.9
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            -0.8,
+            1.2,
+            -0.9
+          ],
+          "scale": 0.8
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "gus",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": true,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "angle": 0,
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "In the 19th century,",
+      "say": "In the nineteenth century,",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.5,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "keeper",
+          "pos": [
+            -1.2,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1800s",
+          "pos": [
+            -1.2,
+            3.2,
+            -2.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "keeper",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "keeper",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Augustin-Jean Fresnel invented a catadioptric lens",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "lens",
+          "type": "fresnel_lens",
+          "pos": [
+            0.8,
+            0,
+            -1.6
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "keeper",
+          "act": "point_at",
+          "id": "lens"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "keeper",
+        "look_at": "lens"
+      },
+      "transition": null
+    },
+    {
+      "text": "using prisms and total internal reflection.",
+      "set": {
+        "type": "lab",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            0.8,
+            1.5,
+            -1.6
+          ],
+          "scale": 0.4,
+          "period": 4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "keeper",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.8,
+          1.5,
+          -1.6
+        ],
+        "dist": 3.5,
+        "height": 0.0,
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "First-order Fresnel lenses",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lens",
+          "type": "fresnel_lens",
+          "pos": [
+            0.0,
+            0,
+            -1.6
+          ],
+          "scale": 1.8
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "1st-Order",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "lens"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "used powerful carbon-arc lamps",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            0.0,
+            1.68,
+            -1.6
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            1.68,
+            -1.6
+          ],
+          "scale": 1.5
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.0,
+          1.68,
+          -1.6
+        ],
+        "dist": 4.0,
+        "height": 0.0,
+        "angle": 0
+      },
+      "transition": null
+    },
+    {
+      "text": "to produce over one million candlepower.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "1,000,000 CD",
+          "pos": [
+            0.0,
+            3.4,
+            -2.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            1.68,
+            -1.6
+          ],
+          "scale": 2.2
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.0,
+          1.68,
+          -1.6
+        ],
+        "dist": 4.5,
+        "height": 0.2,
+        "angle": -15
+      },
+      "transition": null
+    },
+    {
+      "text": "This concentrates thousands of watts",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "1000s Watts",
+          "pos": [
+            0.0,
+            3.4,
+            -2.0
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.0,
+            1.68,
+            -1.6
+          ],
+          "scale": 1.8
+        },
+        {
+          "at_word": 3,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.0,
+          1.68,
+          -1.6
+        ],
+        "dist": 4.0,
+        "height": 0.0,
+        "angle": 0,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "of light energy into a tight beam,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            0.0,
+            1.68,
+            -1.6
+          ],
+          "scale": 1.0,
+          "period": 2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "armsUp"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.0,
+          1.68,
+          -1.6
+        ],
+        "dist": 4.5,
+        "height": -0.4,
+        "angle": 20
+      },
+      "transition": null
+    },
+    {
+      "text": "visible at great distances.",
+      "set": {
+        "type": "coast",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lh",
+          "type": "lighthouse",
+          "pos": [
+            3.0,
+            0,
+            -10.0
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            3.0,
+            8.5,
+            -9.2
+          ],
+          "scale": 1.5,
+          "period": 3
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.0,
+          4.0,
+          -10.0
+        ],
+        "dist": 18.0,
+        "height": -2.0,
+        "angle": 20
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Far out at sea,",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "ship1",
+          "type": "ship",
+          "pos": [
+            0.0,
+            -0.5,
+            -15.0
+          ],
+          "scale": 1.0,
+          "anim": "wobble"
+        }
+      ],
+      "chars": [
+        {
+          "id": "sailor",
+          "pos": [
+            0.0,
+            0.0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": 10
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "it isn't a sci-fi death ray.",
+      "set": {
+        "type": "open_sea",
+        "mood": "night"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "sailor",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "sailor",
+          "expr": "sly"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "sailor",
+        "angle": 0,
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "The extreme heat hazard",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lens",
+          "type": "fresnel_lens",
+          "pos": [
+            0.5,
+            0,
+            -1.6
+          ],
+          "scale": 1.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "Heat Hazard",
+          "pos": [
+            0.5,
+            3.2,
+            -2.0
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "lens"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "is strictly localized right by the lens.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            0.5,
+            1.68,
+            -1.6
+          ],
+          "scale": 0.6,
+          "period": 2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "target": [
+          0.5,
+          1.68,
+          -1.6
+        ],
+        "dist": 3.5,
+        "height": -0.2,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Standing directly in the focal path",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lens",
+          "type": "fresnel_lens",
+          "pos": [
+            1.0,
+            0,
+            -1.6
+          ],
+          "scale": 1.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "keeper",
+          "pos": [
+            -0.5,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "beam",
+          "at": [
+            1.0,
+            1.68,
+            -1.6
+          ],
+          "scale": 0.7,
+          "period": 2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "keeper",
+          "act": "cower"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": true,
+        "follow": null,
+        "frame": "close",
+        "subject": "keeper",
+        "angle": 0,
+        "roll": -8
+      },
+      "transition": null
+    },
+    {
+      "text": "exposes you to concentrated rays,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "fx",
+          "type": "sparks",
+          "at": [
+            -0.5,
+            1.5,
+            -1.0
+          ],
+          "scale": 0.6
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "keeper",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "keeper",
+        "angle": 10,
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "burning skin or instantly scorching fabrics.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            -0.5,
+            1.2,
+            -1.0
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 4,
+          "do": "fx",
+          "type": "fire",
+          "at": [
+            -0.5,
+            1.0,
+            -1.0
+          ],
+          "scale": 0.6
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "keeper",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Keepers had to wear protective clothing",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lens",
+          "type": "fresnel_lens",
+          "pos": [
+            1.2,
+            0,
+            -1.8
+          ],
+          "scale": 1.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "keeper",
+          "pos": [
+            -1.2,
+            0,
+            -1.0
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "Safety Gear",
+          "pos": [
+            -1.2,
+            3.2,
+            -2.0
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "keeper",
+          "pose": "cross"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "keeper",
+          "expr": "happy"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "keeper",
+        "angle": -12
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "to keep from catching fire—",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "keeper",
+          "act": "look_at",
+          "id": "lens"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "target": [
+          1.2,
+          1.68,
+          -1.8
+        ],
+        "dist": 4.2,
+        "height": 0.0,
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "which is what happens",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lens",
+          "type": "fresnel_lens",
+          "pos": [
+            0.9,
+            0,
+            -1.6
+          ],
+          "scale": 1.6
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -0.9
+          ],
+          "facing": "right",
+          "pose": "wave",
+          "expr": "sly",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": "whipL"
+    }
+  ],
+  "_stock": {
+    "topic_id": "what-if-you-stood-inside-a-working-light",
+    "title_idea": "What If You Stood Inside a Working Lighthouse",
+    "category": "what_if",
+    "angle": "If you stood right next to a historic rotating Fresnel lens, the concentrated beam of light could literally instantly scorch your clothes.",
+    "written_at": "2026-12-31T20:51:01+00:00",
+    "source": "writer"
+  }
+}

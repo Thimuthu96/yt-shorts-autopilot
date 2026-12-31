@@ -1205,8 +1205,8 @@
   format: explainer
   angle: If you drop molten glass into cold water, the head becomes so tough it can shatter a bullet, but snapping
     its thin tail explodes the whole glass drop.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-31'
   reason: null
 - id: why-lighthouses-use-ring-shaped-glass-mi
   title_idea: Why Lighthouses Use Ring-Shaped Glass Mirrors
@@ -1506,8 +1506,8 @@
   format: explainer
   angle: If you stood right next to a historic rotating Fresnel lens, the concentrated beam of light could literally
     instantly scorch your clothes.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2026-12-31'
   reason: null
 - id: why-old-sailing-ships-painted-eyes-on-th
   title_idea: Why Old Sailing Ships Painted Eyes on the Bow
