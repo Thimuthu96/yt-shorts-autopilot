@@ -1323,8 +1323,8 @@
   format: explainer
   angle: If you opened a submarine hatch underwater, you'd actually be crushed by pressure, which is why massive
     ballast tanks use rushing air to control floating.
-  status: stocked
-  used_on: '2026-12-29'
+  status: used
+  used_on: '2026-12-31'
   reason: null
 - id: why-railway-spikes-have-odd-pattern-head
   title_idea: Why Railway Spikes Have Odd Pattern Heads

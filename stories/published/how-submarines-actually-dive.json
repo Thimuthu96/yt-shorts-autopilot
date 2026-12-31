@@ -1191,13 +1191,5 @@
       },
       "transition": null
     }
-  ],
-  "_stock": {
-    "topic_id": "why-submarines-use-compressed-air-to-div",
-    "title_idea": "Why Submarines Use Compressed Air to Dive",
-    "category": "engineering",
-    "angle": "If you opened a submarine hatch underwater, you'd actually be crushed by pressure, which is why massive ballast tanks use rushing air to control floating.",
-    "written_at": "2026-12-29T21:02:34+00:00",
-    "source": "writer"
-  }
+  ]
 }

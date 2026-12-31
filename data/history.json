@@ -1399,6 +1399,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "brief_date": "2026-12-31",
+      "published_at": "2026-12-31T19:40:22+00:00",
+      "session": "short_a",
+      "kind": "short",
+      "slug": "how-submarines-actually-dive",
+      "title": "How Submarines Actually Dive",
+      "category": "engineering",
+      "format": "explainer",
+      "topic_id": "why-submarines-use-compressed-air-to-div",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 39.4,
+      "source": "stock",
+      "video_id": "T8GmFmvEm38",
+      "comment_id": "Ugwd8Y8jeW-T_1nhX-14AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
