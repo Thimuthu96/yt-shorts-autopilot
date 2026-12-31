@@ -1423,9 +1423,11 @@
   format: levels
   angle: If you lit a coastal warning beacon through history, you'd actually power up through 5 blinding stages,
     from a smoky wood bonfire to a giant rotating Fresnel lens.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-31'
+  reason: 'fact-check failed: The claim that warning beacons evolved across five distinct standardized eras/levels
+    is disputed; the research notes state there is no official historical ranking or universal ''5-stage'' rule
+    or ''5 power levels'', as ''orders'' specifically refers to the size and focal length of Fresn'
 - id: why-old-ships-kept-hedgehogs-in-the-gall
   title_idea: Why Old Ships Kept Hedgehogs in the Galley
   category: history
@@ -1459,9 +1461,9 @@
   format: explainer
   angle: If you let go of a heavy ship anchor in the middle of the Atlantic, it would pull the entire chain down
     so fast it could melt the winch from friction.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-31'
+  reason: 'research: the topic is a myth'
 - id: the-job-of-walking-horses-across-floatin
   title_idea: The Job of Walking Horses Across Floating Bridges
   category: laws_jobs_customs
@@ -1549,6 +1551,6 @@
   format: explainer
   angle: Old naval regulations didn't just punish mutiny; they legally required captains to inspect every crew member's
     personal Bible weekly.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2026-12-31'
+  reason: 'research: the topic is a myth'
