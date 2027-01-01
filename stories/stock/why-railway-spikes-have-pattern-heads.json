@@ -1,0 +1,1197 @@
+{
+  "slug": "why-railway-spikes-have-pattern-heads",
+  "title": "Why Railway Spikes Have Secret Stamps",
+  "version": 2,
+  "category": "engineering",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "worker": {
+      "look": {
+        "costume": "worker",
+        "hat": "hardhat",
+        "hatColor": "#FFCC00",
+        "prop": "hammer"
+      }
+    },
+    "inspector": {
+      "look": {
+        "costume": "suit",
+        "glasses": "round",
+        "prop": "clipboard"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.rtands.com/",
+      "title": "Railway Track and Structures - Track Hardware and Fastener Identification"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Railway_track",
+      "title": "Railway track"
+    }
+  ],
+  "summary": "Railway spikes feature raised mill marks on their heads rather than claw hammer grips. Steel mills like Carnegie and Bethlehem stamped unique identifiers so Federal Railroad Administration safety rules could trace defective steel batches to the exact mill and forging month before derailments happened.",
+  "comment": "Have you ever spotted a mystery stamp on old train tracks?",
+  "hashtags": [
+    "#Railroads",
+    "#Engineering",
+    "#Trains",
+    "#HistoryFacts",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If your train suddenly derails,",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rail1",
+          "type": "rail",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "car1",
+          "type": "train_car",
+          "pos": [
+            -2.5,
+            0.4,
+            -4.5
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.6,
+            0,
+            -1.3
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "shocked",
+          "talk": true,
+          "enter": null,
+          "motion": "shake"
+        },
+        {
+          "id": "worker",
+          "pos": [
+            1.2,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "cower",
+          "expr": "worried",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "200 TONS",
+          "style": "metal",
+          "pos": [
+            -2.2,
+            3.4,
+            -4.2
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            -2.5,
+            1.2,
+            -4.0
+          ]
+        },
+        {
+          "type": "debris",
+          "at": [
+            0.0,
+            0.2,
+            -2.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.4
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "scared"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "worker",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "this nine-ounce spike exposes the culprit.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "9 OZ SPIKE",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.1,
+            -1.5
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "point"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "rail1"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "A two-hundred-ton locomotive",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "boom"
+        },
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "worker",
+          "act": "cower"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "worker",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "crushes down on steel rails.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.0,
+            0.2,
+            -2.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.25
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "If microscopic flaws crack the metal,",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "CRACK",
+          "style": "banner",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.0,
+            0.2,
+            -2.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "worried"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "the track can split instantly.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "SPLIT",
+          "style": "metal",
+          "pos": [
+            -1.0,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "debris",
+          "at": [
+            0.0,
+            0.2,
+            -2.0
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.35
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "worker",
+          "act": "fall"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "Look closely at the spike heads.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "rail1"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Many assume those odd patterns",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "PATTERN",
+          "style": "paper",
+          "pos": [
+            0.8,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "worker",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "worker",
+          "expr": "neutral"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "are grips for claw hammers.",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "CLAW GRIP?",
+          "style": "plank",
+          "pos": [
+            0.8,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "worker",
+          "act": "look_at",
+          "id": "rail1"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "worker"
+      },
+      "transition": null
+    },
+    {
+      "text": "But they are actually mill marks.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "furnace1",
+          "type": "furnace",
+          "pos": [
+            0.0,
+            0,
+            -3.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.4,
+            0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "MILL MARK",
+          "style": "metal",
+          "pos": [
+            -0.4,
+            3.2,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "jump"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "Foundries like Carnegie and Bethlehem Steel",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "CARNEGIE",
+          "style": "metal",
+          "pos": [
+            -1.8,
+            3.2,
+            -2.2
+          ]
+        },
+        {
+          "text": "BETHLEHEM",
+          "style": "metal",
+          "pos": [
+            1.6,
+            3.2,
+            -2.2
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "stamped distinct letters and numbers",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "tongs1",
+          "type": "tongs",
+          "pos": [
+            -1.5,
+            0.6,
+            -1.8
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.2
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "directly into the hot steel.",
+      "set": {
+        "type": "furnace_room",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            0.0,
+            1.0,
+            -2.5
+          ]
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "Federal Railroad Administration guidelines",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "inspector",
+          "pos": [
+            -0.6,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [
+        {
+          "text": "FRA RULES",
+          "style": "paper",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "inspector",
+          "act": "point_at",
+          "id": "tbl"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "inspector",
+        "look_at": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "require strict material traceability.",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "TRACEABILITY",
+          "style": "metal",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "inspector",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "inspector"
+      },
+      "transition": null
+    },
+    {
+      "text": "That tiny raised stamp",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "inspector",
+          "act": "look_at",
+          "id": "tbl"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "inspector"
+      },
+      "transition": null
+    },
+    {
+      "text": "reveals the exact rolling mill",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "ROLLING MILL",
+          "style": "paper",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "inspector",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "panL",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "inspector"
+      },
+      "transition": null
+    },
+    {
+      "text": "and month it was forged.",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "FORGE DATE",
+          "style": "paper",
+          "pos": [
+            0.8,
+            3.0,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "inspector",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "inspector"
+      },
+      "transition": null
+    },
+    {
+      "text": "Investigators trace bad metallurgy",
+      "set": {
+        "type": "office",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "METALLURGY",
+          "style": "paper",
+          "pos": [
+            0.0,
+            3.2,
+            -2.0
+          ]
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "inspector",
+          "expr": "angry"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "inspector",
+        "look_at": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "and pull every defective batch,",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.5,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "rail1",
+          "type": "rail",
+          "pos": [
+            0.5,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "worker",
+          "pos": [
+            0.6,
+            0,
+            -1.3
+          ],
+          "facing": "left",
+          "pose": "carry",
+          "expr": "excited",
+          "talk": false,
+          "enter": null,
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "worker",
+          "act": "run_to",
+          "pos": [
+            -1.0,
+            0,
+            -1.8
+          ]
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "worker"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "which is what happens",
+      "set": {
+        "type": "field",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.1
+          ],
+          "facing": "front",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true,
+          "enter": "pop",
+          "motion": null
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-railway-spikes-have-odd-pattern-head",
+    "title_idea": "Why Railway Spikes Have Odd Pattern Heads",
+    "category": "engineering",
+    "angle": "If you looked closely at a train track spike, you'd actually see a tiny manufacturer stamp used to trace cracked steel before a train derailed.",
+    "written_at": "2027-01-01T18:00:23+00:00",
+    "source": "writer"
+  }
+}

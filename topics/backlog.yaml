@@ -1332,8 +1332,8 @@
   format: explainer
   angle: If you looked closely at a train track spike, you'd actually see a tiny manufacturer stamp used to trace
     cracked steel before a train derailed.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2027-01-01'
   reason: null
 - id: why-cut-onions-make-your-eyes-cry
   title_idea: Why Cut Onions Make Your Eyes Cry
@@ -1555,3 +1555,120 @@
   status: failed
   used_on: '2026-12-31'
   reason: 'research: the topic is a myth'
+- id: levels-of-ancient-roman-concrete
+  title_idea: Levels of Ancient Roman Concrete
+  category: engineering
+  format: levels
+  angle: From mud-packed dirt to volcanic ash mixes that actually heal themselves when seawater cracks them, ancient
+    structures grew stronger over two thousand years.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-dropped-a-toast-slices-on-bu
+  title_idea: What If You Dropped a Toast Slices on Buttered Sides
+  category: science
+  format: explainer
+  angle: If you drop a piece of toast from a standard kitchen table, table height physics virtually guarantee it
+    lands butter-side down every single time.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-job-of-walking-chickens-across-royal
+  title_idea: The Job of Walking Chickens Across Royal Roads
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you lived in 16th-century London, you could literally get paid to march poultry through muddy lanes
+    to clear ticks off the highway stones.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-castles-had-murder-holes-above-g
+  title_idea: Why Old Castles Had Murder Holes Above Gates
+  category: history
+  format: explainer
+  angle: If you stormed a castle gatehouse, the ceiling slots weren't just for boiling oil—they dropped beehives
+    to instantly blind and panic the attacking knights.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-medieval-torture-devices
+  title_idea: Levels of Medieval Torture Devices
+  category: history
+  format: levels
+  angle: From simple wooden stocks in the village square to elaborate iron cages, medieval justice scaled punishment
+    to match the exact value of stolen livestock.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-sailors-painted-ship-hulls-white-ins
+  title_idea: Why Sailors Painted Ship Hulls White Inside
+  category: science
+  format: explainer
+  angle: If you served on a warship, the bright white gun deck wasn't for style; it was designed to make blood splashes
+    easier to spot and scrub during battles.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-psychological-trap-of-the-supermarke
+  title_idea: The Psychological Trap of the Supermarket Cart
+  category: psychology
+  format: explainer
+  angle: If you grab a shopping cart at the entrance, its mysteriously lopsided wheels force you to steer toward
+    the inner aisles, doubling your grocery bill.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-old-sailing-ships-kept-goats-in-the
+  title_idea: Why Old Sailing Ships Kept Goats in the Hold
+  category: history
+  format: explainer
+  angle: If your wooden vessel took on seawater, live goats weren't just fresh milk sources—their sharp hooves provided
+    natural ballast stability on slippery decks.
+  status: queued
+  used_on: null
+  reason: null
+- id: levels-of-human-sleep-deprivation
+  title_idea: Levels of Human Sleep Deprivation
+  category: science
+  format: levels
+  angle: From mild midnight grogginess to full visual hallucinations on day four, your brain starts shutting down
+    non-essential sensory filters one by one.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-casino-clock-faces-are-always-missin
+  title_idea: Why Casino Clock Faces Are Always Missing
+  category: psychology
+  format: explainer
+  angle: If you search a casino floor for a clock or window, you won't find one—designers intentionally omit them
+    to trap gamblers in a timeless time zone.
+  status: queued
+  used_on: null
+  reason: null
+- id: what-if-you-swam-through-a-school-of-jel
+  title_idea: What If You Swam Through a School of Jellyfish
+  category: science
+  format: explainer
+  angle: If you dive into a swarm of golden jellyfish in Palau, millions of stinging cells hit your skin simultaneously
+    without causing a single scratch.
+  status: queued
+  used_on: null
+  reason: null
+- id: the-law-that-banned-smiling-in-passport
+  title_idea: The Law That Banned Smiling in Passport Photos
+  category: laws_jobs_customs
+  format: explainer
+  angle: If you grinned in a 19th-century ID photo, facial recognition software—and early border guards—would reject
+    it because teeth distorted facial geometry.
+  status: queued
+  used_on: null
+  reason: null
+- id: why-lighthousekeepers-painted-towers-bla
+  title_idea: Why Lighthousekeepers Painted Towers Black and White
+  category: engineering
+  format: explainer
+  angle: If you sailed past a rocky coast in daylight, alternating black and white stripes on the stone tower provided
+    a higher contrast than solid colors.
+  status: queued
+  used_on: null
+  reason: null
