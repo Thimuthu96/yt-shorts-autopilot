@@ -1085,13 +1085,5 @@
       },
       "transition": "whipU"
     }
-  ],
-  "_stock": {
-    "topic_id": "what-if-you-dropped-a-magnet-down-a-copp",
-    "title_idea": "What If You Dropped a Magnet Down a Copper Pipe",
-    "category": "science",
-    "angle": "If you drop a heavy magnet down a copper pipe, you'd actually watch it float down in slow motion like it was falling through invisible honey.",
-    "written_at": "2026-12-30T20:28:21+00:00",
-    "source": "writer"
-  }
+  ]
 }
