@@ -1506,8 +1506,8 @@
   format: explainer
   angle: If you stood right next to a historic rotating Fresnel lens, the concentrated beam of light could literally
     instantly scorch your clothes.
-  status: stocked
-  used_on: '2026-12-31'
+  status: used
+  used_on: '2027-01-01'
   reason: null
 - id: why-old-sailing-ships-painted-eyes-on-th
   title_idea: Why Old Sailing Ships Painted Eyes on the Bow

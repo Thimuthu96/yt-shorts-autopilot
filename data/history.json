@@ -1447,6 +1447,30 @@
       "platforms": [
         "youtube"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "brief_date": "2027-01-01",
+      "published_at": "2027-01-01T22:55:48+00:00",
+      "session": "short_b",
+      "kind": "short",
+      "slug": "what-if-you-stood-inside-a-lighthouse-beam",
+      "title": "What If You Stood Inside a Lighthouse Beam",
+      "category": "what_if",
+      "format": "explainer",
+      "topic_id": "what-if-you-stood-inside-a-working-light",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "music_yt": null,
+      "music_fb": null,
+      "seconds": 44.6,
+      "source": "stock",
+      "video_id": "NzmsSgG7dLc",
+      "comment_id": "Ugz-0pRtgthjZT73c6J4AaABAg",
+      "trigger": "timed",
+      "counts": true,
+      "platforms": [
+        "youtube"
+      ]
     }
   ]
 }
