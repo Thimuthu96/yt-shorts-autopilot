@@ -1,0 +1,1096 @@
+{
+  "slug": "why-casino-clock-faces-are-missing",
+  "title": "Why Casino Clock Faces Are Always Missing",
+  "version": 2,
+  "category": "psychology",
+  "format": "explainer",
+  "music_mood": "curious",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "gambler": {
+      "look": {
+        "costume": "plain",
+        "hat": "cap"
+      }
+    },
+    "designer": {
+      "look": {
+        "costume": "suit",
+        "glasses": "round"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Casino",
+      "title": "Casino"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Problem_gambling",
+      "title": "Problem gambling"
+    }
+  ],
+  "summary": "Casinos intentionally omit clocks and windows so players lose track of time. Early designers like Bill Friedman introduced this environmental psychology tactic, alongside controlled lighting, sounds, and odors, to prolong gambling. The tactic is so powerful that resorts like the Grand Sierra Resort in Reno have occasionally added massive clocks to help guests reorient themselves.",
+  "comment": "Have you ever completely lost track of time while inside a casino?",
+  "hashtags": [
+    "#CasinoDesign",
+    "#GamblingSecrets",
+    "#Architecture",
+    "#Psychology",
+    "#LasVegas"
+  ],
+  "beats": [
+    {
+      "text": "If you search a casino for a clock,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t1",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "coin",
+          "pos": [
+            -0.4,
+            1.0,
+            -1.9
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gambler",
+          "pos": [
+            -1.2,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "worried",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "NO CLOCKS",
+          "pos": [
+            0.0,
+            3.0,
+            -2.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gambler",
+          "act": "look_at",
+          "id": "t1"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "gambler"
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd actually find zero on the floor.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gambler",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gambler",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "medium",
+        "subject": "gambler"
+      },
+      "transition": null
+    },
+    {
+      "text": "No windows,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "d1",
+          "type": "door",
+          "pos": [
+            -2.0,
+            0,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "designer",
+          "pos": [
+            0.5,
+            0,
+            -1.5
+          ],
+          "facing": "left",
+          "pose": "cross",
+          "expr": "sly",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "designer",
+          "pose": "point"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "designer"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "no clocks,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "expr",
+          "who": "designer",
+          "expr": "smug"
+        },
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "medium",
+        "subject": "designer"
+      },
+      "transition": null
+    },
+    {
+      "text": "and zero daylight inside.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            0.5,
+            2.0,
+            -1.5
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "designer"
+      },
+      "transition": null
+    },
+    {
+      "text": "Early designers like Bill Friedman",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t2",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "ch2",
+          "type": "chair",
+          "pos": [
+            0.0,
+            0,
+            -2.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "designer",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "hold",
+          "expr": "neutral",
+          "talk": false
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "BILL FRIEDMAN",
+          "pos": [
+            -0.8,
+            3.2,
+            -2.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "designer",
+          "pose": "think"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "designer"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "popularized this tactic",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "designer",
+          "pose": "point"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "designer"
+      },
+      "transition": null
+    },
+    {
+      "text": "to blur the passage of time.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "expr",
+          "who": "designer",
+          "expr": "sly"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "medium",
+        "subject": "designer"
+      },
+      "transition": null
+    },
+    {
+      "text": "Sound, lighting, and subtle odors",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t3",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "l1",
+          "type": "lantern",
+          "pos": [
+            0.0,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "point",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "LIGHTING",
+          "pos": [
+            0.5,
+            3.2,
+            -2.5
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 4,
+          "do": "sign",
+          "text": "ODORS",
+          "pos": [
+            1.2,
+            2.8,
+            -2.5
+          ],
+          "style": "chalk"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "are manipulated to keep you gambling.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gambler",
+          "pos": [
+            1.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false,
+          "enter": "pop"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "gambler",
+          "act": "grab",
+          "prop": "t3"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "gambler"
+      },
+      "transition": null
+    },
+    {
+      "text": "Conspiracy theories claim oxygen is pumped in,",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "j1",
+          "type": "jar",
+          "pos": [
+            0.0,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "id": "t4",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.8,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "worried",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "OXYGEN PUMP",
+          "pos": [
+            0.5,
+            3.2,
+            -2.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 5,
+          "do": "fx",
+          "type": "smoke",
+          "at": [
+            0.5,
+            2.0,
+            -2.0
+          ],
+          "scale": 1.2
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "but zero scientific evidence supports that.",
+      "set": {
+        "type": "lab",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "NO EVIDENCE",
+          "pos": [
+            -0.5,
+            3.2,
+            -2.5
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gus",
+          "pose": "cross"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "The lack of clocks alone",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t5",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "ch3",
+          "type": "chair",
+          "pos": [
+            -1.2,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gambler",
+          "pos": [
+            -1.2,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": false
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "motion",
+          "who": "gambler",
+          "motion": "shake"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gambler"
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "achieves the psychological distortion.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gambler",
+          "pose": "think"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gambler",
+          "expr": "sad"
+        }
+      ],
+      "cam": {
+        "move": "orbitL",
+        "frame": "medium",
+        "subject": "gambler"
+      },
+      "transition": null
+    },
+    {
+      "text": "Gamblers lose track so completely",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gambler",
+          "pose": "facepalm"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gambler"
+      },
+      "transition": null
+    },
+    {
+      "text": "that the Grand Sierra Resort in Reno",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "sp1",
+          "type": "sign_post",
+          "pos": [
+            0.0,
+            0,
+            -2.5
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -1.0,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "GRAND SIERRA RESORT",
+          "pos": [
+            0.0,
+            3.2,
+            -2.5
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "medium",
+        "subject": "gus"
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "installed a massive public timepiece",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "b1",
+          "type": "bell",
+          "pos": [
+            1.0,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [
+        {
+          "text": "12:00",
+          "pos": [
+            1.0,
+            3.0,
+            -2.0
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "fx",
+          "type": "flash",
+          "at": [
+            1.0,
+            2.0,
+            -2.0
+          ],
+          "scale": 1.0
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "low_hero",
+        "subject": "gus"
+      },
+      "transition": null
+    },
+    {
+      "text": "to help guests reorient themselves,",
+      "set": {
+        "type": "cutaway",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [
+        {
+          "id": "gambler",
+          "pos": [
+            1.0,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "idle",
+          "expr": "happy",
+          "talk": false,
+          "enter": "pop"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "gambler",
+          "pose": "cheer"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gambler",
+          "expr": "happy"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "gambler"
+      },
+      "transition": null
+    },
+    {
+      "text": "which is why,",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "t6",
+          "type": "table",
+          "pos": [
+            0.0,
+            0,
+            -2.0
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "coin",
+          "pos": [
+            0.0,
+            1.0,
+            -1.9
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            0.0,
+            0,
+            -1.2
+          ],
+          "facing": "front",
+          "pose": "point",
+          "expr": "sly",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "wave"
+        },
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "frame": "close",
+        "subject": "gus"
+      },
+      "transition": "whipU"
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-casino-clock-faces-are-always-missin",
+    "title_idea": "Why Casino Clock Faces Are Always Missing",
+    "category": "psychology",
+    "angle": "If you search a casino floor for a clock or window, you won't find one—designers intentionally omit them to trap gamblers in a timeless time zone.",
+    "written_at": "2027-01-01T21:10:02+00:00",
+    "source": "writer"
+  }
+}

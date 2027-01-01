@@ -1615,9 +1615,9 @@
   format: explainer
   angle: If you grab a shopping cart at the entrance, its mysteriously lopsided wheels force you to steer toward
     the inner aisles, doubling your grocery bill.
-  status: queued
-  used_on: null
-  reason: null
+  status: failed
+  used_on: '2027-01-01'
+  reason: 'research: the topic is a myth'
 - id: why-old-sailing-ships-kept-goats-in-the
   title_idea: Why Old Sailing Ships Kept Goats in the Hold
   category: history
@@ -1642,8 +1642,8 @@
   format: explainer
   angle: If you search a casino floor for a clock or window, you won't find one—designers intentionally omit them
     to trap gamblers in a timeless time zone.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2027-01-01'
   reason: null
 - id: what-if-you-swam-through-a-school-of-jel
   title_idea: What If You Swam Through a School of Jellyfish
