@@ -1205,9 +1205,10 @@
   format: explainer
   angle: If you drop molten glass into cold water, the head becomes so tough it can shatter a bullet, but snapping
     its thin tail explodes the whole glass drop.
-  status: stocked
-  used_on: '2026-12-31'
-  reason: null
+  status: failed
+  used_on: '2027-01-02'
+  reason: 'render failed: render timed out after 45 min (last: render failed at frame 253: page.evaluate: Error:
+    beat 4: act: no prop tongs on stage)'
 - id: why-lighthouses-use-ring-shaped-glass-mi
   title_idea: Why Lighthouses Use Ring-Shaped Glass Mirrors
   category: engineering
