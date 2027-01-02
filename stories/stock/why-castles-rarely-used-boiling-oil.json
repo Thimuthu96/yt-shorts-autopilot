@@ -1,0 +1,1345 @@
+{
+  "slug": "why-castles-rarely-used-boiling-oil",
+  "title": "Why Castles Rarely Used Boiling Oil",
+  "version": 2,
+  "category": "history",
+  "format": "explainer",
+  "music_mood": "tense",
+  "cast": {
+    "gus": {
+      "look": "gus"
+    },
+    "knight": {
+      "look": {
+        "costume": "knight",
+        "helmet": true,
+        "prop": "sword"
+      }
+    },
+    "guard": {
+      "look": {
+        "costume": "knight",
+        "helmet": true,
+        "coat": "#8B1E1E"
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Murder_hole",
+      "title": "Murder hole"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Gatehouse",
+      "title": "Gatehouse"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Machicolation",
+      "title": "Machicolation"
+    }
+  ],
+  "summary": "Medieval castle gatehouses used murder holes to pour or drop rocks, arrows, scalding water, hot sand, and quicklime on invaders. Hot boiling oil was rarely used because oil was extremely expensive in medieval times and saved for lamps and cooking.",
+  "comment": "Would you rather face falling castle rocks or searing hot sand?",
+  "hashtags": [
+    "#Castles",
+    "#HistoryFacts",
+    "#MedievalHistory",
+    "#MiddleAges",
+    "#didyouknow"
+  ],
+  "beats": [
+    {
+      "text": "If you stormed a castle gatehouse,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gate",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -3.2
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "torch1",
+          "type": "torch",
+          "pos": [
+            -1.8,
+            1.8,
+            -3.0
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "knight",
+          "pos": [
+            -1.2,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "run",
+          "expr": "angry",
+          "talk": false,
+          "enter": "left"
+        },
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "scared",
+          "expr": "worried",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "knight",
+          "act": "run_to",
+          "pos": [
+            -0.2,
+            0,
+            -1.4
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "knight",
+          "expr": "shocked"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "knight",
+        "look_at": "gus",
+        "angle": -10,
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "you'd rarely face boiling oil.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "RARELY OIL",
+          "pos": [
+            0,
+            3.2,
+            -3.0
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 1,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15,
+        "roll": -4
+      },
+      "transition": null
+    },
+    {
+      "text": "Hollywood loves showing scalding cauldrons,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "MOVIE MYTH",
+          "pos": [
+            0,
+            3.4,
+            -2.8
+          ],
+          "style": "banner"
+        }
+      ],
+      "fx": [
+        {
+          "type": "fire",
+          "at": [
+            -0.2,
+            0.4,
+            -1.4
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 3,
+          "do": "act",
+          "who": "knight",
+          "act": "cower",
+          "expr": "scared"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.3
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "knight",
+        "angle": 12,
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "poured through upper ceiling slots.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "doorway",
+          "type": "door",
+          "pos": [
+            -1.2,
+            0,
+            -2.8
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "lanternA",
+          "type": "lantern",
+          "pos": [
+            1.2,
+            2.2,
+            -2.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "guard",
+          "pos": [
+            0.6,
+            2.0,
+            -2.2
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral"
+        },
+        {
+          "id": "knight",
+          "pos": [
+            -1.0,
+            0,
+            -1.8
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "guard",
+          "act": "look_at",
+          "id": "knight"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "knight",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "tiltUp",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.3,
+          1.4,
+          -2.0
+        ],
+        "dist": 5.2,
+        "height": 0.2,
+        "angle": 5,
+        "roll": -5
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "Those openings are called murder holes.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "MURDER HOLES",
+          "pos": [
+            0.3,
+            3.6,
+            -2.2
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.2
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "guard",
+          "expr": "angry"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "guard",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Gatehouses were fortified with drawbridges,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "gate",
+          "type": "door",
+          "pos": [
+            0,
+            0,
+            -2.5
+          ],
+          "scale": 1.2
+        },
+        {
+          "id": "crate1",
+          "type": "crate",
+          "pos": [
+            -1.8,
+            0,
+            -1.6
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.1,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "point",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "DRAWBRIDGE",
+          "pos": [
+            -0.5,
+            3.2,
+            -2.5
+          ],
+          "style": "metal"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "gate"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "creak"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "heavy portcullises, and arrow loops.",
+      "set": {
+        "type": "castle_yard",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "PORTCULLIS",
+          "pos": [
+            0.8,
+            3.2,
+            -2.5
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 1,
+          "do": "shake",
+          "amount": 0.25
+        },
+        {
+          "at_word": 4,
+          "do": "pose",
+          "who": "gus",
+          "pose": "present"
+        }
+      ],
+      "cam": {
+        "move": "orbitR",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 15
+      },
+      "transition": null
+    },
+    {
+      "text": "Inside, defenders guarded the slots above.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "pot",
+          "type": "barrel",
+          "pos": [
+            0.4,
+            2.0,
+            -1.9
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "guard",
+          "pos": [
+            0.6,
+            2.0,
+            -2.0
+          ],
+          "facing": "left",
+          "pose": "hold",
+          "expr": "neutral"
+        },
+        {
+          "id": "knight",
+          "pos": [
+            -0.8,
+            0,
+            -1.6
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "worried"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "pose",
+          "who": "guard",
+          "pose": "present"
+        },
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "knight",
+          "act": "look_at",
+          "id": "guard"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "guard",
+        "look_at": "knight",
+        "angle": 10
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "But hot oil was extremely expensive,",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "tbl",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        },
+        {
+          "id": "jar1",
+          "type": "jar",
+          "pos": [
+            0.4,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "id": "coin1",
+          "type": "coin",
+          "pos": [
+            -0.2,
+            1.1,
+            -1.9
+          ],
+          "scale": 1.2
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            -0.9,
+            0,
+            -1.2
+          ],
+          "facing": "right",
+          "pose": "think",
+          "expr": "neutral",
+          "talk": true
+        }
+      ],
+      "signs": [
+        {
+          "text": "$$$ EXPENSIVE",
+          "pos": [
+            0,
+            3.2,
+            -2.2
+          ],
+          "style": "paper"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "jar1"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "gus",
+          "expr": "shocked"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -10
+      },
+      "transition": "whipL"
+    },
+    {
+      "text": "so medieval defenders rarely used it.",
+      "set": {
+        "type": "office",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "shrug"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": 6
+      },
+      "transition": null
+    },
+    {
+      "text": "Instead, oil was saved for lamps",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "lamp",
+          "type": "lantern",
+          "pos": [
+            -0.6,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "id": "tableA",
+          "type": "table",
+          "pos": [
+            0,
+            0,
+            -2.2
+          ]
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "happy",
+          "talk": true
+        }
+      ],
+      "signs": [],
+      "fx": [
+        {
+          "type": "glow",
+          "at": [
+            -0.6,
+            1.4,
+            -1.9
+          ],
+          "scale": 0.6
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "lamp"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": -15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "and basic medieval cooking.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [
+        {
+          "id": "potCook",
+          "type": "jar",
+          "pos": [
+            0.6,
+            1.0,
+            -2.0
+          ]
+        }
+      ],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 3,
+          "do": "pose",
+          "who": "gus",
+          "pose": "wave"
+        },
+        {
+          "at_word": 3,
+          "do": "expr",
+          "who": "gus",
+          "expr": "excited"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "gus",
+        "roll": -5
+      },
+      "transition": null
+    },
+    {
+      "text": "Pouring it out was a costly waste.",
+      "set": {
+        "type": "room",
+        "mood": "interior_glow"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 5,
+          "do": "pose",
+          "who": "gus",
+          "pose": "facepalm"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "sad"
+        },
+        {
+          "at_word": 6,
+          "do": "sfx_mark",
+          "sfx": "pop"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "gus",
+        "angle": 10
+      },
+      "transition": null
+    },
+    {
+      "text": "So defenders dropped plain old rocks,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rock1",
+          "type": "cannonball",
+          "pos": [
+            0.2,
+            2.2,
+            -1.8
+          ],
+          "scale": 1.1,
+          "anim": "drop"
+        }
+      ],
+      "chars": [
+        {
+          "id": "guard",
+          "pos": [
+            0.6,
+            2.0,
+            -2.0
+          ],
+          "facing": "left",
+          "pose": "throw",
+          "expr": "angry"
+        },
+        {
+          "id": "knight",
+          "pos": [
+            -0.8,
+            0,
+            -1.6
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "scared"
+        }
+      ],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "act",
+          "who": "guard",
+          "act": "throw",
+          "impact": "debris",
+          "prop": "rock1",
+          "to": [
+            -0.8,
+            0.4,
+            -1.6
+          ]
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        },
+        {
+          "at_word": 5,
+          "do": "shake",
+          "amount": 0.35
+        }
+      ],
+      "cam": {
+        "move": "drop",
+        "cut": false,
+        "follow": null,
+        "target": [
+          -0.3,
+          1.2,
+          -1.7
+        ],
+        "dist": 4.8,
+        "height": 0.4,
+        "angle": 10,
+        "roll": 6
+      },
+      "transition": "whipU"
+    },
+    {
+      "text": "fired down sharp arrows,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "debris",
+          "at": [
+            -0.6,
+            0.4,
+            -1.6
+          ],
+          "scale": 0.9
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        },
+        {
+          "at_word": 3,
+          "do": "motion",
+          "who": "knight",
+          "motion": "flinch"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "guard",
+        "look_at": "knight",
+        "roll": 8
+      },
+      "transition": null
+    },
+    {
+      "text": "and poured out scalding water.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "splash",
+          "at": [
+            -0.8,
+            0.8,
+            -1.6
+          ],
+          "scale": 1.2
+        },
+        {
+          "type": "steam",
+          "at": [
+            -0.8,
+            1.2,
+            -1.6
+          ],
+          "scale": 1.0
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "splash"
+        },
+        {
+          "at_word": 4,
+          "do": "expr",
+          "who": "knight",
+          "expr": "pain"
+        },
+        {
+          "at_word": 4,
+          "do": "motion",
+          "who": "knight",
+          "motion": "shake"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "close",
+        "subject": "knight",
+        "roll": -6
+      },
+      "transition": null
+    },
+    {
+      "text": "They dumped searing hot sand,",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [
+        {
+          "type": "sparks",
+          "at": [
+            -0.8,
+            1.4,
+            -1.6
+          ],
+          "scale": 0.8
+        },
+        {
+          "type": "smoke",
+          "at": [
+            -0.8,
+            0.6,
+            -1.6
+          ],
+          "scale": 0.9
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 1,
+          "do": "act",
+          "who": "knight",
+          "act": "duck"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "whoosh"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "knight",
+        "angle": -10
+      },
+      "transition": null
+    },
+    {
+      "text": "and burning quicklime directly below.",
+      "set": {
+        "type": "cutaway",
+        "mood": "steel"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [
+        {
+          "text": "QUICKLIME",
+          "pos": [
+            0.6,
+            3.4,
+            -1.9
+          ],
+          "style": "plank"
+        }
+      ],
+      "fx": [
+        {
+          "type": "smoke",
+          "at": [
+            -0.7,
+            1.0,
+            -1.6
+          ],
+          "scale": 1.4
+        }
+      ],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "sfx_mark",
+          "sfx": "crackle"
+        },
+        {
+          "at_word": 4,
+          "do": "shake",
+          "amount": 0.25
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "medium",
+        "subject": "guard",
+        "angle": 14
+      },
+      "transition": null
+    },
+    {
+      "text": "Rocks and sand were practically free,",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": false,
+      "remove": [],
+      "props": [
+        {
+          "id": "rockBig",
+          "type": "cannonball",
+          "pos": [
+            0,
+            0.4,
+            -1.8
+          ],
+          "scale": 1.4
+        }
+      ],
+      "chars": [
+        {
+          "id": "gus",
+          "pos": [
+            1.2,
+            0,
+            -1.2
+          ],
+          "facing": "left",
+          "pose": "present",
+          "expr": "excited",
+          "talk": true
+        },
+        {
+          "id": "knight",
+          "pos": [
+            -0.9,
+            0,
+            -1.4
+          ],
+          "facing": "right",
+          "pose": "cower",
+          "expr": "shocked"
+        }
+      ],
+      "signs": [
+        {
+          "text": "COST: 0",
+          "pos": [
+            0,
+            2.8,
+            -1.8
+          ],
+          "style": "chalk"
+        }
+      ],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 0,
+          "do": "act",
+          "who": "gus",
+          "act": "point_at",
+          "id": "rockBig"
+        },
+        {
+          "at_word": 5,
+          "do": "sfx_mark",
+          "sfx": "ding"
+        },
+        {
+          "at_word": 5,
+          "do": "expr",
+          "who": "gus",
+          "expr": "smug"
+        }
+      ],
+      "cam": {
+        "move": "pull",
+        "cut": false,
+        "follow": null,
+        "frame": "two_shot",
+        "subject": "gus",
+        "look_at": "knight",
+        "angle": -15
+      },
+      "transition": "whipR"
+    },
+    {
+      "text": "as you'd quickly find out",
+      "set": {
+        "type": "castle_yard",
+        "mood": "day"
+      },
+      "keep": true,
+      "remove": [],
+      "props": [],
+      "chars": [],
+      "signs": [],
+      "fx": [],
+      "sfx": [],
+      "events": [
+        {
+          "at_word": 2,
+          "do": "shake",
+          "amount": 0.3
+        },
+        {
+          "at_word": 4,
+          "do": "act",
+          "who": "knight",
+          "act": "fall",
+          "expr": "pain"
+        },
+        {
+          "at_word": 4,
+          "do": "sfx_mark",
+          "sfx": "impact"
+        }
+      ],
+      "cam": {
+        "move": "push",
+        "cut": false,
+        "follow": null,
+        "frame": "low_hero",
+        "subject": "knight",
+        "roll": 10
+      },
+      "transition": null
+    }
+  ],
+  "_stock": {
+    "topic_id": "why-old-castles-had-murder-holes-above-g",
+    "title_idea": "Why Old Castles Had Murder Holes Above Gates",
+    "category": "history",
+    "angle": "If you stormed a castle gatehouse, the ceiling slots weren't just for boiling oil—they dropped beehives to instantly blind and panic the attacking knights.",
+    "written_at": "2027-01-02T16:52:10+00:00",
+    "source": "writer"
+  }
+}

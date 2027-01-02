@@ -1588,8 +1588,8 @@
   format: explainer
   angle: If you stormed a castle gatehouse, the ceiling slots weren't just for boiling oil—they dropped beehives
     to instantly blind and panic the attacking knights.
-  status: queued
-  used_on: null
+  status: stocked
+  used_on: '2027-01-02'
   reason: null
 - id: levels-of-medieval-torture-devices
   title_idea: Levels of Medieval Torture Devices
